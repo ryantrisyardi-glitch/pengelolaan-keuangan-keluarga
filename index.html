@@ -3026,10 +3026,13 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     const chain = id => { const o = []; let x = R.get(id); while (x) { o.unshift(x.n); x = x.p && R.get(x.p) } return o }, path = id => chain(id).join(' › ');
     const desc = (t, id) => [id, ...L(t).filter(x => x.p === id).flatMap(c => desc(t, c.id))];
     const root = id => { let x = R.get(id); while (x && x.p && R.get(x.p)) x = R.get(x.p); return x ? x.id : id }, lab = k => (R.get(k) && R.get(k).n) || 'Biaya transfer (tanpa kategori)';
-    const sg = k => k == 'A' ? 1 : -1, eff = x => x.type == 'in' ? [[x.acc, x.amt]] : x.type == 'out' ? [[x.acc, -x.amt]] : [[x.acc, -x.amt - (x.fee || 0)], [x.to, x.amt]];
+    const sg = k => k == 'A' ? 1 : -1, mvSum = x => (x.mv || []).reduce((t, m) => t + (m.amt || 0), 0), srcOf = x => x.srcs && x.srcs.length ? x.srcs : [{ acc: x.acc, amt: (x.amt || 0) + mvSum(x) }],
+    accsOf = x => { const z = new Set(); if (x.type == 'out') srcOf(x).forEach(r => z.add(r.acc)); else if (x.acc) z.add(x.acc); if (x.to) z.add(x.to); (x.mv || []).forEach(m => z.add(m.to)); return [...z].filter(Boolean) },
+    outTot = x => x.type == 'out' ? (x.amt || 0) + mvSum(x) : x.amt,
+    eff = x => x.type == 'in' ? [[x.acc, x.amt]] : x.type == 'out' ? [...srcOf(x).map(r => [r.acc, -r.amt]), ...(x.mv || []).map(m => [m.to, m.amt])] : [[x.acc, -x.amt - (x.fee || 0)], [x.to, x.amt]];
     const feeOf = x => x.feeItems && x.feeItems.length ? x.feeItems : x.fee ? [{ cat: '', amt: x.fee }] : [];
     function setVis() { VIS = role == 'viewer' ? new Set(vacc.filter(a => R.get(a) && !R.get(a).del).flatMap(a => desc('acc', a))) : null }
-    const isV = x => !VIS || VIS.has(x.acc) || (x.to && VIS.has(x.to)), LT = () => L('tx').filter(isV);
+    const isV = x => !VIS || accsOf(x).some(a => VIS.has(a)), LT = () => L('tx').filter(isV);
     const tops = k => VIS ? vacc.filter(a => R.get(a) && !R.get(a).del && R.get(a).kind == k).map(a => R.get(a)) : kids('acc', '', k);
     function bal(id, until) { const ids = new Set(desc('acc', id)); let s = 0; for (const a of ids) s += R.get(a).open || 0; for (const x of L('tx')) { if (until && x.date > until) continue; for (const [a, v] of eff(x)) if (ids.has(a)) s += v } return s }
     const tk = (k, u) => tops(k).reduce((s, c) => s + bal(c.id, u), 0) * sg(k);
@@ -3037,7 +3040,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const E = [], Ii = [], T = []; for (const x of LT()) {
         if (x.date < a || x.date > b) continue; const o = { d: x.date, a: x.acc, n: x.note || '', desc: x.desc || '' };
         if (x.type == 'tf') { T.push({ ...o, to: x.to, v: x.amt }); if (!VIS || VIS.has(x.acc)) feeOf(x).forEach(i => E.push({ ...o, c: i.cat, v: i.amt, fee: 1, tg: i.tags || [] })) }
-        else if (!VIS || VIS.has(x.acc)) x.items.forEach(i => (x.type == 'in' ? Ii : E).push({ ...o, c: i.cat, v: i.amt, tg: i.tags || [] }))
+        else { const vis = !VIS || (x.type == 'out' ? srcOf(x).some(r => VIS.has(r.acc)) : VIS.has(x.acc)); if (vis) { x.items.forEach(i => (x.type == 'in' ? Ii : E).push({ ...o, c: i.cat, v: i.amt, tg: i.tags || [] })); if (x.type == 'out') (x.mv || []).forEach(m => T.push({ ...o, to: m.to, v: m.amt })) } }
       } return { E, I: Ii, T }
     }
     function rng(o) {
@@ -3082,7 +3085,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       d.style.zIndex = highestZ + 10;
       const m = document.createElement('div');
       m.className = 'md' + (wide ? ' wide' : '') + (isCalc ? ' calc-modal' : '');
-      d.append(m);
+      d.append(m); d._m = m;
       d.onmousedown = ev => { d._s = ev.target == d };
       d.onclick = ev => { if (ev.target == d && d._s) { if (activeMutModal === m) { activeMutId = null; activeMutModal = null } d.remove() } };
       document.body.append(d);
@@ -3114,6 +3117,20 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       };
       (items && items.length ? items : [{}]).forEach(add); return { add: () => add({}), get: () => rs.map(r => ({ cat: r.p.value(), amt: pn(r.a.value), ...(r.tags.size ? { tags: [...r.tags] } : {}) })), sum: () => rs.reduce((s, r) => s + pn(r.a.value), 0) }
     }
+    function accRows(host, key, kind, items, onTot, need, min) {
+      const rs = [], add = it => {
+        const d = document.createElement('div'); d.className = 'crow';
+        const r = { p: picker('acc', kind, it[key], onTot), a: document.createElement('input') };
+        r.a.className = 'mn'; r.a.inputMode = 'decimal'; r.a.placeholder = 'Jumlah'; r.a.value = it.amt ? nf(it.amt) : ''; r.a.oninput = () => { fi(r.a); onTot() };
+        const wrap = document.createElement('div'); wrap.className = 'mn-wrap'; wrap.style.cssText = 'display:flex;gap:4px;align-items:center;min-width:0'; wrap.append(r.a);
+        if (need) { const sb = document.createElement('button'); sb.type = 'button'; sb.className = 'sm'; sb.textContent = 'Sisa'; sb.title = 'Isi dengan sisa yang belum terpenuhi'; sb.style.cssText = 'flex:none;padding:4px 7px;font-size:11px'; sb.onclick = () => { const rest = need() - rs.filter(z => z !== r).reduce((t, z) => t + pn(z.a.value), 0); r.a.value = rest > 0 ? nf(rest) : ''; onTot() }; wrap.append(sb) }
+        const cb = document.createElement('button'); cb.type = 'button'; cb.className = 'ico'; cb.title = 'Kalkulator'; cb.innerHTML = ic('calc'); cb.style.cssText = 'flex:none;width:34px;height:34px;padding:4px;border-radius:8px'; cb.onclick = () => showCalculator(r.a); wrap.append(cb);
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'ico'; b.title = 'Hapus baris'; b.innerHTML = ic('x'); b.onclick = () => { rs.splice(rs.indexOf(r), 1); d.remove(); if (rs.length < (min || 0)) add({}); onTot() };
+        d.append(r.p, wrap, b); host.append(d); rs.push(r)
+      };
+      (items && items.length ? items : (min ? [{}] : [])).forEach(add);
+      return { add: () => add({}), n: () => rs.length, one: () => rs.length == 1 ? rs[0] : null, get: () => rs.map(r => ({ [key]: r.p.value(), amt: pn(r.a.value) })), sum: () => rs.reduce((t, r) => t + pn(r.a.value), 0) }
+    }
     const dlist = () => `<datalist id=nl>${[...new Set(L('tx').map(t => t.note).filter(Boolean))].slice(-300).map(n => `<option value="${e(n)}">`).join('')}</datalist>`;
     // ---------- Form transaksi ----------
     function feeForm(x, done) {
@@ -3126,40 +3143,102 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       q('#fcx').onclick = Mo.close;
       q('#fo').onclick = () => { done(c.get().filter(i => i.cat && i.amt)); Mo.close() }
     }
+    const dateOk = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
     function txForm(old) {
-      const defAcc = activeMutId || ''; const x = old ? { ...old } : { type: 'out', date: today(), acc: defAcc, items: [{}] }, Mo = modal(false, true); let pa, pb, cr; const q = s => Mo.querySelector(s);
-      const grab = () => { x.date = q('#fd').value; x.note = q('#fn').value; x.desc = q('#fx').value; x.acc = pa.value(); if (pb) x.to = pb.value(); if (x.type == 'tf') { x.amt = pn(q('#fa').value); if (!(x.feeItems && x.feeItems.length)) x.fee = pn(q('#ff').value) } else x.items = cr.get() };
+      const isNew = !old || !old.id, pre = old || {}, defAcc = pre.acc || activeMutId || '';
+      const x = isNew ? { ...pre, type: pre.type || 'out', acc: defAcc, items: pre.items || [{}], date: pre.date || today() } : { ...old };
+      if (!x.date) x.date = today();
+      if (x.type == 'out') { x.srcs = srcOf(x).map(r => ({ ...r })); x.mv = (x.mv || []).map(m => ({ ...m })) }
+      const Mo = modal(false, true); let pa, pb, cr, srr, mrr; const q = s => Mo.querySelector(s);
+      const grab = () => {
+        x.date = q('#fd').value; x.note = q('#fn').value; x.desc = q('#fx').value;
+        if (x.type == 'out') { x.srcs = srr.get(); x.mv = mrr.get(); x.items = cr.get(); x.acc = (x.srcs[0] || {}).acc || '' }
+        else { x.acc = pa.value(); if (pb) x.to = pb.value(); if (x.type == 'tf') { x.amt = pn(q('#fa').value); if (!(x.feeItems && x.feeItems.length)) x.fee = pn(q('#ff').value) } else x.items = cr.get() }
+      };
       const draw = () => {
-        const ty = x.type, fl = x.feeItems && x.feeItems.length; Mo.innerHTML = `<h3>${old ? 'Edit' : 'Catat'} transaksi</h3><div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}">${l}</button>`).join('')}</div>
- <label>Tanggal</label><input type=date id=fd value="${x.date}">
- <label>${ty == 'in' ? 'Masuk ke aset' : ty == 'out' ? 'Dibayar dari aset' : 'Dari aset / liabilitas'}</label><div id=pa></div>${ty == 'tf' ? `<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px"><label style="margin:0">Ke aset / liabilitas</label><button type=button class=sm id=btn-sw style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-size:12px;border-radius:8px;background:var(--cd);color:var(--ac);border:1px solid var(--bd);cursor:pointer">${ic('swap')} Tukar (Dari ⇄ Ke)</button></div><div id=pb></div>` : ''}
- ${ty == 'tf' ? `<label>Jumlah</label><div style="display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('fa', x.amt)}</div><button type=button class=ico id=calc-fa title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><label>Biaya transfer / admin (opsional)</label><div class=row style="margin:0"><div style="flex:1;display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('ff', x.fee)}</div><button type=button class=ico id=calc-ff title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><button id=fk class=sm style="flex:none">${fl ? x.feeItems.length + ' kategori ✎' : 'Atur kategori'}</button></div>` : `<label>Kategori ${ty == 'in' ? 'penerimaan' : 'pengeluaran'} (bisa lebih dari satu)</label><div id=it></div><button id=ad class=sm>+ Tambah kategori</button> <b id=tt style="float:right"></b>`}
+        const ty = x.type, fl = x.feeItems && x.feeItems.length;
+        const PA = `<label>${ty == 'in' ? 'Masuk ke aset' : 'Dari aset / liabilitas'}</label><div id=pa></div>`;
+        const SW = `<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px"><label style="margin:0">Ke aset / liabilitas</label><button type=button class=sm id=btn-sw style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-size:12px;border-radius:8px;background:var(--cd);color:var(--ac);border:1px solid var(--bd);cursor:pointer">${ic('swap')} Tukar (Dari ⇄ Ke)</button></div><div id=pb></div>`;
+        const TF = `<label>Jumlah</label><div style="display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('fa', x.amt)}</div><button type=button class=ico id=calc-fa title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><label>Biaya transfer / admin (opsional)</label><div class=row style="margin:0"><div style="flex:1;display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('ff', x.fee)}</div><button type=button class=ico id=calc-ff title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><button id=fk class=sm style="flex:none">${fl ? x.feeItems.length + ' kategori ✎' : 'Atur kategori'}</button></div>`;
+        const CT = `<label>Kategori ${ty == 'in' ? 'penerimaan' : 'pengeluaran'} (bisa lebih dari satu)</label><div id=it></div><button id=ad class=sm>+ Tambah kategori</button> <b id=tt style="float:right"></b>`;
+        const OUT = `<label>Dibayar dari (boleh lebih dari satu sumber dana)</label><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button>
+ <label>Kategori pengeluaran (bisa lebih dari satu)</label><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button>
+ <label>Pindah buku / bayar utang (opsional, bisa lebih dari satu)</label><div id=mv></div><button type=button id=mad class=sm>+ Tambah tujuan pindah buku / utang</button>
+ <div id=tt class=mut style="margin:10px 0 2px;font-size:13px;line-height:1.5"></div>`;
+        Mo.innerHTML = `<h3>${isNew ? 'Catat' : 'Edit'} transaksi</h3><div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}">${l}</button>`).join('')}</div>
+ <label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=fd required value="${e(x.date)}">
+ ${ty == 'out' ? OUT : PA + (ty == 'tf' ? SW : '') + (ty == 'tf' ? TF : CT)}
  <label>Catatan</label><input id=fn list=nl value="${e(x.note)}" autocomplete=off placeholder="Ketik; saran dari catatan sebelumnya muncul">${dlist()}<label>Deskripsi (opsional)</label><textarea id=fx rows=2 placeholder="Rincian tambahan: nama barang, tujuan, keterangan…">${e(x.desc)}</textarea>
- <div class=row><button id=sv class=pri>Simpan</button>${old ? '<button id=dl class=dng>Hapus</button>' : ''}<button id=cx>Batal</button></div>`;
-        pa = picker('acc', ty == 'tf' ? null : 'A', x.acc); q('#pa').append(pa); pb = null; if (ty == 'tf') {
-          pb = picker('acc', null, x.to); q('#pb').append(pb); if (fl) q('#ff').readOnly = true; q('#fk').onclick = () => { grab(); feeForm(x, it => { x.feeItems = it; x.fee = it.reduce((s, i) => s + i.amt, 0); draw() }) };
-          const swBtn = q('#btn-sw'); if (swBtn) swBtn.onclick = () => { grab(); const tmp = x.acc; x.acc = x.to; x.to = tmp; draw() };
-          const cFa = q('#calc-fa'); if (cFa) cFa.onclick = () => showCalculator(q('#fa'));
-          const cFf = q('#calc-ff'); if (cFf) cFf.onclick = () => showCalculator(q('#ff'))
+ <div class=row><button id=sv class=pri>Simpan</button>${isNew ? '' : '<button id=dl class=dng>Hapus</button>'}<button id=cx>Batal</button></div>`;
+        if (ty == 'out') {
+          const upd = () => {
+            const E = cr.sum(), M = mrr.sum(), T = E + M, one = srr.one(); if (one) one.a.value = T ? nf(T) : '';
+            const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1;
+            q('#tt').innerHTML = `Pengeluaran <b>${fm(E)}</b>${M ? ` + Pindah/utang <b>${fm(M)}</b>` : ''} = Total keluar <b>${fm(T)}</b>` + (srr.n() > 1 ? `<br><span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : '')
+          };
+          srr = accRows(q('#sr'), 'acc', 'A', x.srcs, upd, () => cr.sum() + mrr.sum(), 1); cr = catRows(q('#it'), 'E', x.items, upd); mrr = accRows(q('#mv'), 'to', null, x.mv, upd, null, 0);
+          q('#sad').onclick = () => { srr.add(); upd() }; q('#ad').onclick = () => { cr.add() }; q('#mad').onclick = () => { mrr.add(); upd() }; upd()
+        } else {
+          pa = picker('acc', ty == 'tf' ? null : 'A', x.acc); q('#pa').append(pa); pb = null;
+          if (ty == 'tf') {
+            pb = picker('acc', null, x.to); q('#pb').append(pb); if (fl) q('#ff').readOnly = true; q('#fk').onclick = () => { grab(); feeForm(x, it => { x.feeItems = it; x.fee = it.reduce((t, i) => t + i.amt, 0); draw() }) };
+            const swBtn = q('#btn-sw'); if (swBtn) swBtn.onclick = () => { grab(); const tmp = x.acc; x.acc = x.to; x.to = tmp; draw() };
+            const cFa = q('#calc-fa'); if (cFa) cFa.onclick = () => showCalculator(q('#fa'));
+            const cFf = q('#calc-ff'); if (cFf) cFf.onclick = () => showCalculator(q('#ff'))
+          } else { const t = () => q('#tt').textContent = 'Total: ' + fm(cr.sum()); cr = catRows(q('#it'), ty == 'in' ? 'I' : 'E', x.items, t); q('#ad').onclick = () => { cr.add() }; t() }
         }
-        else { const t = () => q('#tt').textContent = 'Total: ' + fm(cr.sum()); cr = catRows(q('#it'), ty == 'in' ? 'I' : 'E', x.items, t); q('#ad').onclick = () => { cr.add() }; t() }
-        Mo.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { grab(); if ((b.dataset.ty == 'in') != (x.type == 'in')) x.items = [{}]; x.type = b.dataset.ty; draw() });
+        Mo.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { const nt = b.dataset.ty; grab(); if ((nt == 'in') != (x.type == 'in')) x.items = [{}]; if (nt == 'out' && x.type != 'out') { x.srcs = [{ acc: x.acc, amt: 0 }]; x.mv = [] } x.type = nt; draw() });
+        const fdEl = q('#fd'), svEl = q('#sv'), chkD = () => { const ok = dateOk(fdEl.value); svEl.disabled = !ok; fdEl.style.borderColor = ok ? '' : 'var(--out)' };
+        fdEl.oninput = fdEl.onchange = chkD; chkD();
         q('#cx').onclick = Mo.close;
-        q('#sv').onclick = () => {
-          grab(); if (!x.acc) return toast('Pilih aset/akun'); const d = { ...x, t: 'tx', id: x.id || uid() };
-          if (d.type == 'tf') { if (!d.to || d.to == d.acc || !d.amt) return toast('Lengkapi akun tujuan dan jumlah'); d.items = []; d.feeItems = d.feeItems || []; d.fee = d.feeItems.length ? d.feeItems.reduce((s, i) => s + i.amt, 0) : d.fee || 0 }
-          else { d.items = d.items.filter(i => i.cat && i.amt); if (!d.items.length) return toast('Pilih kategori dan isi jumlah'); d.amt = d.items.reduce((s, i) => s + i.amt, 0); delete d.to; delete d.fee; delete d.feeItems }
+        svEl.onclick = () => {
+          grab(); if (!dateOk(x.date)) { chkD(); return toast('Tanggal wajib diisi') }
+          const d = { ...x, t: 'tx', id: x.id || uid() };
+          if (d.type == 'tf') { if (!d.acc) return toast('Pilih aset/akun'); if (!d.to || d.to == d.acc || !d.amt) return toast('Lengkapi akun tujuan dan jumlah'); d.items = []; d.feeItems = d.feeItems || []; d.fee = d.feeItems.length ? d.feeItems.reduce((t, i) => t + i.amt, 0) : d.fee || 0; delete d.srcs; delete d.mv }
+          else if (d.type == 'out') {
+            const items = d.items.filter(i => i.cat && i.amt), mv = new Map(), sr2 = new Map();
+            for (const m of d.mv || []) if (m.to && m.amt) mv.set(m.to, (mv.get(m.to) || 0) + m.amt);
+            for (const r of d.srcs || []) if (r.acc) sr2.set(r.acc, (sr2.get(r.acc) || 0) + (r.amt || 0));
+            if (!sr2.size) return toast('Pilih sumber dana');
+            if (!items.length && !mv.size) return toast('Isi kategori pengeluaran atau tujuan pindah buku / bayar utang');
+            if ([...mv.keys()].some(k => sr2.has(k))) return toast('Tujuan pindah buku tidak boleh sama dengan sumber dana');
+            const E = items.reduce((t, i) => t + i.amt, 0), M = [...mv.values()].reduce((t, v) => t + v, 0), T = E + M, srcs = [...sr2].map(([acc, amt]) => ({ acc, amt })), S = srcs.reduce((t, r) => t + r.amt, 0);
+            if (srcs.length == 1) srcs[0].amt = T; else if (Math.abs(S - T) >= 1) return toast('Total sumber dana (' + fm(S) + ') harus sama dengan total keluar (' + fm(T) + ')');
+            d.items = items; d.amt = E; d.acc = srcs[0].acc; if (srcs.length > 1) d.srcs = srcs; else delete d.srcs; if (mv.size) d.mv = [...mv].map(([to, amt]) => ({ to, amt })); else delete d.mv; delete d.to; delete d.fee; delete d.feeItems
+          }
+          else { if (!d.acc) return toast('Pilih aset/akun'); d.items = d.items.filter(i => i.cat && i.amt); if (!d.items.length) return toast('Pilih kategori dan isi jumlah'); d.amt = d.items.reduce((t, i) => t + i.amt, 0); delete d.to; delete d.fee; delete d.feeItems; delete d.srcs; delete d.mv }
           save(d); Mo.close()
         };
-        if (old) q('#dl').onclick = () => { if (confirm('Hapus transaksi ini?')) { del(old); Mo.close() } }
+        if (!isNew) q('#dl').onclick = () => { if (confirm('Hapus transaksi ini?')) { del(old); Mo.close() } }
       };
       draw()
     }
     const ed = id => can() && txForm(R.get(id));
     function liaForm(id, mode) {
-      const Mo = modal(), q = s => Mo.querySelector(s), add = mode == 'add', pk = picker('acc', 'A', '');
-      Mo.innerHTML = `<h3>${add ? 'Tambah utang' : 'Bayar / kurangi utang'}</h3><p class=mut>${e(path(id))}</p><label>Tanggal</label><input type=date id=ld value="${today()}"><label>${add ? 'Dana diterima di aset' : 'Dibayar dari aset'}</label><div id=lp></div><label>Jumlah</label>${mi('la', '')}<label>Catatan</label><input id=ln list=nl autocomplete=off>${dlist()}<div class=row><button class=pri id=ls>Simpan</button><button id=lc>Batal</button></div>`; q('#lp').append(pk); q('#lc').onclick = Mo.close;
-      q('#ls').onclick = () => { const a = pn(q('#la').value), p = pk.value(); if (!p || !a) return toast('Pilih aset dan isi jumlah'); save({ id: uid(), t: 'tx', type: 'tf', date: q('#ld').value, acc: add ? id : p, to: add ? p : id, amt: a, fee: 0, feeItems: [], items: [], note: q('#ln').value || (add ? 'Tambah utang' : 'Bayar utang') }); Mo.close() }
+      const Mo = modal(), q = s => Mo.querySelector(s), add = mode == 'add'; let pk, srr;
+      Mo.innerHTML = `<h3>${add ? 'Tambah utang' : 'Bayar / kurangi utang'}</h3><p class=mut>${e(path(id))}</p><label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=ld required value="${today()}">` +
+        (add ? `<label>Dana diterima di aset</label><div id=lp></div><label>Jumlah</label>${mi('la', '')}` : `<label>Jumlah dibayar</label>${mi('la', '')}<label>Dibayar dari aset (boleh lebih dari satu sumber dana)</label><div id=lp></div><button type=button id=lad class=sm>+ Tambah sumber dana</button><div id=lt class=mut style="margin:8px 0 0;font-size:13px"></div>`) +
+        `<label>Catatan</label><input id=ln list=nl autocomplete=off>${dlist()}<div class=row><button class=pri id=ls>Simpan</button><button id=lc>Batal</button></div>`;
+      if (add) { pk = picker('acc', 'A', ''); q('#lp').append(pk) }
+      else {
+        const upd = () => { const T = pn(q('#la').value), one = srr.one(); if (one) one.a.value = T ? nf(T) : ''; const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1; q('#lt').innerHTML = srr.n() > 1 ? `<span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : '' };
+        srr = accRows(q('#lp'), 'acc', 'A', [], upd, () => pn(q('#la').value), 1); q('#lad').onclick = () => { srr.add(); upd() }; q('#la').addEventListener('input', upd)
+      }
+      const ld = q('#ld'), ls = q('#ls'), chk = () => { const ok = dateOk(ld.value); ls.disabled = !ok; ld.style.borderColor = ok ? '' : 'var(--out)' }; ld.oninput = ld.onchange = chk; chk();
+      q('#lc').onclick = Mo.close;
+      ls.onclick = () => {
+        if (!dateOk(ld.value)) { chk(); return toast('Tanggal wajib diisi') }
+        const a = pn(q('#la').value), note = q('#ln').value || (add ? 'Tambah utang' : 'Bayar utang');
+        if (add) { const p = pk.value(); if (!p || !a) return toast('Pilih aset dan isi jumlah'); save({ id: uid(), t: 'tx', type: 'tf', date: ld.value, acc: id, to: p, amt: a, fee: 0, feeItems: [], items: [], note }); return Mo.close() }
+        if (!a) return toast('Isi jumlah yang dibayar');
+        const m = new Map(); for (const r of srr.get()) if (r.acc) m.set(r.acc, (m.get(r.acc) || 0) + r.amt);
+        if (!m.size) return toast('Pilih sumber dana'); if (m.has(id)) return toast('Sumber dana tidak boleh sama dengan akun utang');
+        const srcs = [...m].map(([acc, amt]) => ({ acc, amt })), S = srcs.reduce((t, r) => t + r.amt, 0);
+        if (srcs.length > 1 && Math.abs(S - a) >= 1) return toast('Total sumber dana (' + fm(S) + ') harus sama dengan jumlah dibayar (' + fm(a) + ')');
+        if (srcs.length == 1) save({ id: uid(), t: 'tx', type: 'tf', date: ld.value, acc: srcs[0].acc, to: id, amt: a, fee: 0, feeItems: [], items: [], note });
+        else save({ id: uid(), t: 'tx', type: 'out', date: ld.value, acc: srcs[0].acc, srcs, mv: [{ to: id, amt: a }], items: [], amt: 0, note });
+        Mo.close()
+      }
     }
     // ---------- Kelola akun & kategori ----------
     function nodeForm(t, kind, id, par) {
@@ -3167,7 +3246,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       Mo.innerHTML = `<h3>${o ? 'Edit' : 'Tambah'} ${isA ? 'akun' : 'kategori'}</h3><label>Nama</label><input id=nm2 value="${e(o ? o.n : '')}" autocomplete=off><label>Induk — ganti untuk memindahkan ke induk lain, atau pilih "(Induk teratas)"</label><div id=pp></div>${isA ? `<label>Saldo awal${kind != 'A' ? ' (jumlah utang / modal)' : ''}</label>${mi('so', o ? (o.open || 0) * sg(kind) : 0)}` : ''}<div class=row><button class=pri id=ns>Simpan</button><button id=nc>Batal</button></div>`; q('#pp').append(pk); q('#nc').onclick = Mo.close; setTimeout(() => q('#nm2').focus(), 50);
       q('#ns').onclick = () => { const n = q('#nm2').value.trim(); if (!n) return toast('Isi nama'); const p = pk.value(), d = { ...(o || { id: uid(), t, kind }), n, p }; if (isA) d.open = pn(q('#so').value) * sg(kind); if (p) ox.add(p); save(d); Mo.close() }
     }
-    function td(id) { const o = R.get(id); if (L(o.t).some(x => x.p === id) || L('pos').some(p => (p.cats || []).includes(id) || (p.accs || []).includes(id)) || L('tx').some(x => x.acc == id || x.to == id || (x.items || []).some(i => i.cat == id) || (x.feeItems || []).some(i => i.cat == id))) return toast('Tidak bisa dihapus: punya sub atau sudah dipakai transaksi. Gunakan Edit untuk memindahkan.'); if (confirm('Hapus ' + o.n + '?')) del(o) }
+    function td(id) { const o = R.get(id); if (L(o.t).some(x => x.p === id) || L('pos').some(p => (p.cats || []).includes(id) || (p.accs || []).includes(id)) || L('tx').some(x => accsOf(x).includes(id) || (x.items || []).some(i => i.cat == id) || (x.feeItems || []).some(i => i.cat == id))) return toast('Tidak bisa dihapus: punya sub atau sudah dipakai transaksi. Gunakan Edit untuk memindahkan.'); if (confirm('Hapus ' + o.n + '?')) del(o) }
     const tg = id => { ox.has(id) ? ox.delete(id) : ox.add(id); const m = $('#mg'); m ? m.innerHTML = mgrH(sets == 'acc' ? 'acc' : 'cat') : render() };
     const xa = o => { ox.clear(); if (o) L(sets == 'acc' ? 'acc' : 'cat').forEach(n => ox.add(n.id)); render() };
     function mgrH(t) {
@@ -3245,14 +3324,14 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
  ${tagCard(E)}<section class="cd ins"><h3>${ic('search').replace('class=ic', 'class=ic style="vertical-align:-4px"')} Insight mendalam</h3>${insights(E, In, T, B, ei, ii, nfull).map(x => `<h4>${x[0]}</h4><p>${x[1]}</p>`).join('')}</section>`
     }
     // ---------- Transaksi, neraca ----------
-    const txt = x => [x.date, x.note, x.desc, x.amt, path(x.acc), x.to && path(x.to), ...(x.items || []).map(i => path(i.cat) + ' ' + i.amt + ' ' + (i.tags || []).map(tgn).join(' ')), ...(x.feeItems || []).map(i => path(i.cat))].join(' ').toLowerCase();
+    const txt = x => [x.date, x.note, x.desc, x.amt, ...srcOf(x).map(r => path(r.acc)), x.to && path(x.to), ...(x.mv || []).map(m => path(m.to)), ...(x.items || []).map(i => path(i.cat) + ' ' + i.amt + ' ' + (i.tags || []).map(tgn).join(' ')), ...(x.feeItems || []).map(i => path(i.cat))].join(' ').toLowerCase();
     const sp2 = id => chain(id).slice(-2).join(' › ');
     const row = x => {
       const tf = x.type == 'tf', d = new Date(x.date + 'T00:00'), cs = tf ? [] : [...new Set(x.items.map(i => i.cat))], cn = cs.map(c => R.get(c) ? R.get(c).n : '').filter(Boolean),
       cats = cs.slice(0, 2).map(c => `<span class=ct title="${e(path(c))}">${ic('tag')}${e(sp2(c))}</span>`).join('') + (cs.length > 2 ? `<span class=ct>+${cs.length - 2}</span>` : '');
-      let tpLabel = { in: 'Revenue', out: 'Expense', tf: 'Transfer' }[x.type], tpCls = x.type, sign = x.type == 'out' ? '−' : x.type == 'in' ? '+' : '';
+      const mvO = x.type == 'out' && !(x.items || []).length && (x.mv || []).length; let tpLabel = mvO ? 'Pindah / Bayar' : { in: 'Revenue', out: 'Expense', tf: 'Transfer' }[x.type], tpCls = mvO ? 'tf' : x.type, sign = x.type == 'out' ? '−' : x.type == 'in' ? '+' : '';
       if (tf && st.acc) { const isOut = desc('acc', st.acc).includes(x.acc); tpLabel = isOut ? 'Transfer Keluar' : 'Transfer Masuk'; tpCls = isOut ? 'tf-out' : 'tf-in'; sign = isOut ? '−' : '+' }
-      return `<div class="tx ${x.type} ${tpCls}" onclick="ed('${x.id}')"><div class=dt title="${fmtDate(x.date)}"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${MN[d.getMonth()]} ${d.getFullYear()}</small></div><div class=mn2><b class=nt>${e(x.note || (tf ? 'Transfer' : cn.join(', ')) || '-')}</b>${x.desc ? `<i class=ds>${e(x.desc)}</i>` : ''}<div class=cp><span class=ac title="${e(path(x.acc))}">${ic('bank')}${e(sp2(x.acc))}</span>${tf ? `<span class=ac title="${e(path(x.to))}">→ ${e(sp2(x.to))}</span>` : ''}${cats}${[...new Set((x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []))].map(tgChip).join('')}${x.fee ? `<span class=ct>admin ${fm(x.fee)}</span>` : ''}</div></div><div class=am><span class="tp ${tpCls}">${tpLabel}</span><b>${sign}${fm(x.amt)}</b><small>${x.tm || ''}</small></div></div>`
+      return `<div class="tx ${x.type} ${tpCls}" onclick="ed('${x.id}')"><div class=dt title="${fmtDate(x.date)}"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${MN[d.getMonth()]} ${d.getFullYear()}</small></div><div class=mn2><b class=nt>${e(x.note || (tf || mvO ? 'Transfer' : cn.join(', ')) || '-')}</b>${x.desc ? `<i class=ds>${e(x.desc)}</i>` : ''}<div class=cp>${(x.type == 'out' ? srcOf(x) : [{ acc: x.acc }]).map(r => `<span class=ac title="${e(path(r.acc))}">${ic('bank')}${e(sp2(r.acc))}</span>`).join('')}${tf ? `<span class=ac title="${e(path(x.to))}">→ ${e(sp2(x.to))}</span>` : ''}${(x.mv || []).map(m => `<span class=ac title="${e(path(m.to))}">→ ${e(sp2(m.to))}</span>`).join('')}${cats}${[...new Set((x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []))].map(tgChip).join('')}${x.fee ? `<span class=ct>admin ${fm(x.fee)}</span>` : ''}</div></div><div class=am><span class="tp ${tpCls}">${tpLabel}</span><b>${sign}${fm(outTot(x))}</b><small>${x.tm || ''}</small></div></div>`
     };
 
     const vList = () => navH(st, 'st') + `<input id=sq placeholder="🔍 Cari catatan, kategori, akun, tanggal, jumlah…" value="${e(st.q)}" oninput="st.q=this.value;fl()"><div id=fbar></div><div id=lst></div>`;
@@ -3263,18 +3342,18 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     function fpick(t) { const Mo = modal(), pk = picker(t, null, st[t], null, '', t == 'acc' ? '(Semua akun)' : '(Semua kategori)'); Mo.innerHTML = `<h3>Filter ${t == 'acc' ? 'akun neraca' : 'kategori'}</h3><p class=mut>Pilih sampai level yang diinginkan; sub-${t == 'acc' ? 'akun' : 'kategori'} ikut tersaring.</p><div id=fp></div><div class=row><button class=pri id=ok>Terapkan</button><button id=cl>Batal</button></div>`; Mo.querySelector('#fp').append(pk); Mo.querySelector('#cl').onclick = Mo.close; Mo.querySelector('#ok').onclick = () => { st[t] = pk.value(); Mo.close(); fbar(); fl() } }
     function fl() {
       const q = st.q.trim().toLowerCase(), [a, b] = rng(st), ia = st.acc ? new Set(desc('acc', st.acc)) : null, ca = st.cat ? new Set(desc('cat', st.cat)) : null,
-      matchType = x => { if (!st.type) return true; if (st.type == 'in' || st.type == 'out') return x.type == st.type; if (st.type == 'tf') return x.type == 'tf'; if (st.type == 'tf_out') { if (x.type != 'tf') return false; return ia ? ia.has(x.acc) : true } if (st.type == 'tf_in') { if (x.type != 'tf') return false; return ia ? ia.has(x.to) : true } return true },
-      xs = LT().filter(x => matchType(x) && (!ia || ia.has(x.acc) || (x.to && ia.has(x.to))) && (!ca || (x.items || []).some(i => ca.has(i.cat)) || (x.feeItems || []).some(i => ca.has(i.cat))) && (!st.tag || (x.items || []).concat(x.feeItems || []).some(i => (i.tags || []).includes(st.tag)))).filter(x => q ? txt(x).includes(q) : x.date >= a && x.date <= b).sort((p, r) => r.date.localeCompare(p.date) || (r.tm || '').localeCompare(p.tm || '') || r.ts - p.ts), sm = t => xs.filter(x => x.type == t).reduce((s, x) => s + x.amt, 0);
+      matchType = x => { if (!st.type) return true; const mvx = x.type == 'out' && (x.mv || []).length; if (st.type == 'in') return x.type == 'in'; if (st.type == 'out') return x.type == 'out' && (!mvx || (x.items || []).length > 0); if (st.type == 'tf') return x.type == 'tf' || !!mvx; if (st.type == 'tf_out') { if (x.type == 'tf') return ia ? ia.has(x.acc) : true; return !!mvx && (ia ? srcOf(x).some(r => ia.has(r.acc)) : true) } if (st.type == 'tf_in') { if (x.type == 'tf') return ia ? ia.has(x.to) : true; return !!mvx && (ia ? x.mv.some(m => ia.has(m.to)) : true) } return true },
+      xs = LT().filter(x => matchType(x) && (!ia || accsOf(x).some(a => ia.has(a))) && (!ca || (x.items || []).some(i => ca.has(i.cat)) || (x.feeItems || []).some(i => ca.has(i.cat))) && (!st.tag || (x.items || []).concat(x.feeItems || []).some(i => (i.tags || []).includes(st.tag)))).filter(x => q ? txt(x).includes(q) : x.date >= a && x.date <= b).sort((p, r) => r.date.localeCompare(p.date) || (r.tm || '').localeCompare(p.tm || '') || r.ts - p.ts), sm = t => xs.filter(x => x.type == t).reduce((s, x) => s + x.amt, 0);
       $('#lst').innerHTML = (xs.length ? `<div class="cd tr" style="border:0;padding:8px 12px;margin:6px 0"><small>${xs.length} transaksi${q ? ' (hasil pencarian semua tanggal)' : ''}</small><small>Masuk <b style="color:var(--in)">${fm(sm('in'))}</b> · Keluar <b style="color:var(--out)">${fm(sm('out'))}</b></small></div>` + xs.map(row).join('') : '<p class=mt>Tidak ada transaksi</p>')
     }
     let nb = { m: 'now', d: '' };
     function nbU() { if (nb.m == 'now') return ['', '']; if (nb.m == 'date') return [nb.d || today(), '']; const [a, b] = pR(nb.m), p = new Date(a + 'T00:00'); p.setDate(p.getDate() - 1); return [b, fd(p)] }
-    const tree = (id, d, u, s) => { const a = R.get(id), ch = kids('acc', id), v = bal(id, u) * sg(a.kind), dl = s ? v - bal(id, s) * sg(a.kind) : 0; return `<div class=tr style="padding-left:${d * 18}px"><span class=nm onclick="mut('${id}')" style="flex:1">${e(a.n)}</span><span style="text-align:right"><b>${fmn(v)}</b>${s && dl ? `<small class="dd ${dl > 0 ? 'up' : 'dn'}">${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))}</small>` : ''}</span>${can() && !u && a.kind == 'L' && !ch.length ? `<span style="display:flex;gap:4px"><button class=sm onclick="liaForm('${id}','add')">+ Utang</button><button class=sm onclick="liaForm('${id}','pay')">Bayar</button></span>` : ''}</div>` + ch.map(c => tree(c.id, d + 1, u, s)).join('') };
+    const tree = (id, d, u, s) => { const a = R.get(id), ch = kids('acc', id), v = bal(id, u) * sg(a.kind), dl = s ? v - bal(id, s) * sg(a.kind) : 0; return `<div class=tr onclick="mut('${id}')" title="Lihat mutasi" style="padding-left:${d * 18}px;cursor:pointer"><span class=nm style="flex:1">${e(a.n)}</span><span style="text-align:right"><b>${fmn(v)}</b>${s && dl ? `<small class="dd ${dl > 0 ? 'up' : 'dn'}">${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))}</small>` : ''}</span>${can() && !u && a.kind == 'L' && !ch.length ? `<span style="display:flex;gap:4px"><button class=sm onclick="event.stopPropagation();liaForm('${id}','add')">+ Utang</button><button class=sm onclick="event.stopPropagation();liaForm('${id}','pay')">Bayar</button></span>` : ''}</div>` + ch.map(c => tree(c.id, d + 1, u, s)).join('') };
     function vBS() {
       const [u, s] = nbU(), keys = Array.from({ length: 36 }, (_, i) => addM(pKey(today()), -i)),
       ctl = `<div class=cd style="padding:10px"><div class=row style="margin:0;align-items:center"><select onchange="nb.m=this.value;render()"><option value=now ${nb.m == 'now' ? 'selected' : ''}>Neraca saat ini</option><option value=date ${nb.m == 'date' ? 'selected' : ''}>Per tanggal tertentu…</option>${keys.map(k => `<option value="${k}" ${nb.m == k ? 'selected' : ''}>Akhir periode ${kl(k)}</option>`).join('')}</select>${nb.m == 'date' ? `<input type=date value="${nb.d || today()}" onchange="nb.d=this.value;render()">` : ''}</div>${u ? `<p class=mut style="margin:6px 0 0;font-size:13px">Neraca per <b>${fmtDate(u)}</b>${s ? '. Angka kecil di bawah saldo = perubahan selama periode itu' : ''}.</p>` : ''}</div>`,
       sec = (k, t) => { const r = tops(k); return r.length || (!VIS && k != 'Q') ? `<section class=cd><h3>${t}</h3>${r.map(n => tree(n.id, 0, u, s)).join('') || '<p class=mt>Belum ada akun</p>'}<div class="tr tot"><span>Total ${t}</span><span style="text-align:right"><b>${fmn(tk(k, u))}</b>${s ? (() => { const dl = tk(k, u) - tk(k, s); return dl ? `<small class="dd ${dl > 0 ? 'up' : 'dn'}">${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))}</small>` : '' })() : ''}</span></div></section>` : '' };
-      return ctl + sec('A', 'Aset') + sec('L', 'Liabilitas') + sec('Q', 'Ekuitas') + '<p class=mt>Ketuk nama akun untuk melihat mutasi masuk/keluar.</p>'
+      return ctl + sec('A', 'Aset') + sec('L', 'Liabilitas') + sec('Q', 'Ekuitas') + '<p class=mt>Ketuk nama atau nilai akun untuk melihat mutasi masuk/keluar.</p>'
     }
 
     let mutFilter = { period: 'month', from: '', to: '', q: '', type: '', page: 1 };
@@ -3323,7 +3402,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const s = sg(a.kind);
       const [pFrom, pTo, pLabel] = getMutPeriodRange();
       const baseOpen = [...ids].reduce((t, x) => t + (R.get(x).open || 0), 0);
-      const xs = L('tx').filter(x => ids.has(x.acc) || ids.has(x.to)).sort((p, q) => p.date.localeCompare(q.date) || p.ts - q.ts);
+      const xs = L('tx').filter(x => accsOf(x).some(z => ids.has(z))).sort((p, q) => p.date.localeCompare(q.date) || p.ts - q.ts);
 
       let run = baseOpen;
       let openBal = baseOpen;
@@ -3373,7 +3452,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
                  String(Math.abs(item.d)).includes(qStr) ||
                  (x.items && x.items.some(i => path(i.cat).toLowerCase().includes(qStr))) ||
                  (x.to && path(x.to).toLowerCase().includes(qStr)) ||
-                 (x.acc && path(x.acc).toLowerCase().includes(qStr));
+                 (x.mv || []).some(m => path(m.to).toLowerCase().includes(qStr)) ||
+                 srcOf(x).some(r => path(r.acc).toLowerCase().includes(qStr));
         });
       }
 
@@ -3505,10 +3585,19 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
                       dCol = 'var(--in)';
                       sign = '+';
                       tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
+                    } else if (x.type === 'out' && (x.mv || []).some(m => ids.has(m.to)) && !srcOf(x).some(r => ids.has(r.acc))) {
+                      tpLabel = a.kind === 'L' ? 'Bayar Utang' : 'Transfer Masuk';
+                      tpCls = 'tf-in';
+                      detail = 'Dari ' + srcOf(x).map(r => path(r.acc)).join(' + ');
+                      dCol = '#0e9f8e';
+                      sign = d > 0 ? '+' : '-';
+                      tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
                     } else if (x.type === 'out') {
-                      tpLabel = 'Expense';
+                      tpLabel = (x.items || []).length || !(x.mv || []).length ? 'Expense' : 'Pindah / Bayar';
                       tpCls = 'out';
                       detail = (x.items || []).map(i => path(i.cat)).filter(Boolean).join(', ');
+                      if ((x.mv || []).length) detail += (detail ? ' · ' : '') + 'Ke ' + x.mv.map(m => path(m.to)).join(', ');
+                      if (srcOf(x).length > 1) detail += (detail ? ' · ' : '') + 'dari ' + srcOf(x).length + ' sumber';
                       dCol = 'var(--out)';
                       sign = '-';
                       tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>`;
@@ -3726,8 +3815,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     function exX() {
       const wb = XLSX.utils.book_new(), A = (n, r) => XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(r), n), da = dep('acc'), dc = dep('cat'), KN = { A: 'Aset', L: 'Liabilitas', Q: 'Ekuitas' };
       A('Transaksi', L('tx').sort((a, b) => a.date.localeCompare(b.date)).flatMap(x => {
-        const base = (j, c, v, n, tg) => ({ ID: x.id, Tanggal: x.date, Waktu: x.tm || '', Jenis: j, ...pcs('Akun', x.acc, da), ...pcs('Ke Akun', x.to, da), ...pcs('Kategori', c, dc), Jumlah: v, Catatan: n || x.note || '', Deskripsi: x.desc || '', Tag: (tg || []).map(tgn).filter(Boolean).join(', ') });
-        return x.type == 'tf' ? [{ ...base('Transfer', '', x.amt) }, ...feeOf(x).map(i => base('Biaya Transfer', i.cat, i.amt))] : x.items.map(i => base(x.type == 'in' ? 'Revenue' : 'Expense', i.cat, i.amt, '', i.tags))
+        const base = (j, c, v, n, tg) => ({ ID: x.id, Tanggal: x.date, Waktu: x.tm || '', Jenis: j, ...pcs('Akun', x.acc, da), ...pcs('Ke Akun', x.to, da), ...pcs('Kategori', c, dc), Jumlah: v, Catatan: n || x.note || '', Deskripsi: x.desc || '', Tag: (tg || []).map(tgn).filter(Boolean).join(', '), 'Sumber Dana (split)': x.type == 'out' && srcOf(x).length > 1 ? srcOf(x).map(r => path(r.acc) + ': ' + r.amt).join('; ') : '' });
+        return x.type == 'tf' ? [{ ...base('Transfer', '', x.amt) }, ...feeOf(x).map(i => base('Biaya Transfer', i.cat, i.amt))] : [...x.items.map(i => base(x.type == 'in' ? 'Revenue' : 'Expense', i.cat, i.amt, '', i.tags)), ...(x.type == 'out' ? (x.mv || []).map(m => ({ ...base('Transfer', '', m.amt), ...pcs('Ke Akun', m.to, da) })) : [])]
       }));
       A('Akun', L('acc').sort((a, b) => path(a.id).localeCompare(path(b.id))).map(a => ({ Jenis: KN[a.kind], ...pcs('Akun', a.id, da), 'Saldo Awal': (a.open || 0) * sg(a.kind), Saldo: bal(a.id) * sg(a.kind) })));
       A('Kategori', L('cat').sort((a, b) => path(a.id).localeCompare(path(b.id))).map(c => ({ Jenis: c.kind == 'I' ? 'Revenue' : 'Expense', ...pcs('Kategori', c.id, dc) })));
@@ -3834,10 +3923,15 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     const BELANJA_URL = 'https://ryantrisyardi-glitch.github.io/BelanjaApp/'; let BEL = new Map(), belBusy = new Set(), unsubB;
     const belSt = d => { const t = R.get('bl_' + d.id); return !t ? 'new' : t.del ? 'skip' : t.srcRev !== d.rev ? 'chg' : 'ok' };
     function belItems(d) { const m = pf().belMap || {}, o = {}; for (const b of d.by || []) { const t = m[b.c] || m._; if (!t || !lv(t)) return null; o[t] = (o[t] || 0) + Math.round(b.amt) } return Object.entries(o).map(([cat, amt]) => ({ cat, amt })) }
-    function belPost(d, quiet) {
-      const it = belItems(d), old = R.get('bl_' + d.id), live = old && !old.del, acc = live ? old.acc : pf().belAcc;
+    function belPost(d, quiet, srcs) {
+      const it = belItems(d), old = R.get('bl_' + d.id), live = old && !old.del, acc = srcs && srcs.length ? srcs[0].acc : live ? old.acc : pf().belAcc;
       if (!acc || !lv(acc)) return quiet || toast('Pilih akun pembayaran belanja dulu'); if (!it) return quiet || toast('Atur pemetaan kategori belanja dulu');
-      const o = { ...(old || {}) }; delete o.del; return save({ ...o, id: 'bl_' + d.id, t: 'tx', type: 'out', date: d.date, tm: d.tm, acc, items: it, amt: it.reduce((s, i) => s + i.amt, 0), note: live ? old.note : 'Belanja', desc: d.items.map(i => i.n + (i.q > 1 ? ' ×' + i.q : '')).join(', ').slice(0, 300), src: 'belanja', srcId: d.id, srcRev: d.rev })
+      const T = it.reduce((s, i) => s + i.amt, 0), o = { ...(old || {}) }; delete o.del; delete o.srcs;
+      let ss = srcs && srcs.length ? srcs : (live && old.srcs && old.srcs.length > 1 ? old.srcs.map(r => ({ ...r })) : null);
+      if (ss && ss.length > 1) { const diff = T - ss.reduce((t, r) => t + r.amt, 0); if (diff) { ss[0].amt += diff; if (ss[0].amt < 0) ss = null } }
+      const base = { ...o, id: 'bl_' + d.id, t: 'tx', type: 'out', date: d.date, tm: d.tm, acc: ss && ss.length > 1 ? ss[0].acc : (ss && ss.length == 1 ? ss[0].acc : acc), items: it, amt: T, note: live ? old.note : 'Belanja', desc: d.items.map(i => i.n + (i.q > 1 ? ' ×' + i.q : '')).join(', ').slice(0, 300), src: 'belanja', srcId: d.id, srcRev: d.rev };
+      if (ss && ss.length > 1) base.srcs = ss;
+      return save(base)
     }
     function belAuto() { const p = pf(); if (!can() || !p.belAuto || !p.belAcc || !lv(p.belAcc)) return; for (const d of BEL.values()) { const key = d.id + d.rev; if (belSt(d) == 'new' && !belBusy.has(key) && belItems(d)) { belBusy.add(key); belPost(d, 1) } } }
     async function belAll() { for (const d of [...BEL.values()].sort((a, b) => a.ts - b.ts)) if (belSt(d) == 'new') { if (belItems(d) && pf().belAcc) await belPost(d, 1); else return toast('Atur akun & pemetaan kategori dulu') } }
@@ -3846,8 +3940,10 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       Mo.querySelector('#bs').onclick = async () => { const v = pk.value(); if (!v) return toast('Pilih dulu'); const p = R.get('pref') || { id: 'pref', t: 'pref' }; await save(kind == 'acc' ? { ...p, belAcc: v } : { ...p, belMap: { ...(p.belMap || {}), [key]: v } }); Mo.close(); belAuto() }
     }
     function belDet(id) {
-      const d = BEL.get(id), s = belSt(d), Mo = modal(1); Mo.innerHTML = `<button class=ico style="float:right" id=cx>${ic('x')}</button><h3>Belanja ${fmtDate(d.date)} ${d.tm}</h3><p>Total <b>${fm(d.total)}</b> · ${d.items.length} produk</p>${(d.by || []).map(b => `<h4>${e((b.emoji || '') + ' ' + b.cn)} <small>${fm(b.amt)}</small></h4>` + d.items.filter(i => i.c == b.c).map(i => `<div class=tr><span>${e(i.n)} <small>${i.q} × ${fm(i.p)}</small></span><b>${fm(i.p * i.q)}</b></div>`).join('')).join('')}<div class=row>${s == 'ok' ? `<button id=bv>Lihat transaksi</button>` : `<button class=pri id=bp>${s == 'chg' ? 'Perbarui transaksi' : 'Catat ke keuangan'}</button>`}</div>`;
-      Mo.querySelector('#cx').onclick = Mo.close; const a = Mo.querySelector('#bp'), v = Mo.querySelector('#bv'); if (a) a.onclick = () => { belPost(d); Mo.close() }; if (v) v.onclick = () => { Mo.close(); ed('bl_' + d.id) }
+      const d = BEL.get(id), s = belSt(d), Mo = modal(1); Mo.innerHTML = `<button class=ico style="float:right" id=cx>${ic('x')}</button><h3>Belanja ${fmtDate(d.date)} ${d.tm}</h3><p>Total <b>${fm(d.total)}</b> · ${d.items.length} produk</p>${(d.by || []).map(b => `<h4>${e((b.emoji || '') + ' ' + b.cn)} <small>${fm(b.amt)}</small></h4>` + d.items.filter(i => i.c == b.c).map(i => `<div class=tr><span>${e(i.n)} <small>${i.q} × ${fm(i.p)}</small></span><b>${fm(i.p * i.q)}</b></div>`).join('')).join('')}${s == 'ok' ? '' : `<label>Dibayar dari (boleh lebih dari satu sumber dana)</label><div id=bsr></div><button type=button id=bsa class=sm>+ Tambah sumber dana</button><div id=bst class=mut style="margin:8px 0 0;font-size:13px"></div>`}<div class=row>${s == 'ok' ? `<button id=bv>Lihat / ubah transaksi</button>` : `<button class=pri id=bp>${s == 'chg' ? 'Perbarui transaksi' : 'Catat ke keuangan'}</button>`}</div>`;
+      Mo.querySelector('#cx').onclick = Mo.close; const a = Mo.querySelector('#bp'), v = Mo.querySelector('#bv'); let srr; const it = belItems(d), T = it ? it.reduce((t, i) => t + i.amt, 0) : 0;
+      if (s != 'ok') { const old = R.get('bl_' + d.id), p0 = pf().belAcc, init = old && !old.del ? srcOf(old).map(r => ({ ...r })) : (p0 && lv(p0) ? [{ acc: p0, amt: T }] : []); const upd = () => { const one = srr.one(); if (one) one.a.value = T ? nf(T) : ''; const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1; Mo.querySelector('#bst').innerHTML = srr.n() > 1 ? `<span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)} dari ${fm(T)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : '' }; srr = accRows(Mo.querySelector('#bsr'), 'acc', 'A', init, upd, () => T, 1); Mo.querySelector('#bsa').onclick = () => { srr.add(); upd() }; upd() }
+      if (a) a.onclick = () => { const m = new Map(); for (const r of srr.get()) if (r.acc) m.set(r.acc, (m.get(r.acc) || 0) + r.amt); if (!m.size) return toast('Pilih sumber dana'); const ss = [...m].map(([acc, amt]) => ({ acc, amt })); if (ss.length == 1) ss[0].amt = T; else if (Math.abs(ss.reduce((t, r) => t + r.amt, 0) - T) >= 1) return toast('Total sumber dana harus sama dengan total belanja (' + fm(T) + ')'); belPost(d, 0, ss); Mo.close() }; if (v) v.onclick = () => { Mo.close(); ed('bl_' + d.id) }
     }
     function vBel() {
       const p = pf(), map = p.belMap || {}, cn = new Map(); BEL.forEach(d => (d.by || []).forEach(b => cn.set(b.c, ((b.emoji ? b.emoji + ' ' : '') + b.cn)))); const list = [...BEL.values()].sort((a, b) => b.ts - a.ts), n = list.filter(d => belSt(d) == 'new').length, tgt = k => map[k] && lv(map[k]) ? e(path(map[k])) : '<small>belum diatur</small>';
@@ -4089,6 +4185,19 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     let pendR = 0; document.addEventListener('visibilitychange', () => { if (!fid) return; if (document.hidden) { clearTimeout(qT); sync() } else if (smode() != 'manual' && Date.now() - lastPull > 120000) { pullAll(); if (Date.now() - lastFam > 6e5) famCheck(fid) } }); addEventListener('focusout', () => { if (pendR) { pendR = 0; setTimeout(() => render(), 80) } });
     addEventListener('online', () => { sync(); pullAll(); setSt() }); addEventListener('offline', setSt); setInterval(() => { if (smode() != 'manual') sync() }, 60000);
     if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__rl) { window.__rl = 1; location.reload() } }) }
+    // ---------- Tombol Back (HP): tutup form / kembali ke menu, bukan keluar aplikasi ----------
+    (function () {
+      let armed = 0; const hold = () => history.pushState({ kg: 1 }, '');
+      history.replaceState({ kg: 0 }, ''); hold();
+      window.addEventListener('popstate', () => {
+        const ovs = document.querySelectorAll('.ov'), top = ovs[ovs.length - 1];
+        if (top) { if (top._m && top._m.close) top._m.close(); else top.remove(); hold(); return }
+        const inst = document.querySelector('.inst'); if (inst) { inst.remove(); hold(); return }
+        if (scr == 'app' && view != 'home') { go('home'); hold(); return }
+        if (armed) { armed = 0; history.back(); return }
+        armed = 1; toast('Tekan back sekali lagi untuk keluar'); hold(); setTimeout(() => { armed = 0 }, 2500)
+      })
+    })();
     boot();
   </script>
 </body>
