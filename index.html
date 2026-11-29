@@ -4160,42 +4160,62 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     function render(soft) {
       const a = document.activeElement; if (soft && a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.closest('#app,.ov')) { pendR = 1; return }
-      const y = scrollY; setVis(); const th = user ? userTheme() : localStorage.th || 4; localStorage.th = th; document.body.dataset.t = th;
+      const y = scrollY; setVis(); const th = user ? userTheme() : localStorage.th || 4; localStorage.th = th; document.body.dataset.t = th; { const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = { 1: '#efe6c8', 2: '#ffd1e3', 3: '#12274a', 4: '#7541C8' }[th] || '#7541C8' }
       $('#app').innerHTML = scr == 'login' ? loginH() : scr == 'pick' ? pickH() : scr == 'app' ? shell() : '<p class=mt style="padding:40vh 0">Memuat…</p>';
       if (scr == 'app') { setSt(); if (view == 'list') { fbar(); fl() } if (view == 'set') { sets == 'usr' && loadUsr(); sets == 'db' && role == 'super' && loadSup() } } scrollTo(0, y)
     }
     // ---------- Install & start ----------
     const stand = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone;
+
+    /* ===== PWA: deteksi browser, panduan pasang, dan diagnosa ===== */
+    const PWA_ENV = (() => {
+      const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /android/i.test(ua), samsung = /SamsungBrowser/i.test(ua);
+      const inapp = /FBAN|FBAV|Instagram|Line\/|MicroMessenger|TikTok|Snapchat|Twitter|GSA\//i.test(ua) || (android && /; wv\)/.test(ua));
+      const firefox = /Firefox|FxiOS/i.test(ua), edge = /EdgA|EdgiOS/i.test(ua), opera = /OPR\/|OPiOS/i.test(ua);
+      const chrome = !samsung && !inapp && !firefox && !edge && !opera && /Chrome\/|CriOS/.test(ua);
+      return { ios, android, samsung, inapp, firefox, edge, opera, chrome, name: samsung ? 'Samsung Internet' : inapp ? 'Browser dalam aplikasi' : edge ? 'Edge' : opera ? 'Opera' : firefox ? 'Firefox' : chrome ? 'Chrome' : 'Browser' };
+    })();
+    const pwaIsStandalone = () => matchMedia('(display-mode:standalone)').matches || !!navigator.standalone;
+    function pwaCopyLink() { const u = location.origin + location.pathname; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Tautan disalin. Tempel di Chrome / Samsung Internet'), () => { prompt('Salin tautan ini lalu buka di Chrome:', u) }) }
+    function pwaOpenChrome() { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end' }
+    function pwaGuideBody() {
+      const E = PWA_ENV, box = (t, items) => `<div style="border:1px solid var(--bd,var(--bdr));border-radius:14px;padding:14px;margin-bottom:12px;line-height:1.6"><b style="display:block;margin-bottom:8px">${t}</b><ol style="margin:0;padding-left:20px;font-size:13.5px">${items.map(i => '<li>' + i + '</li>').join('')}</ol></div>`;
+      let h = `<p style="font-size:13.5px;margin:0 0 12px;opacity:.8">Browser terdeteksi: <b>${E.name}</b></p>`;
+      if (E.inapp) h += box('⚠️ Anda membuka dari dalam aplikasi lain (WhatsApp, Facebook, Instagram, dll)', ['Aplikasi tidak bisa dipasang dari sini. Ketuk menu <b>⋮</b> atau <b>…</b> di pojok atas.', 'Pilih <b>Buka di browser</b> / <b>Open in Chrome</b>.', 'Atau pakai tombol di bawah, lalu ikuti langkah pasang.']) + `<div style="display:flex;gap:8px;margin-bottom:12px"><button class="sec" style="flex:1" onclick="pwaCopyLink()">📋 Salin tautan</button>${E.android ? '<button class="sec" style="flex:1" onclick="pwaOpenChrome()">🌐 Buka di Chrome</button>' : ''}</div>`;
+      if (E.ios) h += box('📱 iPhone / iPad (Safari)', ['Buka situs ini di <b>Safari</b>.', 'Ketuk tombol <b>Bagikan</b> di bilah bawah.', 'Pilih <b>Tambah ke Layar Utama</b>, lalu ketuk <b>Tambah</b>.']);
+      else if (E.samsung) h += box('📱 Samsung Internet', ['Ketuk ikon <b>menu ☰</b> (garis tiga) di pojok kanan bawah.', 'Pilih <b>Tambah halaman ke</b> (Add page to), lalu <b>Layar utama</b> (Home screen).', 'Jika di bilah alamat ada ikon <b>Instal</b> / 📲, ketuk ikon itu lalu <b>Instal</b>.']);
+      else if (!E.inapp) h += box('📱 Chrome (Android)', ['Ketuk menu <b>⋮</b> di pojok kanan atas.', 'Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.', 'Ketuk <b>Instal</b>. Ikon aplikasi muncul di layar utama.']);
+      h += box('Kalau menu pasang tidak ada', ['Pastikan internet aktif, lalu <b>muat ulang</b> halaman dan tunggu sekitar 10 detik.', 'Tutup tab lain dari situs ini, lalu coba menu lagi.', 'Coba juga browser lain: Chrome atau Samsung Internet.', 'Tekan <b>Cek kelayakan pasang</b> di bawah untuk melihat penyebabnya.']);
+      h += `<button class="sec" style="width:100%" onclick="pwaDiag(document.getElementById('pwa-diag'))">🔍 Cek kelayakan pasang</button><div id="pwa-diag" style="margin-top:10px"></div>`;
+      return h;
+    }
+    async function pwaDiag(el) {
+      if (!el) return; const rows = [], E = PWA_ENV, add = (ok, t, d) => rows.push(`<div style="display:flex;gap:8px;margin:6px 0;font-size:13px"><span>${ok === true ? '✅' : ok === false ? '❌' : '⚠️'}</span><span><b>${t}</b>${d ? '<br><span style="opacity:.75">' + d + '</span>' : ''}</span></div>`);
+      el.innerHTML = '<p style="font-size:13px">Memeriksa…</p>';
+      add(true, 'Browser', E.name);
+      add(window.isSecureContext, 'Alamat aman (HTTPS)', location.origin);
+      add(!E.inapp, 'Dibuka di browser biasa', E.inapp ? 'Dibuka dari dalam aplikasi lain. Buka di Chrome atau Samsung Internet.' : '');
+      add(pwaIsStandalone() ? null : true, 'Belum terpasang', pwaIsStandalone() ? 'Aplikasi ini sudah berjalan sebagai aplikasi terpasang.' : '');
+      try { const reg = await navigator.serviceWorker.getRegistration(); add(!!(reg && (reg.active || reg.installing || reg.waiting)), 'Service worker (mode offline)', reg ? 'terdaftar' : 'belum terdaftar. Muat ulang halaman.') } catch (e) { add(false, 'Service worker', 'tidak didukung browser ini') }
+      let man = null, mlink = document.querySelector('link[rel=manifest]');
+      try { const r = await fetch(mlink.href, { cache: 'no-store' }); man = await r.json(); add(r.ok && !!man.name && !!man.start_url && /standalone|fullscreen|minimal-ui/.test(man.display || ''), 'Manifest', (man.name || '?') + ' · display ' + man.display + ' · start_url ' + man.start_url) } catch (e) { add(false, 'Manifest', 'gagal dimuat: ' + e.message) }
+      if (man && man.icons) for (const ic of man.icons) {
+        try {
+          const r = await fetch(new URL(ic.src, mlink.href), { cache: 'no-store' }), b = await r.blob(), kb = Math.round(b.size / 1024);
+          const dim = await new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth + 'x' + im.naturalHeight); im.onerror = () => res('?'); im.src = URL.createObjectURL(b) });
+          const okDim = ic.sizes === 'any' || dim === ic.sizes;
+          add(r.ok && okDim && kb < 1024, 'Ikon ' + ic.src + ' (' + (ic.purpose || 'any') + ')', dim + ' · ' + kb + ' KB' + (okDim ? '' : ' (ukuran asli tidak sama dengan ' + ic.sizes + ')') + (kb >= 1024 ? ' (terlalu besar)' : ''))
+        } catch (e) { add(false, 'Ikon ' + ic.src, 'gagal dimuat') }
+      }
+      add(window.deferredPrompt ? true : null, 'Izin pasang dari browser', window.deferredPrompt ? 'Siap. Tombol Pasang akan membuka dialog pemasangan.' : 'Belum diterima browser. Pakai menu ⋮ → Instal aplikasi, atau muat ulang halaman.');
+      el.innerHTML = rows.join('');
+    }
+    
     function pwaGuideModal() {
-      const isIos = /iphone|ipad/i.test(navigator.userAgent);
       const Mo = modal();
-      Mo.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-        <h3 style="margin:0;display:flex;align-items:center;gap:8px">${LOGO} Cara Pasang Aplikasi</h3>
-        <button class=ico id=pm-cx title="Tutup">${ic('x')}</button>
-      </div>
-      <p class=mut style="font-size:13.5px;margin:0 0 14px">Pasang Keuangan Keluarga sebagai aplikasi (PWA) agar dapat dibuka cepat langsung dari layar utama ponsel, bekerja saat offline, dan lebih hemat kuota.</p>
-      ${isIos ? `
-      <div style="background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;line-height:1.6">
-        <b style="color:var(--ac);display:block;margin-bottom:8px;font-size:14.5px">📱 Untuk Pengguna iPhone / iPad (Safari):</b>
-        <ol style="margin:0;padding-left:20px;font-size:13.5px">
-          <li>Buka situs ini di browser <b>Safari</b>.</li>
-          <li>Ketuk tombol <b>Bagikan (Share)</b> <svg class=ic viewBox="0 0 24 24" style="width:17px;height:17px;vertical-align:-3px" fill=none stroke=currentColor stroke-width=2><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> di bilah bawah Safari.</li>
-          <li>Gulir ke bawah dan pilih menu <b>"Tambah ke Layar Utama" (Add to Home Screen)</b>.</li>
-          <li>Ketuk <b>Tambah</b> di pojok kanan atas. Ikon aplikasi akan langsung muncul di beranda!</li>
-        </ol>
-      </div>` : `
-      <div style="background:var(--cd);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;line-height:1.6">
-        <b style="color:var(--ac);display:block;margin-bottom:8px;font-size:14.5px">📱 Untuk Pengguna Android (Chrome / Samsung / Xiaomi / dll):</b>
-        <ol style="margin:0;padding-left:20px;font-size:13.5px">
-          <li>Pastikan membuka di browser <b>Google Chrome</b> atau <b>Samsung Internet</b>.</li>
-          <li>Ketuk menu titik tiga <b>(⋮)</b> di pojok kanan atas browser.</li>
-          <li>Pilih menu <b>"Instal aplikasi"</b> atau <b>"Tambahkan ke Layar Utama"</b> (Add to Home screen).</li>
-          <li>Konfirmasi dengan menekan <b>Instal</b>. Aplikasi akan terpasang di ponsel Anda!</li>
-        </ol>
-      </div>`}
-      <div class=row style="margin-top:14px"><button class="pri" id=pm-ok style="width:100%">Mengerti</button></div>`;
-      Mo.querySelector('#pm-cx').onclick = Mo.close;
-      Mo.querySelector('#pm-ok').onclick = Mo.close;
+      Mo.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3 style="margin:0;display:flex;align-items:center;gap:8px">${LOGO} Cara Pasang Aplikasi</h3><button class=ico id=pm-cx title="Tutup">${ic('x')}</button></div>
+      <p class=mut style="font-size:13.5px;margin:0 0 14px">Pasang Keuangan Keluarga agar dibuka cepat dari layar utama, bekerja offline, dan lebih hemat kuota.</p>${pwaGuideBody()}<div class=row style="margin-top:14px"><button class="pri" id=pm-ok style="width:100%">Mengerti</button></div>`;
+      Mo.querySelector('#pm-cx').onclick = Mo.close; Mo.querySelector('#pm-ok').onclick = Mo.close;
     }
 
     async function pwaInstallPrompt() {
@@ -4217,22 +4237,24 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       }
     }
 
-    function showInst(ios) {
+    function showInst(mode) {
       if (stand() || +localStorage.instNo > Date.now() || $('.inst')) return;
       const d = document.createElement('div');
       d.className = 'inst';
-      d.innerHTML = `<img src="icon-192.png" alt=""><span class=g1>${ios ? 'Pasang di iPhone: ketuk <b>Bagikan</b> lalu <b>Tambah ke Layar Utama</b>.' : '<b>Pasang aplikasi</b> agar cepat dibuka & bisa offline.'}</span><button class=pri id=ib>Pasang</button><button class=ico id=ix title="Nanti">${ic('x')}</button>`;
+      const txt = mode == 1 ? 'Pasang di iPhone: ketuk <b>Bagikan</b> lalu <b>Tambah ke Layar Utama</b>.' : PWA_ENV.inapp ? '<b>Buka di Chrome</b> atau Samsung Internet agar aplikasi bisa dipasang.' : '<b>Pasang aplikasi</b> agar cepat dibuka & bisa offline.';
+      d.innerHTML = `<img src="icon-192.png" alt=""><span class=g1>${txt}</span><button class=pri id=ib>${mode == 0 ? 'Pasang' : 'Caranya'}</button><button class=ico id=ix title="Nanti">${ic('x')}</button>`;
       document.body.append(d);
       d.querySelector('#ix').onclick = () => { localStorage.instNo = Date.now() + 2 * 864e5; d.remove() };
-      const b = d.querySelector('#ib');
-      if (b) b.onclick = () => { d.remove(); pwaInstallPrompt() };
+      d.querySelector('#ib').onclick = () => { d.remove(); pwaInstallPrompt() };
     }
     window.addEventListener('beforeinstallprompt', ev => {
       ev.preventDefault();
       window.deferredPrompt = ev;
       setTimeout(() => showInst(0), 4000);
     });
-    if (/iphone|ipad/i.test(navigator.userAgent) && !stand()) setTimeout(() => showInst(1), 6000);
+    if (PWA_ENV.ios && !stand()) setTimeout(() => showInst(1), 6000);
+    else if (!stand()) setTimeout(() => { if (!window.deferredPrompt) showInst(2) }, 9000);
+    window.addEventListener('appinstalled', () => { window.deferredPrompt = null; const i = $('.inst'); if (i) i.remove(); toast('Aplikasi berhasil dipasang') });
     let pendR = 0; document.addEventListener('visibilitychange', () => { if (!fid) return; if (document.hidden) { clearTimeout(qT); sync() } else if (smode() != 'manual' && Date.now() - lastPull > 120000) { pullAll(); if (Date.now() - lastFam > 6e5) famCheck(fid) } }); addEventListener('focusout', () => { if (pendR) { pendR = 0; setTimeout(() => render(), 80) } });
     addEventListener('online', () => { sync(); pullAll(); setSt() }); addEventListener('offline', setSt); setInterval(() => { if (smode() != 'manual') sync() }, 60000);
     if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__rl) { window.__rl = 1; location.reload() } }) }
