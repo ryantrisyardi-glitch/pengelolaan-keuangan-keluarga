@@ -2801,6 +2801,23 @@
       background: #ffffff22
     }
   
+    /* ===== pembeda visual: sumber dana / expense / pindah buku ===== */
+    .sec3 { border: 1.5px solid var(--sc); border-left-width: 7px; border-radius: 16px; padding: 12px 12px 10px; margin: 14px 0 }
+    .sec3.src { --sc: #2f6db5; background: rgba(47,109,181,.07) }
+    .sec3.exp { --sc: #c8453b; background: rgba(200,69,59,.07) }
+    .sec3.mvb { --sc: #7a4fc0; background: rgba(122,79,192,.08) }
+    .sec3 .sh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px }
+    .sec3 .sh .sn { width: 26px; height: 26px; border-radius: 50%; background: var(--sc); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none }
+    .sec3 .sh b { color: var(--sc); font-size: 14px; letter-spacing: .4px; text-transform: uppercase }
+    .sec3 .sh small { color: var(--mut); font-size: 12px; margin-left: auto; text-align: right }
+    .sec3 .crow { border: 1px solid var(--sc); background: var(--cd) }
+    .sec3 button.sm { color: var(--sc); border-color: var(--sc); background: transparent }
+    .chipx { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #fff; margin: 0 4px 4px 0 }
+    .tx .am .al { display: block; margin-bottom: 5px }
+    .tx .am .al:last-of-type { margin-bottom: 0 }
+    .tx .am .al small.to { max-width: 140px; overflow: hidden; text-overflow: ellipsis; color: var(--mut) }
+    .tx.mixed { border-left-width: 9px; border-left-style: double }
+    .alc { font-size: 12px; line-height: 1.5; margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.04) }
     /* ===== TEMA 4: Modern Playful Corporate ===== */
     body[data-t="4"] { --bg:#F8F0FC; --cd:#fff; --ac:#7541C8; --ac2:#A33DB0; --tx:#293247; --mut:#77758B; --bd:#EADCF6; --r:22px; --in:#1E9E6A; --out:#E04F68; --sh:0 8px 30px rgba(110,63,170,.08); --sb:linear-gradient(180deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%); --sbt:#fff; --non:#fff; --noc:#7541C8; --hf:'Plus Jakarta Sans',Manrope,Inter,system-ui,sans-serif; --cb:1px solid #EADCF6; --bb:1px solid #E4D3F5; --tf:#A33DB0; --ml:-9px; font-family:'Plus Jakarta Sans',Manrope,Inter,system-ui,sans-serif; background:#F8F0FC }
     body[data-t="4"]::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(60vw 50vh at 8% 6%,rgba(214,77,154,.14),transparent 70%),radial-gradient(55vw 55vh at 96% 90%,rgba(244,124,88,.16),transparent 70%),radial-gradient(50vw 40vh at 80% 8%,rgba(117,65,200,.12),transparent 70%),linear-gradient(160deg,#F8F0FC 0%,#FCEAF4 52%,#FFF4EC 100%) }
@@ -2950,11 +2967,13 @@
       } catch (er) { sErr(er) } finally { pulling = 0 } setSt(); if ([...R.values()].some(x => x.dirty)) qSync(1500)
     }
     async function pullBel(force) {
-      if (!fid || !fs || role == 'viewer' || !navigator.onLine || qOff()) return; if (!force && Date.now() - lastBel < 60000) return; lastBel = Date.now(); const f0 = fid, cut = Date.now() - 90 * 864e5;
+      if (!fid || !fs || role == 'viewer' || !navigator.onLine || qOff()) return; if (!force && Date.now() - lastBel < 15000) return; lastBel = Date.now(); const f0 = fid, cut = Date.now() - 90 * 864e5;
       try {
         const last = await tx('m', 'readonly', o => o.get('belst_' + f0)); let q = fdoc().collection('belanja'); q = last ? q.where('st', '>', firebase.firestore.Timestamp.fromMillis(last - 5000)).orderBy('st') : q.where('ts', '>', cut);
-        const s = await q.get(); if (f0 != fid) return; usage('r', Math.max(1, s.size) + 1); let mx = last || 0; let catChg = 0; s.docs.forEach(c => { const { st, ...d } = c.data(); if (st && st.toMillis && st.toMillis() > mx) mx = st.toMillis(); if (c.id == '_kategori') { BELCAT = Array.isArray(d.cats) ? d.cats : []; catChg = 1 } else BEL.set(c.id, d) }); for (const [k, d] of BEL) if (d.ts < cut) BEL.delete(k);
-        await tx('m', 'readwrite', o => { o.put([...BEL.values()], 'bel_' + f0); if (catChg) o.put(BELCAT, 'belcat_' + f0); if (mx && mx !== last) o.put(mx, 'belst_' + f0) }); render(1)
+        const s = await q.get(); if (f0 != fid) return; usage('r', Math.max(1, s.size) + 1); let mx = last || 0; let catChg = 0; s.docs.forEach(c => { const { st, ...d } = c.data(); if (st && st.toMillis && st.toMillis() > mx) mx = st.toMillis(); if (c.id == '_kategori') { BELCAT = Array.isArray(d.cats) ? d.cats : []; catChg = 1 } else if (d.del) { const p = BEL.get(c.id) || {}, t = R.get('bl_' + c.id); if (t && !t.del) BEL.set(c.id, { items: [], by: [], total: t.amt, date: t.date, tm: t.tm || '', ...p, ...d }); else BEL.delete(c.id) } else BEL.set(c.id, d) }); for (const [k, d] of BEL) if (d.ts < cut) BEL.delete(k);
+        await tx('m', 'readwrite', o => { o.put([...BEL.values()], 'bel_' + f0); if (catChg) o.put(BELCAT, 'belcat_' + f0); if (mx && mx !== last) o.put(mx, 'belst_' + f0) });
+        if (can()) { let n = 0; for (const d of [...BEL.values()]) if (!d.del && belSt(d) == 'chg' && belItems(d)) { await belPost(d, true); n++ } if (n) toast(n + ' belanja diperbarui otomatis dari BelanjaApp') }
+        render(1)
       } catch (er) { quotaCheck(er) }
     }
     async function famCheck(f0) {
@@ -3078,6 +3097,9 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     accsOf = x => { const z = new Set(); if (x.type == 'out') srcOf(x).forEach(r => z.add(r.acc)); else if (x.acc) z.add(x.acc); if (x.to) z.add(x.to); (x.mv || []).forEach(m => z.add(m.to)); return [...z].filter(Boolean) },
     outTot = x => x.type == 'out' ? (x.amt || 0) + mvSum(x) : x.amt,
     eff = x => x.type == 'in' ? [[x.acc, x.amt]] : x.type == 'out' ? [...srcOf(x).map(r => [r.acc, -r.amt]), ...(x.mv || []).map(m => [m.to, m.amt])] : [[x.acc, -x.amt - (x.fee || 0)], [x.to, x.amt]];
+    // Memecah transaksi 'out' menjadi bagian Expense dan bagian Pindah buku / Bayar utang.
+    // Sumber dana dipakai berurutan: expense dulu, lalu tiap tujuan pindah buku / bayar utang.
+    const legsOf = x => { const rem = srcOf(x).map(r => ({ acc: r.acc, amt: r.amt || 0 })), take = a => { const f = []; let need = a; for (const r of rem) { if (need <= .5) break; const t = Math.min(r.amt, need); if (t > 0) { f.push({ acc: r.acc, amt: t }); r.amt -= t; need -= t } } if (need > .5) { if (f.length) f[f.length - 1].amt += need; else if (rem.length) f.push({ acc: rem[0].acc, amt: need }) } return f }, L = []; if ((x.amt || 0) > 0 || !(x.mv || []).length) L.push({ k: 'exp', amt: x.amt || 0, from: take(x.amt || 0) }); (x.mv || []).forEach(m => L.push({ k: 'mv', to: m.to, amt: m.amt || 0, from: take(m.amt || 0) })); return L };
     const feeOf = x => x.feeItems && x.feeItems.length ? x.feeItems : x.fee ? [{ cat: '', amt: x.fee }] : [];
     function setVis() { VIS = role == 'viewer' ? new Set(vacc.filter(a => R.get(a) && !R.get(a).del).flatMap(a => desc('acc', a))) : null }
     const isV = x => !VIS || accsOf(x).some(a => VIS.has(a)), LT = () => L('tx').filter(isV);
@@ -3209,10 +3231,10 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         const SW = `<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px"><label style="margin:0">Ke aset / liabilitas</label><button type=button class=sm id=btn-sw style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-size:12px;border-radius:8px;background:var(--cd);color:var(--ac);border:1px solid var(--bd);cursor:pointer">${ic('swap')} Tukar (Dari ⇄ Ke)</button></div><div id=pb></div>`;
         const TF = `<label>Jumlah</label><div style="display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('fa', x.amt)}</div><button type=button class=ico id=calc-fa title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><label>Biaya transfer / admin (opsional)</label><div class=row style="margin:0"><div style="flex:1;display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('ff', x.fee)}</div><button type=button class=ico id=calc-ff title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><button id=fk class=sm style="flex:none">${fl ? x.feeItems.length + ' kategori ✎' : 'Atur kategori'}</button></div>`;
         const CT = `<label>Kategori ${ty == 'in' ? 'penerimaan' : 'pengeluaran'} (bisa lebih dari satu)</label><div id=it></div><button id=ad class=sm>+ Tambah kategori</button> <b id=tt style="float:right"></b>`;
-        const OUT = `<label>Dibayar dari (boleh lebih dari satu sumber dana)</label><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button>
- <label>Kategori pengeluaran (bisa lebih dari satu)</label><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button>
- <label>Pindah buku / bayar utang (opsional, bisa lebih dari satu)</label><div id=mv></div><button type=button id=mad class=sm>+ Tambah tujuan pindah buku / utang</button>
- <div id=tt class=mut style="margin:10px 0 2px;font-size:13px;line-height:1.5"></div>`;
+        const OUT = `<div class="sec3 src"><div class=sh><span class=sn>1</span><b>🏦 Sumber dana</b><small>uang keluar dari akun mana</small></div><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button></div>
+ <div class="sec3 exp"><div class=sh><span class=sn>2</span><b>💸 Expense (beban)</b><small>dicatat sebagai pengeluaran</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button></div>
+ <div class="sec3 mvb"><div class=sh><span class=sn>3</span><b>🔁 Pindah buku / bayar utang</b><small>bukan beban, hanya memindahkan dana</small></div><div id=mv></div><button type=button id=mad class=sm>+ Tambah tujuan</button></div>
+ <div id=tt class=mut style="margin:10px 0 2px;font-size:13px;line-height:1.6"></div>`;
         Mo.innerHTML = `<h3>${isNew ? 'Catat' : 'Edit'} transaksi</h3><div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}">${l}</button>`).join('')}</div>
  <label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=fd required value="${e(x.date)}">
  ${ty == 'out' ? OUT : PA + (ty == 'tf' ? SW : '') + (ty == 'tf' ? TF : CT)}
@@ -3221,8 +3243,9 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         if (ty == 'out') {
           const upd = () => {
             const E = cr.sum(), M = mrr.sum(), T = E + M, one = srr.one(); if (one) one.a.value = T ? nf(T) : '';
-            const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1;
-            q('#tt').innerHTML = `Pengeluaran <b>${fm(E)}</b>${M ? ` + Pindah/utang <b>${fm(M)}</b>` : ''} = Total keluar <b>${fm(T)}</b>` + (srr.n() > 1 ? `<br><span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : '')
+            const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1, sv = srr.get().filter(r => r.acc), mvs = mrr.get().filter(m => m.to && m.amt);
+            let al = ''; if (sv.length > 1 && ok && T) al = `<div class=alc><b>Rincian: sumber dana dipakai berurutan</b>${legsOf({ amt: E, srcs: sv, mv: mvs }).map(g => `<div>${g.k == 'exp' ? '<span style="color:#c8453b">● Expense</span>' : '<span style="color:#7a4fc0">● ' + (isL(g.to) ? 'Bayar utang' : 'Pindah buku') + ' → ' + e(sp2(g.to)) + '</span>'} ${fm(g.amt)} ← ${g.from.map(f => e(sp2(f.acc)) + ' ' + fm(f.amt)).join(' + ')}</div>`).join('')}</div>`;
+            q('#tt').innerHTML = `<span class=chipx style="background:#c8453b">Expense ${fm(E)}</span><span class=chipx style="background:#7a4fc0">Pindah/utang ${fm(M)}</span><span class=chipx style="background:#293247">Total keluar ${fm(T)}</span><span class=chipx style="background:#2f6db5">Sumber ${fm(S)}</span>` + (srr.n() > 1 ? `<br><span style="color:${ok ? 'var(--in)' : 'var(--out)'}">${ok ? '✓ Total sumber dana sesuai' : df > 0 ? 'Sumber dana lebih ' + fm(df) : 'Sumber dana kurang ' + fm(-df)}</span>` : '') + al
           };
           srr = accRows(q('#sr'), 'acc', 'A', x.srcs, upd, () => cr.sum() + mrr.sum(), 1); cr = catRows(q('#it'), 'E', x.items, upd); mrr = accRows(q('#mv'), 'to', null, x.mv, upd, null, 0);
           q('#sad').onclick = () => { srr.add(); upd() }; q('#ad').onclick = () => { cr.add() }; q('#mad').onclick = () => { mrr.add(); upd() }; upd()
@@ -3339,8 +3362,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         g = base.map(c => { const s = new Set(desc(T, c.id)), x = rs.filter(r => s.has(r[K])); return { k: c.n, id: c.id, v: Math.abs(sum(x)), n: x.length } }).filter(x => x.v),
         own = id ? rs.filter(r => r[K] == id) : (M.roots ? [] : rs.filter(r => !R.get(r[K])));
       if (own.length && g.length) g.push({ k: id ? '(langsung di sini)' : 'Biaya transfer (tanpa kategori)', id: '', v: Math.abs(sum(own)), n: own.length }); g.sort((a, b) => b.v - a.v);
-      const show = !g.length || M.tx, list = rs.slice().sort((a, b) => b.d.localeCompare(a.d)).slice(0, 100).map(r => `<div class=tr><div class=g1><b>${e(r.n || lab(r[K]))}</b>${r.desc ? `<br><i class=mut style="font-size:12px">${e(r.desc)}</i>` : ''}<br><small>${fmtDate(r.d)} · ${e(path(r.a))}${T == 'cat' && r.c ? ' · ' + e(path(r.c)) : ''}</small></div><b>${fm(r.v)}</b></div>`).join('');
-      Mo.innerHTML = `<button class=ico style="float:right" onclick="$('#drl').parentNode.remove()">${ic('x')}</button><h3>${e(M.title)}</h3>${M.pre}<p><a href=# onclick="db2(0);return false">${e(M.rl || 'Semua')}</a>${M.path.map((p, i) => ' › ' + (i == M.path.length - 1 ? '<b>' + e(lab(p)) + '</b>' : `<a href=# onclick="db2(${i + 1});return false">${e(lab(p))}</a>`)).join('')} · Total <b>${fm(sum(rs))}</b> · ${rs.length} transaksi</p>${g.length ? barsC(g, 'dd') : ''}${show ? `<div style="margin-top:10px">${list}</div>` : `<button class=sm style="margin-top:8px" onclick="M.tx=1;mr()">${ic('list')} Lihat ${rs.length} transaksi di level ini</button>`}`
+      const show = !g.length || M.tx, list = rs.slice().sort((a, b) => b.d.localeCompare(a.d)).slice(0, 100).map(r => `<div class=tr><div class=g1><b>${e((T == 'cat' ? path(r.c) : path(r.a)) || lab(r[K]))}</b>${r.n ? `<br><span>${e(r.n)}</span>` : ''}${r.desc ? `<br><i class=mut style="font-size:12px">${e(r.desc)}</i>` : ''}<br><small>${fmtDate(r.d)} · ${e(path(r.a))}</small></div><b>${fm(r.v)}</b></div>`).join('');
+      Mo.innerHTML = `<button class=ico style="float:right" onclick="$('#drl').parentNode.remove()">${ic('x')}</button><h3>${e(M.title)}</h3>${M.pre}<p><a href=# onclick="db2(0);return false">${e(M.rl || M.title || 'Semua')}</a>${M.path.map((p, i) => ' › ' + (i == M.path.length - 1 ? '<b>' + e(lab(p)) + '</b>' : `<a href=# onclick="db2(${i + 1});return false">${e(lab(p))}</a>`)).join('')} · Total <b>${fm(sum(rs))}</b> · ${rs.length} transaksi</p>${g.length ? barsC(g, 'dd') : ''}${show ? `<div style="margin-top:10px">${list}</div>` : `<button class=sm style="margin-top:8px" onclick="M.tx=1;mr()">${ic('list')} Lihat ${rs.length} transaksi di level ini</button>`}`
     }
 
     function omo(i) { const k = OV.B[i], E = OV.E.filter(r => r.d >= k.a && r.d <= k.b), ex = sum(E), inc = sum(OV.I.filter(r => r.d >= k.a && r.d <= k.b)), gap = ex - inc; drill('Beban ' + k.l + ' (' + fmtDate(k.a) + ' s/d ' + fmtDate(k.b) + ')', E, `<p class=ex>Pendapatan ${fm(inc)}, beban ${fm(ex)} — ${gap > 0 ? '<b style="color:var(--out)">beban melebihi pendapatan ' + fm(gap) + '</b>' : 'pendapatan masih unggul ' + fm(-gap)}. Telusuri kategori di bawah.</p>`) }
@@ -3374,12 +3397,38 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     // ---------- Transaksi, neraca ----------
     const txt = x => [x.date, x.note, x.desc, x.amt, ...srcOf(x).map(r => path(r.acc)), x.to && path(x.to), ...(x.mv || []).map(m => path(m.to)), ...(x.items || []).map(i => path(i.cat) + ' ' + i.amt + ' ' + (i.tags || []).map(tgn).join(' ')), ...(x.feeItems || []).map(i => path(i.cat))].join(' ').toLowerCase();
     const sp2 = id => chain(id).slice(-2).join(' › ');
+    let FX = { ia: null, ca: null };
+    const CLR = { in: 'var(--in)', out: 'var(--out)', tf: 'var(--tf)', 'tf-out': '#e07b39', 'tf-in': '#0e9f8e' }, isL = id => R.get(id) && R.get(id).kind == 'L';
+    // Baris-baris tampilan (Expense / Pindah buku / Bayar utang) sesuai filter akun, kategori, dan jenis yang aktif
+    const linesOf = x => {
+      const { ia, ca } = FX, ty = st.type, L = [];
+      if (x.type == 'in') return [{ k: 'in', cls: 'in', label: 'Revenue', sign: '+', amt: x.amt }];
+      if (x.type == 'tf') {
+        if (ia) { const o = ia.has(x.acc), n = ia.has(x.to); if (o && !n) return [{ k: 'mvo', cls: 'tf-out', label: isL(x.to) ? 'Bayar utang' : 'Transfer Keluar', sign: '−', amt: x.amt, to: x.to }]; if (n && !o) return [{ k: 'mvi', cls: 'tf-in', label: isL(x.to) ? 'Bayar utang' : 'Transfer Masuk', sign: '+', amt: x.amt, to: x.to }] }
+        return [{ k: 'mv', cls: 'tf', label: isL(x.to) ? 'Bayar utang' : 'Transfer', sign: '', amt: x.amt, to: x.to }]
+      }
+      const por = f => f.filter(z => !ia || ia.has(z.acc)).reduce((t, z) => t + z.amt, 0);
+      legsOf(x).forEach(g => {
+        if (g.k == 'exp') {
+          if (ty && ty != 'out') return; let a = por(g.from);
+          if (ca) { const m = (x.items || []).filter(i => ca.has(i.cat)).reduce((t, i) => t + i.amt, 0); a = g.amt ? a * m / g.amt : 0 }
+          if (a > .5) L.push({ k: 'exp', cls: 'out', label: 'Expense', sign: '−', amt: Math.round(a) })
+        } else {
+          if (ca || (ty && ty.slice(0, 2) != 'tf')) return; const oa = por(g.from), inn = !ia || ia.has(g.to), lb = isL(g.to) ? 'Bayar utang' : 'Pindah buku';
+          if (!ia) L.push({ k: 'mv', cls: 'tf', label: lb, sign: '', amt: g.amt, to: g.to });
+          else if (oa > .5 && inn) L.push({ k: 'mv', cls: 'tf', label: lb, sign: '', amt: Math.round(oa), to: g.to });
+          else if (oa > .5) { if (ty != 'tf_in') L.push({ k: 'mvo', cls: 'tf-out', label: isL(g.to) ? 'Bayar utang' : 'Pindah keluar', sign: '−', amt: Math.round(oa), to: g.to }) }
+          else if (inn && ty != 'tf_out') L.push({ k: 'mvi', cls: 'tf-in', label: isL(g.to) ? 'Bayar utang' : 'Pindah masuk', sign: '+', amt: g.amt, to: g.to })
+        }
+      });
+      return L
+    };
     const row = x => {
-      const tf = x.type == 'tf', d = new Date(x.date + 'T00:00'), cs = tf ? [] : [...new Set(x.items.map(i => i.cat))], cn = cs.map(c => R.get(c) ? R.get(c).n : '').filter(Boolean),
-      cats = cs.slice(0, 2).map(c => `<span class=ct title="${e(path(c))}">${ic('tag')}${e(sp2(c))}</span>`).join('') + (cs.length > 2 ? `<span class=ct>+${cs.length - 2}</span>` : '');
-      const mvO = x.type == 'out' && !(x.items || []).length && (x.mv || []).length; let tpLabel = mvO ? 'Pindah / Bayar' : { in: 'Revenue', out: 'Expense', tf: 'Transfer' }[x.type], tpCls = mvO ? 'tf' : x.type, sign = x.type == 'out' ? '−' : x.type == 'in' ? '+' : '';
-      if (tf && st.acc) { const isOut = desc('acc', st.acc).includes(x.acc); tpLabel = isOut ? 'Transfer Keluar' : 'Transfer Masuk'; tpCls = isOut ? 'tf-out' : 'tf-in'; sign = isOut ? '−' : '+' }
-      return `<div class="tx ${x.type} ${tpCls}" onclick="ed('${x.id}')"><div class=dt title="${fmtDate(x.date)}"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${MN[d.getMonth()]} ${d.getFullYear()}</small></div><div class=mn2><b class=nt>${e(x.note || (tf || mvO ? 'Transfer' : cn.join(', ')) || '-')}</b>${x.desc ? `<i class=ds>${e(x.desc)}</i>` : ''}<div class=cp>${(x.type == 'out' ? srcOf(x) : [{ acc: x.acc }]).map(r => `<span class=ac title="${e(path(r.acc))}">${ic('bank')}${e(sp2(r.acc))}</span>`).join('')}${tf ? `<span class=ac title="${e(path(x.to))}">→ ${e(sp2(x.to))}</span>` : ''}${(x.mv || []).map(m => `<span class=ac title="${e(path(m.to))}">→ ${e(sp2(m.to))}</span>`).join('')}${cats}${[...new Set((x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []))].map(tgChip).join('')}${x.fee ? `<span class=ct>admin ${fm(x.fee)}</span>` : ''}</div></div><div class=am><span class="tp ${tpCls}">${tpLabel}</span><b>${sign}${fm(outTot(x))}</b><small>${x.tm || ''}</small></div></div>`
+      const tf = x.type == 'tf', d = new Date(x.date + 'T00:00'), cs = tf ? [] : [...new Set((x.items || []).map(i => i.cat))], cn = cs.map(c => R.get(c) ? R.get(c).n : '').filter(Boolean),
+        cats = cs.slice(0, 2).map(c => `<span class=ct title="${e(path(c))}">${ic('tag')}${e(sp2(c))}</span>`).join('') + (cs.length > 2 ? `<span class=ct>+${cs.length - 2}</span>` : '');
+      const lines = linesOf(x), mvO = x.type == 'out' && !(x.items || []).length && (x.mv || []).length, cls = lines.length ? lines[0].cls : x.type, ia = FX.ia;
+      const srcs = (x.type == 'out' ? srcOf(x) : [{ acc: x.acc }]).filter(r => !ia || ia.has(r.acc) || x.type != 'out' || !srcOf(x).some(z => ia.has(z.acc)));
+      return `<div class="tx ${cls}${lines.length > 1 ? ' mixed' : ''}" onclick="ed('${x.id}')"><div class=dt title="${fmtDate(x.date)}"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${MN[d.getMonth()]} ${d.getFullYear()}</small></div><div class=mn2><b class=nt>${e(x.note || (tf || mvO ? 'Transfer' : cn.join(', ')) || '-')}</b>${x.desc ? `<i class=ds>${e(x.desc)}</i>` : ''}<div class=cp>${srcs.map(r => `<span class=ac title="${e(path(r.acc))}">${ic('bank')}${e(sp2(r.acc))}${x.type == 'out' && srcOf(x).length > 1 ? ' ' + fm(r.amt) : ''}</span>`).join('')}${tf ? `<span class=ac title="${e(path(x.to))}">→ ${e(sp2(x.to))}</span>` : ''}${(x.mv || []).map(m => `<span class=ac title="${e(path(m.to))}">→ ${e(sp2(m.to))} ${fm(m.amt)}</span>`).join('')}${cats}${[...new Set((x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []))].map(tgChip).join('')}${x.fee ? `<span class=ct>admin ${fm(x.fee)}</span>` : ''}</div></div><div class=am>${lines.map(l => `<div class=al><span class="tp ${l.cls}">${l.label}</span><b style="color:${CLR[l.cls]}">${l.sign}${fm(l.amt)}</b>${l.to ? `<small class=to>→ ${e(sp2(l.to))}</small>` : ''}</div>`).join('')}<small>${x.tm || ''}</small></div></div>`
     };
 
     const vList = () => navH(st, 'st') + `<input id=sq placeholder="🔍 Cari catatan, kategori, akun, tanggal, jumlah…" value="${e(st.q)}" oninput="st.q=this.value;fl()"><div id=fbar></div><div id=lst></div>`;
@@ -3389,10 +3438,12 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     function fpick(t) { const Mo = modal(), pk = picker(t, null, st[t], null, '', t == 'acc' ? '(Semua akun)' : '(Semua kategori)'); Mo.innerHTML = `<h3>Filter ${t == 'acc' ? 'akun neraca' : 'kategori'}</h3><p class=mut>Pilih sampai level yang diinginkan; sub-${t == 'acc' ? 'akun' : 'kategori'} ikut tersaring.</p><div id=fp></div><div class=row><button class=pri id=ok>Terapkan</button><button id=cl>Batal</button></div>`; Mo.querySelector('#fp').append(pk); Mo.querySelector('#cl').onclick = Mo.close; Mo.querySelector('#ok').onclick = () => { st[t] = pk.value(); Mo.close(); fbar(); fl() } }
     function fl() {
-      const q = st.q.trim().toLowerCase(), [a, b] = rng(st), ia = st.acc ? new Set(desc('acc', st.acc)) : null, ca = st.cat ? new Set(desc('cat', st.cat)) : null,
-      matchType = x => { if (!st.type) return true; const mvx = x.type == 'out' && (x.mv || []).length; if (st.type == 'in') return x.type == 'in'; if (st.type == 'out') return x.type == 'out' && (!mvx || (x.items || []).length > 0); if (st.type == 'tf') return x.type == 'tf' || !!mvx; if (st.type == 'tf_out') { if (x.type == 'tf') return ia ? ia.has(x.acc) : true; return !!mvx && (ia ? srcOf(x).some(r => ia.has(r.acc)) : true) } if (st.type == 'tf_in') { if (x.type == 'tf') return ia ? ia.has(x.to) : true; return !!mvx && (ia ? x.mv.some(m => ia.has(m.to)) : true) } return true },
-      xs = LT().filter(x => matchType(x) && (!ia || accsOf(x).some(a => ia.has(a))) && (!ca || (x.items || []).some(i => ca.has(i.cat)) || (x.feeItems || []).some(i => ca.has(i.cat))) && (!st.tag || (x.items || []).concat(x.feeItems || []).some(i => (i.tags || []).includes(st.tag)))).filter(x => q ? txt(x).includes(q) : x.date >= a && x.date <= b).sort((p, r) => r.date.localeCompare(p.date) || (r.tm || '').localeCompare(p.tm || '') || r.ts - p.ts), sm = t => xs.filter(x => x.type == t).reduce((s, x) => s + x.amt, 0);
-      $('#lst').innerHTML = (xs.length ? `<div class="cd tr" style="border:0;padding:8px 12px;margin:6px 0"><small>${xs.length} transaksi${q ? ' (hasil pencarian semua tanggal)' : ''}</small><small>Masuk <b style="color:var(--in)">${fm(sm('in'))}</b> · Keluar <b style="color:var(--out)">${fm(sm('out'))}</b></small></div>` + xs.map(row).join('') : '<p class=mt>Tidak ada transaksi</p>')
+      const q = st.q.trim().toLowerCase(), [a, b] = rng(st), ia = st.acc ? new Set(desc('acc', st.acc)) : null, ca = st.cat ? new Set(desc('cat', st.cat)) : null; FX = { ia, ca };
+      const matchType = x => { if (!st.type) return true; const mvx = x.type == 'out' && (x.mv || []).length; if (st.type == 'in') return x.type == 'in'; if (st.type == 'out') return x.type == 'out' && (!mvx || (x.items || []).length > 0); if (st.type == 'tf') return x.type == 'tf' || !!mvx; if (st.type == 'tf_out') { if (x.type == 'tf') return ia ? ia.has(x.acc) : true; return !!mvx && (ia ? srcOf(x).some(r => ia.has(r.acc)) : true) } if (st.type == 'tf_in') { if (x.type == 'tf') return ia ? ia.has(x.to) : true; return !!mvx && (ia ? x.mv.some(m => ia.has(m.to)) : true) } return true },
+        xs = LT().filter(x => matchType(x) && (!ia || accsOf(x).some(a => ia.has(a))) && (!ca || (x.items || []).some(i => ca.has(i.cat)) || (x.feeItems || []).some(i => ca.has(i.cat))) && (!st.tag || (x.items || []).concat(x.feeItems || []).some(i => (i.tags || []).includes(st.tag)))).filter(x => q ? txt(x).includes(q) : x.date >= a && x.date <= b).filter(x => x.type != 'out' || linesOf(x).length).sort((p, r) => r.date.localeCompare(p.date) || (r.tm || '').localeCompare(p.tm || '') || r.ts - p.ts);
+      const tot = { in: 0, exp: 0, mv: 0, mvo: 0, mvi: 0 }; xs.forEach(x => linesOf(x).forEach(l => { tot[l.k] += l.amt }));
+      const chip = (t, v, c) => v ? ` · ${t} <b style="color:${c}">${fm(v)}</b>` : '';
+      $('#lst').innerHTML = (xs.length ? `<div class="cd tr" style="border:0;padding:8px 12px;margin:6px 0"><small>${xs.length} transaksi${q ? ' (hasil pencarian semua tanggal)' : ''}</small><small style="text-align:right">Masuk <b style="color:var(--in)">${fm(tot.in)}</b> · Expense <b style="color:var(--out)">${fm(tot.exp)}</b>${chip('Pindah/bayar', tot.mv, 'var(--tf)')}${chip('Pindah keluar', tot.mvo, '#e07b39')}${chip('Pindah masuk', tot.mvi, '#0e9f8e')}</small></div>` + xs.map(row).join('') : '<p class=mt>Tidak ada transaksi</p>')
     }
     let nb = { m: 'now', d: '' };
     function nbU() { if (nb.m == 'now') return ['', '']; if (nb.m == 'date') return [nb.d || today(), '']; const [a, b] = pR(nb.m), p = new Date(a + 'T00:00'); p.setDate(p.getDate() - 1); return [b, fd(p)] }
@@ -3641,11 +3692,11 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
                       sign = d > 0 ? '+' : '-';
                       tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
                     } else if (x.type === 'out') {
-                      tpLabel = (x.items || []).length || !(x.mv || []).length ? 'Expense' : 'Pindah / Bayar';
+                      const lg = legsOf(x); let ea = 0, ma = 0; lg.forEach(g => g.from.forEach(f => { if (ids.has(f.acc)) { if (g.k == 'exp') ea += f.amt; else ma += f.amt } })); tpLabel = ea && ma ? 'Expense + Pindah' : ea || !(x.mv || []).length ? 'Expense' : 'Pindah / Bayar';
                       tpCls = 'out';
                       detail = (x.items || []).map(i => path(i.cat)).filter(Boolean).join(', ');
                       if ((x.mv || []).length) detail += (detail ? ' · ' : '') + 'Ke ' + x.mv.map(m => path(m.to)).join(', ');
-                      if (srcOf(x).length > 1) detail += (detail ? ' · ' : '') + 'dari ' + srcOf(x).length + ' sumber';
+                      if (srcOf(x).length > 1) detail += (detail ? ' · ' : '') + 'dari ' + srcOf(x).length + ' sumber'; if (ea && ma) detail = 'Expense ' + fm(ea) + ' · Pindah/bayar ' + fm(ma) + ' · ' + detail;
                       dCol = 'var(--out)';
                       sign = '-';
                       tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>`;
@@ -3969,7 +4020,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     // ---------- Belanja ----------
     const BELANJA_URL = 'https://ryantrisyardi-glitch.github.io/BelanjaApp/'; let BEL = new Map(), BELCAT = [], unsubB;
-    const belSt = d => { const t = R.get('bl_' + d.id); return !t ? 'new' : t.del ? 'skip' : t.srcRev !== d.rev ? 'chg' : 'ok' };
+    const belSt = d => { const t = R.get('bl_' + d.id); if (d.del) return t && !t.del && !t.srcRel ? 'gone' : 'skip'; return !t ? 'new' : t.del ? 'skip' : t.srcRev !== d.rev ? 'chg' : 'ok' };
     function belItems(d) { const m = pf().belMap || {}, o = {}; for (const b of d.by || []) { const t = m[b.c] || m._; if (!t || !lv(t)) return null; o[t] = (o[t] || 0) + Math.round(b.amt) } return Object.entries(o).map(([cat, amt]) => ({ cat, amt })) }
     function belPost(d, quiet, srcs) {
       const it = belItems(d), old = R.get('bl_' + d.id), live = old && !old.del, acc = srcs && srcs.length ? srcs[0].acc : live ? old.acc : '';
@@ -3988,8 +4039,15 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     function belCatName(k) { if (k == '_') return 'Kategori lain (cadangan)'; const c = BELCAT.find(x => String(x.id) == String(k)); if (c) return (c.emoji ? c.emoji + ' ' : '') + c.name; for (const d of BEL.values()) for (const b of d.by || []) if (String(b.c) == String(k)) return (b.emoji ? b.emoji + ' ' : '') + b.cn; return k == '' ? 'Tanpa kategori' : 'Kategori' }
     function belMapFrom(id, k) { const o = document.querySelectorAll('.ov'), t = o[o.length - 1]; if (t && t._m) t._m.close(); belPick('cat', k, id) }
+    function belGone(d) {
+      const t = R.get('bl_' + d.id), Mo = modal(1);
+      Mo.innerHTML = `<button class=ico style="float:right" id=cx>${ic('x')}</button><h3>🗑 Dihapus di BelanjaApp</h3><p>Belanja ${fmtDate(d.date)} ${d.tm} sudah dihapus di BelanjaApp, tetapi masih tercatat di sini sebagai pengeluaran <b>${fm(t ? t.amt : d.total)}</b>.</p><div class=row><button class=dng id=bdel>Hapus transaksi ini juga</button><button id=bkeep>Biarkan tercatat</button></div>`;
+      Mo.querySelector('#cx').onclick = Mo.close;
+      Mo.querySelector('#bdel').onclick = () => { if (t) del(t); Mo.close() };
+      Mo.querySelector('#bkeep').onclick = async () => { if (t) await save({ ...t, srcRel: 1 }); Mo.close() }
+    }
     function belDet(id) {
-      const d = BEL.get(id), s = belSt(d), Mo = modal(1); Mo.innerHTML = `<button class=ico style="float:right" id=cx>${ic('x')}</button><h3>Belanja ${fmtDate(d.date)} ${d.tm}</h3><p>Total <b>${fm(d.total)}</b> · ${d.items.length} produk</p>${(d.by || []).map(b => `<h4>${e((b.emoji || '') + ' ' + b.cn)} <small>${fm(b.amt)}</small></h4>` + d.items.filter(i => i.c == b.c).map(i => `<div class=tr><span>${e(i.n)} <small>${i.q} × ${fm(i.p)}</small></span><b>${fm(i.p * i.q)}</b></div>`).join('')).join('')}${s == 'ok' ? '' : `<label>Kategori pengeluaran</label>${(d.by || []).map(b => { const k = String(b.c), mp = pf().belMap || {}, t = mp[k] || mp._, okm = t && lv(t); return `<div class=tr><span>${e((b.emoji ? b.emoji + ' ' : '') + b.cn)} <small>${fm(b.amt)}</small></span><span>${okm ? e(path(t)) : '<small style="color:var(--out)">belum diatur</small>'} <button class=sm onclick="belMapFrom('${d.id}','${k}')">Atur</button></span></div>` }).join('')}<label>Dibayar dari (boleh lebih dari satu sumber dana, total harus sama dengan total belanja)</label><div id=bsr></div><button type=button id=bsa class=sm>+ Tambah sumber dana</button><div id=bst class=mut style="margin:8px 0 0;font-size:13px"></div>`}<div class=row>${s == 'ok' ? `<button id=bv>Lihat / ubah transaksi</button>` : `<button class=pri id=bp>${s == 'chg' ? 'Perbarui transaksi' : 'Catat ke keuangan'}</button>`}</div>`;
+      const d = BEL.get(id), s = belSt(d); if (s == 'gone') return belGone(d); const Mo = modal(1); Mo.innerHTML = `<button class=ico style="float:right" id=cx>${ic('x')}</button><h3>Belanja ${fmtDate(d.date)} ${d.tm}</h3><p>Total <b>${fm(d.total)}</b> · ${d.items.length} produk</p>${(d.by || []).map(b => `<h4>${e((b.emoji || '') + ' ' + b.cn)} <small>${fm(b.amt)}</small></h4>` + d.items.filter(i => i.c == b.c).map(i => `<div class=tr><span>${e(i.n)} <small>${i.q} × ${fm(i.p)}</small></span><b>${fm(i.p * i.q)}</b></div>`).join('')).join('')}${s == 'ok' ? '' : `<label>Kategori pengeluaran</label>${(d.by || []).map(b => { const k = String(b.c), mp = pf().belMap || {}, t = mp[k] || mp._, okm = t && lv(t); return `<div class=tr><span>${e((b.emoji ? b.emoji + ' ' : '') + b.cn)} <small>${fm(b.amt)}</small></span><span>${okm ? e(path(t)) : '<small style="color:var(--out)">belum diatur</small>'} <button class=sm onclick="belMapFrom('${d.id}','${k}')">Atur</button></span></div>` }).join('')}<label>Dibayar dari (boleh lebih dari satu sumber dana, total harus sama dengan total belanja)</label><div id=bsr></div><button type=button id=bsa class=sm>+ Tambah sumber dana</button><div id=bst class=mut style="margin:8px 0 0;font-size:13px"></div>`}<div class=row>${s == 'ok' ? `<button id=bv>Lihat / ubah transaksi</button>` : `<button class=pri id=bp>${s == 'chg' ? 'Perbarui transaksi' : 'Catat ke keuangan'}</button>`}</div>`;
       Mo.querySelector('#cx').onclick = Mo.close; const a = Mo.querySelector('#bp'), v = Mo.querySelector('#bv'); let srr; const it = belItems(d), T = it ? it.reduce((t, i) => t + i.amt, 0) : 0;
       if (s != 'ok') { const old = R.get('bl_' + d.id), init = old && !old.del ? srcOf(old).map(r => ({ ...r })) : []; const upd = () => { const one = srr.one(); if (one) one.a.value = T ? nf(T) : ''; const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1; Mo.querySelector('#bst').innerHTML = srr.n() > 1 ? `<span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)} dari ${fm(T)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : '' }; srr = accRows(Mo.querySelector('#bsr'), 'acc', 'A', init, upd, () => T, 1); Mo.querySelector('#bsa').onclick = () => { srr.add(); upd() }; upd() }
       if (a) a.onclick = () => { const m = new Map(); for (const r of srr.get()) if (r.acc) m.set(r.acc, (m.get(r.acc) || 0) + r.amt); if (!m.size) return toast('Pilih sumber dana'); const ss = [...m].map(([acc, amt]) => ({ acc, amt })); if (ss.length == 1) ss[0].amt = T; else if (Math.abs(ss.reduce((t, r) => t + r.amt, 0) - T) >= 1) return toast('Total sumber dana harus sama dengan total belanja (' + fm(T) + ')'); belPost(d, 0, ss); Mo.close() }; if (v) v.onclick = () => { Mo.close(); ed('bl_' + d.id) }
@@ -3998,11 +4056,11 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const p = pf(), map = p.belMap || {}, cn = new Map();
       BELCAT.forEach(c => cn.set(String(c.id), (c.emoji ? c.emoji + ' ' : '') + c.name));
       BEL.forEach(d => (d.by || []).forEach(b => { const k = String(b.c); if (!cn.has(k)) cn.set(k, (b.emoji ? b.emoji + ' ' : '') + b.cn) }));
-      const list = [...BEL.values()].sort((a, b) => b.ts - a.ts), n = list.filter(d => belSt(d) == 'new').length, tgt = k => map[k] && lv(map[k]) ? e(path(map[k])) : '<small>belum diatur</small>';
-      return `<section class=cd><h3>BelanjaApp</h3><p class=mut>Riwayat belanja yang disimpan di BelanjaApp muncul di sini sebagai "belum dicatat". Buka detailnya, pilih sumber dana (boleh lebih dari satu, total harus sama dengan total belanja), lalu catat sebagai pengeluaran.</p><div class=row><a class="lnk pri" href="${BELANJA_URL}">${ic('cart')} Buka BelanjaApp</a></div>${n ? `<p class=mut style="margin:8px 0 0"><b>${n}</b> belanja belum dicatat. Ketuk di daftar bawah untuk memilih sumber dana.</p>` : ''}</section>
+      const list = [...BEL.values()].filter(d => !(d.del && belSt(d) == 'skip')).sort((a, b) => b.ts - a.ts), n = list.filter(d => belSt(d) == 'new').length, tgt = k => map[k] && lv(map[k]) ? e(path(map[k])) : '<small>belum diatur</small>';
+      return `<section class=cd><h3>BelanjaApp</h3><p class=mut>Riwayat belanja yang disimpan di BelanjaApp muncul di sini sebagai "belum dicatat". Buka detailnya, pilih sumber dana (boleh lebih dari satu, total harus sama dengan total belanja), lalu catat sebagai pengeluaran.</p><div class=row><a class="lnk pri" href="${BELANJA_URL}">${ic('cart')} Buka BelanjaApp</a><button onclick="pullBel(true)">↻ Segarkan</button></div>${n ? `<p class=mut style="margin:8px 0 0"><b>${n}</b> belanja belum dicatat. Ketuk di daftar bawah untuk memilih sumber dana.</p>` : ''}</section>
  <section class=cd><h3>Pengaturan kategori</h3><p class=mut>Kategori BelanjaApp otomatis muncul di sini. Pilih kategori pengeluaran tujuannya; bisa juga diatur langsung saat mencatat belanja.</p>
  ${[...cn, ['_', 'Kategori lain (cadangan)']].map(([k, l]) => `<div class=tr><span>${e(l)}</span><span>${tgt(k)} <button class=sm onclick="belPick('cat','${k}')">Atur</button></span></div>`).join('')}</section>
- <section class=cd><h3>Riwayat belanja</h3>${list.length ? list.map(d => { const s = belSt(d); return `<div class=rw onclick="belDet('${d.id}')"><div><b>Belanja · ${d.items.length} produk</b><small>${fmtDate(d.date)} ${d.tm} · ${s == 'ok' ? '✓ tercatat' : s == 'chg' ? '⚠ berubah di BelanjaApp' : s == 'skip' ? 'tidak dicatat (dihapus)' : 'belum dicatat'}</small></div><span>${fm(d.total)}</span></div>` }).join('') : '<p class=mt>Belum ada data. Di BelanjaApp: Setelan → Pengelolaan Keuangan → masuk, lalu Simpan Riwayat.</p>'}</section>`
+ <section class=cd><h3>Riwayat belanja</h3>${list.length ? list.map(d => { const s = belSt(d); return `<div class=rw onclick="belDet('${d.id}')"><div><b>Belanja · ${s == 'gone' ? 'dihapus di BelanjaApp' : d.items.length + ' produk'}</b><small>${fmtDate(d.date)} ${d.tm} · ${s == 'ok' ? '✓ tercatat' : s == 'chg' ? '⚠ berubah di BelanjaApp' : s == 'gone' ? '🗑 masih tercatat, ketuk untuk tindak lanjut' : s == 'skip' ? 'tidak dicatat (dihapus)' : 'belum dicatat'}</small></div><span>${fm(d.total)}</span></div>` }).join('') : '<p class=mt>Belum ada data. Di BelanjaApp: Setelan → Pengelolaan Keuangan → masuk, lalu Simpan Riwayat.</p>'}</section>`
     }
     // ---------- Anggaran: buku catatan ----------
     let bk = null, BR = {}, BE = {}, budMig = 0, GN = [];
@@ -4152,7 +4210,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     // ---------- Render ----------
     const navs = () => [['home', 'Overview', 'home', 'Overview'], ['list', 'Transaksi', 'list', 'Transaksi'], ['bs', 'Neraca', 'bank', 'Neraca'], ...(can() ? [['bg', 'Anggaran', 'coin', 'Anggaran'], ['bel', 'Belanja', 'cart', 'Belanja']] : []), ['set', 'Pengaturan', 'gear', 'Setelan']];
-    const go = k => { rtAt(k); if (k == 'bel') pullBel(); view = k; render(); scrollTo(0, 0) };
+    const go = k => { rtAt(k); if (k == 'bel') pullBel(true); view = k; render(); scrollTo(0, 0) };
     function shell() {
       if (!navs().some(n => n[0] == view)) view = 'home'; const ti = navs().find(n => n[0] == view)[1], nm = e(pf().name || famName);
       return `<div class=shell><aside class=sb><div class=brand>${LOGO}<span>Keuangan<br>Keluarga</span></div><nav>${navs().map(([k, l, i, sh]) => `<button class="${view == k ? 'on' : ''}" onclick="go('${k}')">${ic(i)}<span class=lf>${l}</span><span class=ls>${sh || l}</span></button>`).join('')}</nav><div class=sbf><div class=dbn>${nm}<small>${role}</small></div>${can() ? `<a href="${BELANJA_URL}">${ic('cart')} BelanjaApp</a>` : ''}${!stand() ? `<button onclick="pwaInstallPrompt()" style="color:var(--in);font-weight:600">${ic('plus')} Pasang Aplikasi</button>` : ''}<button onclick="toPick()">${ic('swap')} Ganti database</button><button onclick="au.signOut()">${ic('out')} Keluar</button></div></aside>
@@ -4175,7 +4233,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const chrome = !samsung && !inapp && !firefox && !edge && !opera && /Chrome\/|CriOS/.test(ua);
       return { ios, android, samsung, inapp, firefox, edge, opera, chrome, name: samsung ? 'Samsung Internet' : inapp ? 'Browser dalam aplikasi' : edge ? 'Edge' : opera ? 'Opera' : firefox ? 'Firefox' : chrome ? 'Chrome' : 'Browser' };
     })();
-    const pwaIsStandalone = () => matchMedia('(display-mode:standalone)').matches || !!navigator.standalone;
+    const pwaIsStandalone = () => (window.matchMedia && matchMedia('(display-mode:standalone)').matches) || !!navigator.standalone;
     function pwaCopyLink() { const u = location.origin + location.pathname; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Tautan disalin. Tempel di Chrome / Samsung Internet'), () => { prompt('Salin tautan ini lalu buka di Chrome:', u) }) }
     function pwaOpenChrome() { location.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end' }
     function pwaGuideBody() {
@@ -4258,6 +4316,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     let pendR = 0; document.addEventListener('visibilitychange', () => { if (!fid) return; if (document.hidden) { clearTimeout(qT); sync() } else if (smode() != 'manual' && Date.now() - lastPull > 120000) { pullAll(); if (Date.now() - lastFam > 6e5) famCheck(fid) } }); addEventListener('focusout', () => { if (pendR) { pendR = 0; setTimeout(() => render(), 80) } });
     addEventListener('online', () => { sync(); pullAll(); setSt() }); addEventListener('offline', setSt); setInterval(() => { if (smode() != 'manual') sync() }, 60000);
     if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__rl) { window.__rl = 1; location.reload() } }) }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && typeof view != 'undefined' && view == 'bel') pullBel(true) });
     // ---------- Tombol Back (HP): tutup form / kembali ke menu, bukan keluar aplikasi ----------
     (function () {
       let armed = 0; const hold = () => history.pushState({ kg: 1 }, '');
