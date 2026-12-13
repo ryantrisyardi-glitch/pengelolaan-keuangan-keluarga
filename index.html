@@ -3032,7 +3032,7 @@
     const idbo = () => new Promise((ok, no) => { const r = indexedDB.open('kk', 1); r.onupgradeneeded = () => { r.result.createObjectStore('r', { keyPath: 'k' }); r.result.createObjectStore('m') }; r.onsuccess = () => ok(r.result); r.onerror = no });
     const tx = (s, m, f) => new Promise((ok, no) => { const t = idb.transaction(s, m), q = f(t.objectStore(s)); t.oncomplete = () => ok(q && q.result); t.onerror = no });
     async function load() { R = new Map(); for (const x of await tx('r', 'readonly', o => o.getAll())) if (x.f === fid) R.set(x.id, x); invIdx() }
-    async function save(x) { const p = R.get(x.id); if (p && !x.nw && !p.nw && same(strip(p), strip(x))) return; if (!R.has(x.id) && !x.base) x.nw = 1; try { lgChange(p, x) } catch (er) { console.warn(er) } x.ts = Date.now(); x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x); invIdx(); await tx('r', 'readwrite', o => o.put(x)); render(); qSync() }
+    async function save(x) { const p = R.get(x.id); if (x.t == 'tx' && cbBlock(p, x)) return; if (p && !x.nw && !p.nw && same(strip(p), strip(x))) return; if (!R.has(x.id) && !x.base) x.nw = 1; try { lgChange(p, x) } catch (er) { console.warn(er) } x.ts = Date.now(); x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x); invIdx(); await tx('r', 'readwrite', o => o.put(x)); render(); qSync() }
     const del = x => save({ ...x, del: 1 });
     // ---------- Sync ----------
     const fdoc = () => fs.collection('families').doc(fid);
@@ -3197,7 +3197,7 @@
     }
     async function loadInv() { const s = await fs.collection('invites').where('email', '==', user.email.toLowerCase()).get(); invs = s.docs.map(d => ({ id: d.id, ...d.data() })) }
     async function openDb(d) { activeMutId = null; fid = d.fid; famName = d.name; role = user.email == SUPER ? 'super' : d.role; vacc = d.accs || []; localStorage['last_' + user.uid] = fid; await load(); scr = 'app'; view = 'home'; render(); listen() }
-    const APPV = '2026.12.13-b';
+    const APPV = '2026.12.13-c';
     function fullSync() { tx('m', 'readwrite', o => { o.delete('full3_' + fid); o.delete('st3_' + fid); o.delete('st3t_' + fid) }).then(() => pullAll('full')).then(() => toast('Sinkron ulang penuh selesai')) }
     const modeBox = () => { const m = smode(), lp = +localStorage.lpull || 0; return `<div class=sr><div><b>Mode sinkron</b><small>Seberapa sering data orang lain ditarik dari server. Makin jarang = makin hemat kuota. Perubahan Anda tetap terkirim otomatis (ditunda 10 detik agar digabung).</small></div><div class=ctl><select onchange="setMode(this.value)">${opt([['hemat', 'Hemat: tarik tiap 5 menit, 20 menit bila sinyal RTDB aktif (disarankan)'], ['cepat', 'Cepat: tarik tiap 1 menit'], ['manual', 'Manual: hanya tombol Sync']], m)}</select></div></div><p class=mut style="font-size:12.5px;margin:6px 0">Terakhir menarik data: ${lp ? new Date(lp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-'}. ${FB.databaseURL ? '🟢 Sinyal perubahan dan status online aktif (Realtime Database): perangkat lain langsung menarik data saat ada perubahan.' : '⚪ Status online dan sinyal instan belum aktif (butuh Realtime Database gratis, lihat petunjuk).'}</p><p class=mut style="font-size:12px;margin:0">Versi aplikasi ${APPV}. Pastikan semua perangkat menampilkan versi yang sama.</p>` };
     function toPick() { activeMutId = null; unsub && unsub(); unsubF && unsubF(); unsubB && unsubB(); stopPres(); hb(1); fid = null; scr = 'load'; render(); afterAuth(user, 1) }
@@ -3258,17 +3258,32 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     // ---------- Closing Book ----------
     const cbDoc = () => { const d = R.get('closebook'); return d && !d.del ? d : null };
     const cbRules = () => (cbDoc()?.rules || []).slice();
-    const cbRuleLabel = r => { if (!r) return ''; if (r.from && r.to) return r.from == r.to ? fmtDate(r.from) : fmtDate(r.from) + ' s/d ' + fmtDate(r.to); if (r.to) return 's/d ' + fmtDate(r.to); if (r.from) return 'Mulai ' + fmtDate(r.from); return 'Semua tanggal' };
+    const cbRuleLabel = r => { if (!r) return ''; if (r.to) return 's/d ' + fmtDate(r.to); if (r.from) return 'Mulai ' + fmtDate(r.from); return 'Semua tanggal' };
+    const cbAccs = r => r && r.accs && r.accs.length ? r.accs : (r && r.acc ? [r.acc] : []);
+    const cbScopeLabel = r => { const a = cbAccs(r); return a.length ? a.map(i => R.get(i) ? R.get(i).n : '?').join(', ') : 'Semua akun' };
+    const cbSet = r => { const a = cbAccs(r); if (!a.length) return null; const s = new Set(); a.forEach(i => desc('acc', i).forEach(z => s.add(z))); return s };
+    // Close Book = kunci sampai tanggal tertentu (termasuk), untuk semua akun atau akun tertentu (sub-akun ikut).
+    // Transaksi yang menyentuh akun terkunci dan bertanggal <= batas tidak bisa ditambah / diubah / dihapus; hanya bisa posting SETELAH tanggal batas.
     function dateClosedRule(date, accIds) {
       if (!date) return null;
-      const rules = cbRules().filter(r => r && r.closed);
-      for (const r of rules) {
-        if (r.from && date < r.from) continue;
-        if (r.to && date > r.to) continue;
-        if (!r.acc) return r;
-        if (accIds && accIds.length) { const s = new Set(desc('acc', r.acc)); if (accIds.some(a => s.has(a))) return r }
+      for (const r of cbRules()) {
+        if (!r || !r.closed) continue;
+        if (r.to ? date > r.to : (r.from && date < r.from)) continue;
+        const s = cbSet(r);
+        if (!s) return r;
+        if (accIds && accIds.length && accIds.some(a => s.has(a))) return r
       }
       return null
+    }
+    let cbT = 0;
+    function cbBlock(p, x) {
+      if (!x || x.t != 'tx') return false;
+      const live = p && !p.del, onlyCb = live && !x.del && same(strip({ ...p, cb: 0 }), strip({ ...x, cb: 0 }));
+      const r = dateClosedRule(x.date, accsOf(x)) || (live ? dateClosedRule(p.date, accsOf(p)) : null);
+      const flag = live && p.cb && !onlyCb;
+      if (!r && !flag) return false;
+      if (Date.now() - cbT > 2500) { cbT = Date.now(); toast(r ? 'Terkunci oleh Close Book ' + cbRuleLabel(r) + ' (' + cbScopeLabel(r) + '). Transaksi hanya bisa diposting setelah ' + fmtDate(r.to || x.date) + ', atau batalkan Close Book di Neraca.' : 'Transaksi ini di-Close Book per transaksi. Buka dulu centangnya.') }
+      return true
     }
     function txClosedInfo(x) {
       if (!x) return { locked: false };
@@ -3289,79 +3304,72 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     function closeBookModal(scopeAccId) {
       if (!can()) return toast('Tidak punya izin');
-      const Mo = modal(true, true), q = s => Mo.querySelector(s);
-      let mode = 'until', useScope = scopeAccId ? 'acc' : 'all';
+      const Mo = modal(true, true), q = s => Mo.querySelector(s), ed2 = adm();
+      const a0 = pR(pKey(today()))[0], pe = new Date(a0 + 'T00:00'); pe.setDate(pe.getDate() - 1);
+      let to = fd(pe), note = '', scope = scopeAccId ? 'sel' : 'all', sel = scopeAccId ? [scopeAccId] : [];
       const draw = () => {
-        const doc = cbDoc(), rules = cbRules().slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+        const rules = cbRules().slice().sort((a, b) => (b.at || 0) - (a.at || 0)), act = rules.filter(r => r.closed).length;
         Mo.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
             <h3 style="margin:0">🔒 Closing Book</h3>
             <button class=ico id=cb-cx title="Tutup">${ic('x')}</button>
           </div>
-          <p class=mut style="margin:0 0 10px;font-size:13px">Periode atau tanggal yang sudah di-Close Book tidak bisa diinput transaksi baru maupun diubah/dihapus oleh siapapun hingga dibuka kembali (Open Book).</p>
-          <div style="border:1.5px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:14px;background:color-mix(in srgb,var(--ac) 4%,var(--cd))">
-            <b style="display:block;margin-bottom:8px">Tambah Closing Book Baru</b>
-            <div class=tabs style="margin:0 0 8px">
-              <button type=button data-cm="until" class="${mode == 'until' ? 'on' : ''}">Per Tanggal (s/d)</button>
-              <button type=button data-cm="range" class="${mode == 'range' ? 'on' : ''}">Rentang Periode</button>
-            </div>
-            ${mode == 'until'
-              ? `<label>Tutup buku s/d tanggal (termasuk tanggal tsb)</label><input type=date id=cb-to value="${today()}">`
-              : `<div class=row style="margin:0"><div><label>Dari tanggal</label><input type=date id=cb-from value="${today().slice(0, 7) + '-01'}"></div><div><label>Sampai tanggal</label><input type=date id=cb-to value="${today()}"></div></div>`}
-            ${scopeAccId ? `
-              <label>Berlaku untuk</label>
-              <div class=tabs style="margin:0 0 6px">
-                <button type=button data-cs="acc" class="${useScope == 'acc' ? 'on' : ''}">Akun ${e(R.get(scopeAccId)?.n || '')}</button>
-                <button type=button data-cs="all" class="${useScope == 'all' ? 'on' : ''}">Semua Akun</button>
-              </div>` : ''}
+          <p class=mut style="margin:0 0 10px;font-size:13px">Setelah di-Close Book sampai suatu tanggal, <b>tidak ada yang bisa</b> menambah, mengubah, atau menghapus transaksi pada atau sebelum tanggal itu di akun yang dikunci. Posting hanya bisa dilakukan <b>setelah</b> tanggal tersebut, sampai Close Book dibatalkan (Open Book).</p>
+          ${ed2 ? `<div style="border:1.5px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:14px;background:color-mix(in srgb,var(--ac) 4%,var(--cd))">
+            <b style="display:block;margin-bottom:8px">Tambah Closing Book</b>
+            <label>Tutup buku sampai tanggal (termasuk tanggal itu)</label><input type=date id=cb-to value="${e(to)}">
+            <label>Berlaku untuk</label>
+            <div class=tabs style="margin:0 0 6px"><button type=button data-cs=all class="${scope == 'all' ? 'on' : ''}">Semua akun</button><button type=button data-cs=sel class="${scope == 'sel' ? 'on' : ''}">Akun tertentu</button></div>
+            ${scope == 'sel' ? `<div>${sel.filter(lv).map(i => `<span class=ch2>${e(path(i))}</span>`).join('') || '<small class=mut>Belum ada akun dipilih</small>'}</div><button type=button id=cb-pk class=sm style="margin-top:6px">Pilih akun…</button><p class=mut style="font-size:12px;margin:6px 0 0">Sub-akun ikut terkunci. Transaksi yang menyentuh salah satu akun ini (termasuk transfer dari/ke akun lain) ikut terkunci.</p>` : ''}
             <label>Keterangan (opsional)</label>
-            <input id=cb-note placeholder="mis. Tutup buku per 12-Des-2026" autocomplete=off>
+            <input id=cb-note value="${e(note)}" placeholder="mis. Tutup buku per 30-Nov-2026" autocomplete=off>
             <div class=row style="margin-top:10px"><button class=pri id=cb-add>🔒 Close Book Sekarang</button></div>
-          </div>
-          <h4 style="margin:6px 0">Daftar Closing Book (${rules.length})</h4>
+          </div>` : '<p class=mut style="font-size:13px;margin:0 0 10px">Hanya admin yang dapat menambah atau membatalkan Close Book.</p>'}
+          <h4 style="margin:6px 0">Daftar Closing Book (${rules.length}${act != rules.length ? ', ' + act + ' aktif' : ''})</h4>
           <div style="max-height:42vh;overflow:auto">
             ${rules.length ? rules.map(r => `
               <div class="cb-rule ${r.closed ? 'closed' : 'open'}">
                 <div class=g1>
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span class="cb-pill" style="${r.closed ? '' : 'background:rgba(30,158,106,.14);color:var(--in);border-color:rgba(30,158,106,.3)'}">${r.closed ? '🔒 CLOSED' : '🔓 OPEN'}</span>
+                    <span class="cb-pill" style="${r.closed ? '' : 'background:rgba(30,158,106,.14);color:var(--in);border-color:rgba(30,158,106,.3)'}">${r.closed ? '🔒 TERKUNCI' : '🔓 DIBATALKAN'}</span>
                     <b>${e(cbRuleLabel(r))}</b>
-                    <small class="mut">· ${r.acc ? 'Akun: ' + e(path(r.acc)) : 'Semua Akun'}</small>
                   </div>
+                  <div style="font-size:12.5px;margin-top:2px">${cbAccs(r).length ? 'Akun: ' + e(cbAccs(r).map(i => R.get(i) ? path(i) : '?').join(', ')) : 'Semua akun'}</div>
                   ${r.note ? `<div style="font-size:12.5px;margin-top:2px">${e(r.note)}</div>` : ''}
-                  <small class=mut>${r.by ? e(lgShort(r.by)) : ''}${r.at ? ' · ' + fmtDate(new Date(r.at)) : ''}</small>
+                  <small class=mut>${r.by ? e(lgShort(r.by)) : ''}${r.at ? ' · ' + fmtDate(fd(new Date(r.at))) : ''}</small>
                 </div>
-                <div style="display:flex;gap:6px;flex:none">
-                  <button class="sm" data-tog="${r.id}">${r.closed ? '🔓 Open Book' : '🔒 Close Book'}</button>
-                  <button class="ico dng sm" data-del="${r.id}" title="Hapus aturan">${ic('trash')}</button>
-                </div>
+                ${ed2 ? `<div style="display:flex;gap:6px;flex:none"><button class="sm" data-tog="${r.id}">${r.closed ? '🔓 Batalkan' : '🔒 Aktifkan lagi'}</button><button class="ico dng sm" data-del="${r.id}" title="Hapus aturan">${ic('trash')}</button></div>` : ''}
               </div>
-            `).join('') : '<p class=mt>Belum ada periode Closing Book.</p>'}
+            `).join('') : '<p class=mt>Belum ada Closing Book.</p>'}
           </div>
         `;
         q('#cb-cx').onclick = Mo.close;
-        Mo.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { mode = b.dataset.cm; draw() });
-        Mo.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { useScope = b.dataset.cs; draw() });
+        if (!ed2) return;
+        q('#cb-to').oninput = q('#cb-to').onchange = () => { to = q('#cb-to').value };
+        q('#cb-note').oninput = () => { note = q('#cb-note').value };
+        Mo.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { scope = b.dataset.cs; draw() });
+        const pk = q('#cb-pk'); if (pk) pk.onclick = () => treePick('acc', null, sel, s => { sel = s; draw() });
         q('#cb-add').onclick = async () => {
-          const to = q('#cb-to').value, from = mode == 'range' ? q('#cb-from').value : '';
-          if (!dateOk(to) || (mode == 'range' && !dateOk(from))) return toast('Tanggal wajib diisi');
-          if (from && from > to) return toast('Tanggal awal tidak boleh melebihi tanggal akhir');
-          const nr = { id: uid(), from, to, acc: (scopeAccId && useScope == 'acc') ? scopeAccId : '', note: CLN(q('#cb-note').value), closed: true, by: lgName(), at: Date.now() };
+          if (!dateOk(to)) return toast('Tanggal wajib diisi');
+          const accs = scope == 'sel' ? sel.filter(lv) : [];
+          if (scope == 'sel' && !accs.length) return toast('Pilih minimal satu akun');
+          const nr = { id: uid(), to, accs, note: CLN(note), closed: true, by: lgName(), at: Date.now() };
           const cur = cbDoc();
           await save({ ...(cur || { id: 'closebook', t: 'cb' }), rules: [...(cur?.rules || []), nr] });
-          toast('Closing Book ditambahkan (' + cbRuleLabel(nr) + ')');
+          toast('Closing Book aktif: ' + cbRuleLabel(nr) + ' · ' + cbScopeLabel(nr)); note = '';
           draw()
         };
         Mo.querySelectorAll('[data-tog]').forEach(b => b.onclick = async () => {
           const cur = cbDoc(); if (!cur) return;
+          const tg = cur.rules.find(r => r.id == b.dataset.tog); if (tg && tg.closed && !confirm('Batalkan Close Book ' + cbRuleLabel(tg) + ' (' + cbScopeLabel(tg) + ')? Transaksi pada periode itu bisa ditambah, diubah, dan dihapus lagi.')) return;
           const next = cur.rules.map(r => r.id == b.dataset.tog ? { ...r, closed: !r.closed, by: lgName(), at: Date.now() } : r);
           await save({ ...cur, rules: next });
-          const tgt = next.find(r => r.id == b.dataset.tog);
-          toast(tgt && tgt.closed ? 'Close Book diaktifkan kembali' : 'Open Book berhasil — periode dibuka');
+          const t2 = next.find(r => r.id == b.dataset.tog);
+          toast(t2 && t2.closed ? 'Close Book diaktifkan lagi' : 'Close Book dibatalkan — periode dibuka');
           draw()
         });
         Mo.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
-          if (!confirm('Hapus aturan Closing Book ini?')) return;
+          if (!confirm('Hapus aturan Closing Book ini? Jika masih aktif, periodenya ikut terbuka.')) return;
           const cur = cbDoc(); if (!cur) return;
           await save({ ...cur, rules: cur.rules.filter(r => r.id != b.dataset.del) });
           toast('Aturan Closing Book dihapus');
@@ -3776,7 +3784,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     function vBS() {
       const [u, s] = nbU(), keys = Array.from({ length: 36 }, (_, i) => addM(pKey(today()), -i)),
       closedRules = cbRules().filter(r => r && r.closed),
-      ctl = `<div class=cd style="padding:10px"><div class=row style="margin:0;align-items:center"><select onchange="nb.m=this.value;render()"><option value=now ${nb.m == 'now' ? 'selected' : ''}>Neraca saat ini</option><option value=date ${nb.m == 'date' ? 'selected' : ''}>Per tanggal tertentu…</option>${keys.map(k => `<option value="${k}" ${nb.m == k ? 'selected' : ''}>Akhir periode ${kl(k)}</option>`).join('')}</select>${nb.m == 'date' ? `<input type=date value="${nb.d || today()}" onchange="nb.d=this.value;render()">` : ''}${can() ? `<button class="sm" style="flex:none" onclick="closeBookModal('')">🔒 Closing Book${closedRules.length ? ` (${closedRules.length})` : ''}</button>` : ''}</div>${u ? `<p class=mut style="margin:6px 0 0;font-size:13px">Neraca per <b>${fmtDate(u)}</b>${s ? '. Angka kecil di bawah saldo = perubahan selama periode itu' : ''}.</p>` : ''}${closedRules.length ? `<p class=mut style="margin:6px 0 0;font-size:12px">🔒 Closing Book aktif: ${closedRules.map(r => `<b>${e(cbRuleLabel(r))}</b>${r.acc ? ' (' + e(R.get(r.acc)?.n || '') + ')' : ''}`).join(' · ')}</p>` : ''}</div>`,
+      ctl = `<div class=cd style="padding:10px"><div class=row style="margin:0;align-items:center"><select onchange="nb.m=this.value;render()"><option value=now ${nb.m == 'now' ? 'selected' : ''}>Neraca saat ini</option><option value=date ${nb.m == 'date' ? 'selected' : ''}>Per tanggal tertentu…</option>${keys.map(k => `<option value="${k}" ${nb.m == k ? 'selected' : ''}>Akhir periode ${kl(k)}</option>`).join('')}</select>${nb.m == 'date' ? `<input type=date value="${nb.d || today()}" onchange="nb.d=this.value;render()">` : ''}${can() ? `<button class="sm" style="flex:none" onclick="closeBookModal('')">🔒 Closing Book${closedRules.length ? ` (${closedRules.length})` : ''}</button>` : ''}</div>${u ? `<p class=mut style="margin:6px 0 0;font-size:13px">Neraca per <b>${fmtDate(u)}</b>${s ? '. Angka kecil di bawah saldo = perubahan selama periode itu' : ''}.</p>` : ''}${closedRules.length ? `<p class=mut style="margin:6px 0 0;font-size:12px">🔒 Closing Book aktif: ${closedRules.map(r => `<b>${e(cbRuleLabel(r))}</b> (${e(cbScopeLabel(r))})`).join(' · ')}</p>` : ''}</div>`,
       sec = (k, t) => { const r = tops(k); return r.length || (!VIS && k != 'Q') ? `<section class=cd><h3>${t}</h3>${r.map(n => tree(n.id, 0, u, s)).join('') || '<p class=mt>Belum ada akun</p>'}<div class="tr tot"><span>Total ${t}</span><span style="text-align:right"><b>${fmn(tk(k, u))}</b>${s ? (() => { const dl = tk(k, u) - tk(k, s); return dl ? `<small class="dd ${dl > 0 ? 'up' : 'dn'}">${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))}</small>` : '' })() : ''}</span></div></section>` : '' };
       return ctl + sec('A', 'Aset') + sec('L', 'Liabilitas') + sec('Q', 'Ekuitas') + '<p class=mt>Ketuk nama atau nilai akun untuk melihat mutasi (rekening koran / buku besar) secara full screen.</p>'
     }
@@ -4043,7 +4051,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const visibleItems = filtered.slice(0, (mutFilter.page || 1) * pageSize);
       const hasMore = filtered.length > visibleItems.length;
       const remainingCount = filtered.length - visibleItems.length;
-      const accScopeRules = cbRules().filter(r => r && r.closed && (!r.acc || new Set(desc('acc', r.acc)).has(id) || ids.has(r.acc)));
+      const accScopeRules = cbRules().filter(r => r && r.closed && (!cbAccs(r).length || cbAccs(r).some(a => new Set(desc('acc', a)).has(id) || ids.has(a))));
       const closedCount = periodItems.filter(it => txClosedInfo(it.x).locked).length;
 
       const openSumRow = `<tr class="mut-tr sum-row"><td class=chk></td><td class=dt>${pFrom ? fmtDate(pFrom) : 'Awal'}</td><td class=desc-cell><b>Saldo Awal Periode</b><br><small class=mut>${e(pLabel)}</small></td><td class="num deb"></td><td class="num crd"></td><td class="num sal">${fmn(saldoAwal)}</td></tr>`;
@@ -4225,8 +4233,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       if (!f) return; const r = new FileReader(); r.onload = () => {
         let a; try { a = JSON.parse(r.result); if (!Array.isArray(a)) throw 0 } catch { return toast('File tidak valid') }
         impMode('Import JSON', a.length + ' data ditemukan di file.', async m => {
-          const ids = new Set(a.map(x => x.id)), list = []; let skip = 0; if (m == 'rep') for (const x of wipeData()) if (!ids.has(x.id)) list.push(x);
-          for (const x of a) { if (!x.id || !x.t) continue; const old = R.get(x.id); if (old && m == 'add') { skip++; continue } const { base, rev, ...c } = x, n = { ...(old || {}), ...c }; delete n.del; if (x.del) n.del = 1; if (!old) n.nw = 1; list.push(n) }
+          if (m == 'rep' && cbRules().some(r => r && r.closed)) return toast('Mode ganti semua tidak bisa dipakai saat ada Close Book aktif. Batalkan Close Book dulu.'); const ids = new Set(a.map(x => x.id)), list = []; let skip = 0; if (m == 'rep') for (const x of wipeData()) if (!ids.has(x.id)) list.push(x);
+          for (const x of a) { if (!x.id || !x.t) continue; const old = R.get(x.id); if (old && m == 'add') { skip++; continue } if (x.t == 'tx' && (dateClosedRule(x.date, accsOf(x)) || (old && !old.del && dateClosedRule(old.date, accsOf(old))))) { skip++; continue } const { base, rev, ...c } = x, n = { ...(old || {}), ...c }; delete n.del; if (x.del) n.del = 1; if (!old) n.nw = 1; list.push(n) }
           const now = Date.now(); list.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) }); invIdx(); await tx('r', 'readwrite', o => { list.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor JSON (' + (m == 'rep' ? 'ganti semua' : 'tambah / gabung') + '): ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : '') }); toast('Impor JSON selesai: ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : ''))
         })
       }; r.readAsText(f)
@@ -4304,6 +4312,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       Mo.querySelector('#xi').onclick = async () => { const b = Mo.querySelector('#xi'); b.disabled = true; b.textContent = 'Mengimpor…'; try { const mode = Mo.querySelector('input[name=im]:checked').value; if (mode == 'rep' && !confirm('Hapus SEMUA akun, kategori, transaksi, dan anggaran yang ada sekarang, lalu ganti dengan isi file? Perubahan ini tersinkron ke semua anggota.')) { b.disabled = false; b.textContent = 'Impor sekarang'; return } await xlCommit(Mo.querySelector('#ao').checked, mode); Mo.close() } catch (x) { console.error(x); toast('Gagal impor: ' + x.message); b.disabled = false } }
     }
     async function xlCommit(auto, mode) {
+      if (mode == 'rep' && cbRules().some(r => r && r.closed)) return toast('Mode ganti semua tidak bisa dipakai saat ada Close Book aktif. Batalkan Close Book dulu.');
       const P = XP, made = [], wiped = mode == 'rep' ? wipeData() : [], nid = () => uid() + Math.random().toString(36).slice(2, 5);
       const ensure = (t, kind, chain, flat) => { const f = fnd(t, kind, chain, flat); if (f) return f; let p = '', n = null; for (const nm of chain) { n = L(t).find(x => (x.p || '') == p && x.kind == kind && KEY(x.n) == KEY(nm)); if (!n) { n = { id: nid(), t, kind, n: CLN(nm), p, nw: 1 }; if (t == 'acc') n.open = 0; made.push(n); R.set(n.id, n) } p = n.id } return n }, AM = new Map(), CM = new Map();
       for (const [k, a] of P.acc) { const n = ensure('acc', a.kind, accChain(a), P.mm && !a.par); if (made.includes(n) && a.open) n.open = a.open * sg(a.kind); AM.set(k, n.id) }
