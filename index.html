@@ -75,12 +75,37 @@
       --cb: 2px solid #2b2a33;
       --ml: 46px;
       font-family: Nunito, 'Segoe UI', sans-serif;
+      background: #f6efd9
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: #f2f5fa
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-repeat: repeat;
+      background-size: 380px 380px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.17'%3E%3Cg transform='translate(28 24) rotate(-8 24 24)' stroke='%231f5fbf'%3E%3Crect x='6' y='14' width='36' height='24' rx='4'/%3E%3Cpath d='M16 14V9a3 3 0 013-3h10a3 3 0 013 3v5M6 24h36'/%3E%3C/g%3E%3Cg transform='translate(145 20)' stroke='%230e9f8e'%3E%3Cpath d='M6 38h36M10 38V24M20 38V14M30 38V20M38 38V10'/%3E%3Cpath d='M8 22l12-10 10 6 10-10'/%3E%3C/g%3E%3Cg transform='translate(268 28) rotate(8 24 24)' stroke='%236a7588'%3E%3Cpath d='M24 6l16 7v11c0 10-7 16-16 20-9-4-16-10-16-20V13z'/%3E%3Cpath d='M18 24l4 4 8-8'/%3E%3C/g%3E%3Cg transform='translate(72 135) rotate(6 24 24)' stroke='%230e9f8e'%3E%3Ccircle cx='24' cy='24' r='16'/%3E%3Cpath d='M24 8v16l11 11'/%3E%3C/g%3E%3Cg transform='translate(195 128) rotate(-6 24 24)' stroke='%231f5fbf'%3E%3Crect x='8' y='10' width='32' height='28' rx='4'/%3E%3Cpath d='M8 18h32M16 26h16M16 32h10'/%3E%3C/g%3E%3Cg transform='translate(310 142)' stroke='%236a7588'%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3Ccircle cx='26' cy='12' r='2.5'/%3E%3Ccircle cx='12' cy='26' r='2.5'/%3E%3Ccircle cx='26' cy='26' r='2.5'/%3E%3C/g%3E%3Cg transform='translate(24 252) rotate(-10 24 24)' stroke='%236a7588'%3E%3Ccircle cx='24' cy='24' r='15'/%3E%3Cpath d='M18 30l12-12M19 19h.01M29 29h.01'/%3E%3C/g%3E%3Cg transform='translate(138 248) rotate(6 24 24)' stroke='%231f5fbf'%3E%3Cpath d='M8 20l16-10 16 10M12 20v14M20 20v14M28 20v14M36 20v14M8 38h32'/%3E%3C/g%3E%3Cg transform='translate(262 246) rotate(-5 24 24)' stroke='%230e9f8e'%3E%3Crect x='6' y='12' width='36' height='24' rx='5'/%3E%3Cpath d='M6 20h36M30 27h12v6H30a3 3 0 010-6z'/%3E%3C/g%3E%3Cg transform='translate(92 330)' stroke='%231f5fbf'%3E%3Cpath d='M24 8v12M18 14h12'/%3E%3C/g%3E%3Cg transform='translate(216 328)' stroke='%230e9f8e'%3E%3Cpath d='M8 24h32M24 8l16 16-16 16'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+    }
+    body[data-t="1"]::before {
       background: linear-gradient(transparent 31px, #cfe3ec 32px) 0 0/100% 32px, #f6efd9
+    }
+    body[data-t="1"]::after {
+      background-size: 380px 380px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.25'%3E%3Cg transform='translate(24 20) rotate(-18 24 24)' stroke='%23c8453b'%3E%3Cpath d='M8 36l6-14L34 4l8 8L22 32zM30 8l8 8'/%3E%3C/g%3E%3Cg transform='translate(142 26) rotate(12 24 24)' stroke='%232f6db5'%3E%3Cpath d='M16 14v18a8 8 0 0016 0V12a5 5 0 00-10 0v18a2 2 0 004 0V16'/%3E%3C/g%3E%3Cg transform='translate(268 22) rotate(-8 24 24)' stroke='%23d49a1a'%3E%3Cpath d='M24 6l4.5 11 11.5 1-8.8 7.6 2.6 11.4L24 31l-9.8 6 2.6-11.4L8 18l11.5-1z'/%3E%3C/g%3E%3Cg transform='translate(68 134) rotate(8 24 24)' stroke='%232f6db5'%3E%3Crect x='10' y='8' width='28' height='32' rx='3'/%3E%3Cpath d='M16 18h16M16 25h12M28 8v8h10'/%3E%3C/g%3E%3Cg transform='translate(194 128) rotate(-6 24 24)' stroke='%236b6a73'%3E%3Cpath d='M18 32h12M20 37h8M16 20a8 8 0 1116 0c0 4-3 6-3 8H19c0-2-3-4-3-8z'/%3E%3C/g%3E%3Cg transform='translate(304 136) rotate(10 24 24)' stroke='%23c8453b'%3E%3Crect x='8' y='10' width='32' height='28' rx='4'/%3E%3Cpath d='M14 22l5 5 11-11'/%3E%3C/g%3E%3Cg transform='translate(26 248) rotate(-10 24 24)' stroke='%233f8f4f'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M24 15v18M19 19c0-3 10-3 10 0s-10 3-10 7 10 3 10 0'/%3E%3C/g%3E%3Cg transform='translate(148 250) rotate(6 24 24)' stroke='%23c8453b'%3E%3Cpath d='M8 26c6-10 10 10 16 0s10 10 16 0'/%3E%3C/g%3E%3Cg transform='translate(266 242) rotate(-12 24 24)' stroke='%232f6db5'%3E%3Crect x='8' y='16' width='32' height='14' rx='2'/%3E%3Cpath d='M15 16v5M22 16v7M29 16v5M35 16v5'/%3E%3C/g%3E%3Cg transform='translate(94 328) rotate(14 24 24)' stroke='%236b6a73'%3E%3Cpath d='M10 14h20v18a6 6 0 01-6 6h-8a6 6 0 01-6-6zM30 18h5a4 4 0 010 8h-5'/%3E%3C/g%3E%3Cg transform='translate(226 330)' stroke='%23d49a1a'%3E%3Cpath d='M12 28c4-12 18-12 22 0M28 16l6 12-10-4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
     }
 
     body[data-t="2"] {
-      --bg: linear-gradient(135deg, #ffe3ec, #e3f0ff 55%, #e6ffe9);
-      --cd: #ffffffdd;
+      --bg: #ffeef4;
+      --cd: #ffffffec;
       --ac: #e0558a;
       --ac2: #6c8cff;
       --tx: #4a3b52;
@@ -89,7 +114,7 @@
       --r: 20px;
       --in: #2a9d6f;
       --out: #e0556a;
-      --sh: 0 6px 20px #e0558a1f;
+      --sh: 0 4px 14px #e0558a18;
       --sb: linear-gradient(180deg, #ffd1e3, #d4e4ff);
       --sbt: #4a3b52;
       --non: #fff;
@@ -97,7 +122,14 @@
       --hf: Nunito, sans-serif;
       --cb: 1px solid #fff;
       font-family: Nunito, sans-serif;
-      background-attachment: fixed
+      background: #ffeef4
+    }
+    body[data-t="2"]::before {
+      background: linear-gradient(135deg, #ffe3ec, #e3f0ff 55%, #e6ffe9)
+    }
+    body[data-t="2"]::after {
+      background-size: 380px 380px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'%3E%3Cg fill='none' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.28'%3E%3Cg transform='translate(24 22)' stroke='%236c8cff'%3E%3Cpath d='M14 32h22a8 8 0 001-16 10 10 0 00-19-2 7 7 0 00-4 18z'/%3E%3C/g%3E%3Cg transform='translate(148 24) rotate(10 24 24)' stroke='%23e0558a'%3E%3Cpath d='M24 36s-14-8.5-14-18a8 8 0 0114-5 8 8 0 0114 5c0 9.5-14 18-14 18z'/%3E%3C/g%3E%3Cg transform='translate(274 20)' stroke='%232a9d6f'%3E%3Cpath d='M24 8c1 11 4 14 15 15-11 1-14 4-15 15-1-11-4-14-15-15 11-1 14-4 15-15z'/%3E%3C/g%3E%3Cg transform='translate(72 132) rotate(-10 24 24)' stroke='%23e0a526'%3E%3Cpath d='M28 10a14 14 0 1010 24 11 11 0 01-10-24z'/%3E%3C/g%3E%3Cg transform='translate(196 130) rotate(8 24 24)' stroke='%23e0558a'%3E%3Crect x='10' y='18' width='28' height='20' rx='4'/%3E%3Cpath d='M8 18h32v6H8zM24 12v26M24 12c-4-4-9 0-6 6M24 12c4-4 9 0 6 6'/%3E%3C/g%3E%3Cg transform='translate(308 136)' stroke='%236c8cff'%3E%3Ccircle cx='24' cy='24' r='5'/%3E%3Ccircle cx='24' cy='14' r='5'/%3E%3Ccircle cx='24' cy='34' r='5'/%3E%3Ccircle cx='14' cy='24' r='5'/%3E%3Ccircle cx='34' cy='24' r='5'/%3E%3C/g%3E%3Cg transform='translate(26 248) rotate(-8 24 24)' stroke='%232a9d6f'%3E%3Cpath d='M10 30a14 14 0 0128 0M15 30a9 9 0 0118 0'/%3E%3C/g%3E%3Cg transform='translate(144 248) rotate(12 24 24)' stroke='%23e0a526'%3E%3Ccircle cx='24' cy='24' r='14'/%3E%3Cpath d='M24 15l2.5 5.5 6 .8-4.4 4.2 1.1 6-5.2-3-5.2 3 1.1-6-4.4-4.2 6-.8z'/%3E%3C/g%3E%3Cg transform='translate(264 246) rotate(-6 24 24)' stroke='%23e0558a'%3E%3Cpath d='M10 34c8-18 20-20 26-20 0 6-2 18-20 26M10 34l10-10'/%3E%3C/g%3E%3Cg transform='translate(94 328)' stroke='%236c8cff'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Ccircle cx='26' cy='18' r='2'/%3E%3Ccircle cx='18' cy='30' r='3'/%3E%3C/g%3E%3Cg transform='translate(226 326)' stroke='%232a9d6f'%3E%3Crect x='10' y='14' width='28' height='20' rx='6'/%3E%3Cpath d='M10 21h28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
     }
 
     body[data-t="2"] .kpi .cd:nth-child(5n+1) {
@@ -120,9 +152,7 @@
       background: #eadcff
     }
 
-    body[data-t="1"] .mk {
-      filter: url(#cr)
-    }
+    /* crisp theme styling */
 
     h1,
     h2,
@@ -272,22 +302,7 @@
     main {
       max-width: 1000px;
       margin: auto;
-      padding: 8px 20px 90px;
-      animation: fi .25s
-    }
-
-    @keyframes fi {
-      from {
-        opacity: 0;
-        transform: translateY(6px)
-      }
-    }
-
-    @keyframes pop {
-      from {
-        opacity: 0;
-        transform: scale(.96)
-      }
+      padding: 8px 20px 90px
     }
 
     .cd {
@@ -316,17 +331,15 @@
       background: var(--cd);
       border-radius: 10px;
       cursor: pointer;
-      font-weight: 600;
-      transition: .15s
+      font-weight: 600
     }
 
     button:hover {
-      filter: brightness(.96);
-      transform: translateY(-1px)
+      opacity: .9
     }
 
     button:active {
-      transform: none
+      opacity: .8
     }
 
     button:disabled {
@@ -465,14 +478,13 @@
     .ov {
       position: fixed;
       inset: 0;
-      background: #0a122a88;
+      background: rgba(10, 18, 42, 0.72);
       z-index: 60;
       display: flex;
       align-items: flex-start;
       justify-content: center;
       overflow: auto;
-      padding: 14px;
-      backdrop-filter: blur(2px)
+      padding: 14px
     }
 
     .ov.front {
@@ -491,8 +503,7 @@
       padding: 18px;
       width: 100%;
       max-width: 560px;
-      animation: pop .2s;
-      box-shadow: 0 20px 50px #0006
+      box-shadow: 0 12px 32px #0005
     }
 
     .md.wide {
@@ -1212,12 +1223,11 @@
       display: flex;
       gap: 12px;
       align-items: center;
-      cursor: pointer;
-      transition: .15s
+      cursor: pointer
     }
 
     .kpi .cd:hover {
-      transform: translateY(-2px)
+      opacity: .94
     }
 
     .kpi b {
@@ -1738,7 +1748,6 @@
       border-radius: var(--r);
       box-shadow: var(--sh);
       cursor: pointer;
-      transition: .15s;
       --c: var(--out)
     }
 
@@ -1759,7 +1768,36 @@
     }
 
     .tx:hover {
-      transform: translateY(-1px)
+      border-color: var(--ac)
+    }
+
+    .tx.closed {
+      background: color-mix(in srgb, var(--mut) 7%, var(--cd));
+      opacity: .92
+    }
+
+    .cb-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(200, 69, 59, .14);
+      color: var(--out);
+      border: 1px solid rgba(200, 69, 59, .3);
+      white-space: nowrap
+    }
+
+    .cb-pill.tx {
+      background: rgba(180, 115, 10, .14);
+      color: #9a5b00;
+      border-color: rgba(180, 115, 10, .3);
+      display: inline-flex;
+      margin: 0;
+      padding: 2px 7px;
+      box-shadow: none
     }
 
     .tx .dt {
@@ -2403,7 +2441,7 @@
     }
 
     .nb .mk {
-      filter: url(#cr)
+      opacity: .95
     }
 
     .nb .ra {
@@ -2801,12 +2839,17 @@
       background: #ffffff22
     }
   
-    /* ===== pembeda visual: sumber dana / expense / pindah buku ===== */
+    /* ===== pembeda visual: sumber dana / expense / revenue / pindah buku ===== */
     .sec3 { border: 1.5px solid var(--sc); border-left-width: 7px; border-radius: 16px; padding: 12px 12px 10px; margin: 14px 0 }
     .sec3.src { --sc: #2f6db5; background: rgba(47,109,181,.07) }
     .sec3.exp { --sc: #c8453b; background: rgba(200,69,59,.07) }
+    .sec3.rev { --sc: #128a56; background: rgba(18,138,86,.08) }
     .sec3.mvb { --sc: #7a4fc0; background: rgba(122,79,192,.08) }
-    .sec3 .sh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px }
+    .sec3.fee { --sc: #d4791c; background: rgba(212,121,28,.07) }
+    .sec3-div { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 8px 0; position: relative }
+    .sec3-div::before, .sec3-div::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--bd), transparent) }
+    .sec3-div button { display: inline-flex; align-items: center; gap: 6px; border-radius: 99px; padding: 5px 14px; font-size: 12.5px; font-weight: 700; border: 1.5px solid var(--ac); color: var(--ac); background: var(--cd) }
+    .sec3 .sh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap }
     .sec3 .sh .sn { width: 26px; height: 26px; border-radius: 50%; background: var(--sc); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex: none }
     .sec3 .sh b { color: var(--sc); font-size: 14px; letter-spacing: .4px; text-transform: uppercase }
     .sec3 .sh small { color: var(--mut); font-size: 12px; margin-left: auto; text-align: right }
@@ -2818,42 +2861,92 @@
     .tx .am .al small.to { max-width: 140px; overflow: hidden; text-overflow: ellipsis; color: var(--mut) }
     .tx.mixed { border-left-width: 9px; border-left-style: double }
     .alc { font-size: 12px; line-height: 1.5; margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: rgba(0,0,0,.04) }
+
+    /* ===== Full-screen Mutasi (Rekening Koran / Buku Besar) & Closing Book ===== */
+    .mut-fs { min-height: 100vh; padding: 0 18px 80px; max-width: 1320px; margin: 0 auto }
+    .mut-fs-top { position: sticky; top: 0; z-index: 35; background: var(--cd); border: var(--cb); border-radius: 0 0 16px 16px; box-shadow: var(--sh); padding: 12px 16px; margin: 0 -4px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap }
+    .mut-fs-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap }
+    .mut-fs-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap }
+    .mut-tbl-card { background: var(--cd); border: var(--cb); border-radius: var(--r); box-shadow: var(--sh); overflow: hidden; margin-bottom: 14px }
+    .mut-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px }
+    .mut-tbl thead th { background: color-mix(in srgb, var(--tx) 5%, var(--cd)); color: var(--mut); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .45px; padding: 10px 10px; border-bottom: 2px solid var(--bd); text-align: left; white-space: nowrap }
+    .mut-tbl thead th.num, .mut-tbl td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+    .mut-tbl thead th.chk, .mut-tbl td.chk { width: 42px; text-align: center; padding: 8px 6px }
+    .mut-tr { border-bottom: 1px solid var(--bd); cursor: pointer }
+    .mut-tr:hover { background: color-mix(in srgb, var(--ac) 5%, var(--cd)) }
+    .mut-tr.closed { background: color-mix(in srgb, #d4791c 8%, var(--cd)) }
+    .mut-tr.closed:hover { background: color-mix(in srgb, #d4791c 13%, var(--cd)) }
+    .mut-tr td { padding: 10px; vertical-align: top }
+    .mut-tr td.dt { white-space: nowrap; font-weight: 700; width: 112px }
+    .mut-tr td.dt small { display: block; font-weight: 400; font-size: 11px }
+    .mut-tr td.deb { color: var(--in); font-weight: 700 }
+    .mut-tr td.crd { color: var(--out); font-weight: 700 }
+    .mut-tr td.sal { font-weight: 800; color: var(--tx) }
+    .mut-tr.sum-row { background: color-mix(in srgb, var(--ac) 7%, var(--cd)); cursor: default; font-weight: 700 }
+    .mut-tr.sum-row:hover { background: color-mix(in srgb, var(--ac) 7%, var(--cd)) }
+    .mut-cb-ck { width: 18px; height: 18px; margin: 2px 0 0; cursor: pointer; accent-color: #c8453b }
+    .mut-mob-lbl { display: none; font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--mut); letter-spacing: .4px }
+    .cb-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #c8453b; background: rgba(200,69,59,.09); color: var(--tx); margin: 10px 0; font-size: 13px }
+    .cb-rule { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--bd); border-radius: 12px; margin: 8px 0; background: var(--cd); flex-wrap: wrap }
+    .cb-rule.closed { border-left: 5px solid var(--out); background: color-mix(in srgb, var(--out) 5%, var(--cd)) }
+    .cb-rule.open { border-left: 5px solid var(--in) }
+    .rt-tp { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .4px; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; color: #fff; margin-right: 5px; vertical-align: 1px }
+    .rt-tp.out { background: var(--out) }
+    .rt-tp.in { background: var(--in) }
+    .rt-tp.tf { background: var(--tf) }
+    @media(max-width:720px) {
+      .mut-fs { padding: 0 8px 80px }
+      .mut-fs-top { padding: 10px 12px; border-radius: 0 0 14px 14px; margin: 0 0 10px }
+      .mut-tbl thead { display: none }
+      .mut-tbl, .mut-tbl tbody { display: block; width: 100% }
+      .mut-tr { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "ck dt sal" "ck ds ds" "ck dc dc"; gap: 4px 8px; padding: 10px 10px; align-items: start }
+      .mut-tr td { padding: 0; border: 0 }
+      .mut-tr td.chk { grid-area: ck; width: auto; padding-top: 2px; text-align: left }
+      .mut-tr td.dt { grid-area: dt; width: auto; font-size: 13px }
+      .mut-tr td.dt small { display: inline; margin-left: 6px }
+      .mut-tr td.sal { grid-area: sal; text-align: right; font-size: 13.5px }
+      .mut-tr td.desc-cell { grid-area: ds; min-width: 0 }
+      .mut-tr td.deb, .mut-tr td.crd { font-size: 13px; text-align: left }
+      .mut-tr td.deb { grid-area: dc; justify-self: start }
+      .mut-tr td.crd { grid-area: dc; justify-self: end; text-align: right }
+      .mut-mob-lbl { display: block; margin-bottom: 1px }
+      .mut-tr.sum-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "ds sal" "dc dc"; padding: 10px 12px }
+      .mut-tr.sum-row td.chk, .mut-tr.sum-row td.dt { display: none }
+    }
     /* ===== TEMA 4: Modern Playful Corporate ===== */
-    body[data-t="4"] { --bg:#F8F0FC; --cd:#fff; --ac:#7541C8; --ac2:#A33DB0; --tx:#293247; --mut:#77758B; --bd:#EADCF6; --r:22px; --in:#1E9E6A; --out:#E04F68; --sh:0 8px 30px rgba(110,63,170,.08); --sb:linear-gradient(180deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%); --sbt:#fff; --non:#fff; --noc:#7541C8; --hf:'Plus Jakarta Sans',Manrope,Inter,system-ui,sans-serif; --cb:1px solid #EADCF6; --bb:1px solid #E4D3F5; --tf:#A33DB0; --ml:-9px; font-family:'Plus Jakarta Sans',Manrope,Inter,system-ui,sans-serif; background:#F8F0FC }
-    body[data-t="4"]::before { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(60vw 50vh at 8% 6%,rgba(214,77,154,.14),transparent 70%),radial-gradient(55vw 55vh at 96% 90%,rgba(244,124,88,.16),transparent 70%),radial-gradient(50vw 40vh at 80% 8%,rgba(117,65,200,.12),transparent 70%),linear-gradient(160deg,#F8F0FC 0%,#FCEAF4 52%,#FFF4EC 100%) }
-    body[data-t="4"]::after { content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-14 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M8 46L88 10 64 86 46 56z'/%3E%3Cpath d='M46 56L88 10'/%3E%3Cpath d='M46 56l-2 18 12-10'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(8 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='8' y='22' width='80' height='54' rx='10'/%3E%3Cpath d='M8 28l40 28 40-28'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-6 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='22' y='8' width='58' height='80' rx='8'/%3E%3Cpath d='M12 22h14M12 38h14M12 54h14M12 70h14'/%3E%3Cpath d='M42 30h28M42 44h28M42 58h18'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(6 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cellipse cx='48' cy='22' rx='30' ry='11'/%3E%3Cpath d='M18 22v52c0 6 13 11 30 11s30-5 30-11V22'/%3E%3Cpath d='M18 48c0 6 13 11 30 11s30-5 30-11'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M4 56c14-30 22 30 36 0s22 30 36 0 10-14 14-10'/%3E%3Cpath d='M4 74c14-30 22 30 36 0s22 30 36 0'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(10 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M24 8h34l16 16v62a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z'/%3E%3Cpath d='M58 8v16h16'/%3E%3Cpath d='M30 44h36M30 56h36M30 68h22'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-8 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='14' y='10' width='68' height='76' rx='10'/%3E%3Cpath d='M26 32l6 6 10-12M26 56l6 6 10-12'/%3E%3Cpath d='M52 34h22M52 58h22'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='38'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(12 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 82L38 26l28 56z'/%3E%3Crect x='52' y='8' width='32' height='32' rx='6' transform='rotate(14 68 24)'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-10 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='8' y='22' width='80' height='58' rx='10'/%3E%3Cpath d='M8 38h80M64 56h24v14H64a7 7 0 0 1 0-14z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='18' cy='18' r='4'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='78' cy='18' r='4'/%3E%3Ccircle cx='18' cy='48' r='4'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='78' cy='48' r='4'/%3E%3Ccircle cx='18' cy='78' r='4'/%3E%3Ccircle cx='48' cy='78' r='4'/%3E%3Ccircle cx='78' cy='78' r='4'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(10 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 8l34 20v40L48 88 14 68V28z'/%3E%3Cpath d='M48 30l16 9v18l-16 9-16-9V39z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-8 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='36'/%3E%3Cpath d='M48 26v44M37 37c0-7 22-7 22 0s-22 7-22 14 22 7 22 0'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(6 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 16h76v50H46L26 84V66H10z'/%3E%3Cpath d='M26 34h44M26 48h28'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M10 86h76'/%3E%3Crect x='18' y='52' width='14' height='34' rx='3'/%3E%3Crect x='41' y='34' width='14' height='52' rx='3'/%3E%3Crect x='64' y='14' width='14' height='72' rx='3'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='18' cy='18' r='4'/%3E%3Ccircle cx='48' cy='18' r='4'/%3E%3Ccircle cx='78' cy='18' r='4'/%3E%3Ccircle cx='18' cy='48' r='4'/%3E%3Ccircle cx='48' cy='48' r='4'/%3E%3Ccircle cx='78' cy='48' r='4'/%3E%3Ccircle cx='18' cy='78' r='4'/%3E%3Ccircle cx='48' cy='78' r='4'/%3E%3Ccircle cx='78' cy='78' r='4'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(12 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Crect x='8' y='22' width='80' height='58' rx='10'/%3E%3Cpath d='M8 38h80M64 56h24v14H64a7 7 0 0 1 0-14z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(18 48 48)' fill='none' stroke='%237541C8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M8 46L88 10 64 86 46 56z'/%3E%3Cpath d='M46 56L88 10'/%3E%3Cpath d='M46 56l-2 18 12-10'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(-8 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='36'/%3E%3Cpath d='M48 48V12M48 48l30 20'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23B08EE6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23D64D9A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Ccircle cx='48' cy='48' r='38'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg transform='rotate(0 48 48)' fill='none' stroke='%23F47C58' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.40'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3C/svg%3E");
-  background-position:1% 5%,3% 22%,0% 38%,5% 54%,1% 68%,0% 84%,6% 97%,99% 4%,98% 20%,100% 36%,98% 52%,99% 68%,95% 84%,97% 98%,26% 0%,50% 1%,72% 0%,88% 1%,18% 100%,40% 99%,60% 100%,82% 100%,10% 100%,14% 31%,90% 44%,8% 62%,92% 70%;
-  background-size:76px 76px,64px 64px,72px 72px,40px 40px,70px 70px,92px 92px,30px 30px,68px 68px,72px 72px,60px 60px,74px 74px,66px 66px,42px 42px,52px 52px,62px 62px,32px 32px,54px 54px,56px 56px,66px 66px,54px 54px,62px 62px,58px 58px,50px 50px,30px 30px,26px 26px,34px 34px,28px 28px;
-  background-repeat:no-repeat }
-    body[data-t="4"] .sb { border:0; box-shadow:0 14px 40px rgba(117,65,200,.28) }
-    body[data-t="4"] .sb nav button, body[data-t="4"] .sbf button { border-radius:16px; transition:background .25s,transform .25s }
+    body[data-t="4"] { --bg:#F8F0FC; --cd:#fff; --ac:#7541C8; --ac2:#A33DB0; --tx:#293247; --mut:#77758B; --bd:#EADCF6; --r:22px; --in:#1E9E6A; --out:#E04F68; --sh:0 6px 20px rgba(110,63,170,.08); --sb:linear-gradient(180deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%); --sbt:#fff; --non:#fff; --noc:#7541C8; --hf:'Plus Jakarta Sans',Manrope,Inter,system-ui,sans-serif; --cb:1px solid #EADCF6; --bb:1px solid #E4D3F5; --tf:#A33DB0; --ml:-9px; font-family:'Plus Jakarta Sans',Manrope,Inter,system-ui,sans-serif; background:#F8F0FC }
+    body[data-t="4"]::before { background:radial-gradient(60vw 50vh at 8% 6%,rgba(214,77,154,.14),transparent 70%),radial-gradient(55vw 55vh at 96% 90%,rgba(244,124,88,.16),transparent 70%),radial-gradient(50vw 40vh at 80% 8%,rgba(117,65,200,.12),transparent 70%),linear-gradient(160deg,#F8F0FC 0%,#FCEAF4 52%,#FFF4EC 100%) }
+    body[data-t="4"]::after {
+      background-size:420px 420px;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' stroke-opacity='.34'%3E%3Cg transform='translate(20 20) rotate(-14 28 28) scale(.58)' stroke='%237541C8'%3E%3Cpath d='M8 46L88 10 64 86 46 56zM46 56L88 10M46 56l-2 18 12-10'/%3E%3C/g%3E%3Cg transform='translate(140 16) rotate(8 28 28) scale(.56)' stroke='%23D64D9A'%3E%3Crect x='8' y='22' width='80' height='54' rx='10'/%3E%3Cpath d='M8 28l40 28 40-28'/%3E%3C/g%3E%3Cg transform='translate(260 22) rotate(-6 28 28) scale(.56)' stroke='%23F47C58'%3E%3Crect x='22' y='8' width='58' height='80' rx='8'/%3E%3Cpath d='M12 22h14M12 38h14M12 54h14M12 70h14M42 30h28M42 44h28M42 58h18'/%3E%3C/g%3E%3Cg transform='translate(358 34) scale(.38)' stroke='%23B08EE6'%3E%3Cpath d='M48 6c2 22 8 28 30 30-22 2-28 8-30 30-2-22-8-28-30-30 22-2 28-8 30-30z'/%3E%3C/g%3E%3Cg transform='translate(32 136) rotate(6 28 28) scale(.56)' stroke='%237541C8'%3E%3Cellipse cx='48' cy='22' rx='30' ry='11'/%3E%3Cpath d='M18 22v52c0 6 13 11 30 11s30-5 30-11V22M18 48c0 6 13 11 30 11s30-5 30-11'/%3E%3C/g%3E%3Cg transform='translate(152 132) rotate(-8 28 28) scale(.56)' stroke='%237541C8'%3E%3Crect x='14' y='10' width='68' height='76' rx='10'/%3E%3Cpath d='M26 32l6 6 10-12M26 56l6 6 10-12M52 34h22M52 58h22'/%3E%3C/g%3E%3Cg transform='translate(268 140) scale(.52)' stroke='%23B08EE6'%3E%3Ccircle cx='48' cy='48' r='38'/%3E%3Ccircle cx='48' cy='48' r='24'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3C/g%3E%3Cg transform='translate(360 150) scale(.34)' stroke='%23F47C58'%3E%3Cpath d='M48 22v52M22 48h52'/%3E%3C/g%3E%3Cg transform='translate(24 256) rotate(-10 28 28) scale(.56)' stroke='%23D64D9A'%3E%3Crect x='8' y='22' width='80' height='58' rx='10'/%3E%3Cpath d='M8 38h80M64 56h24v14H64a7 7 0 010-14z'/%3E%3C/g%3E%3Cg transform='translate(148 258) scale(.54)' stroke='%23F47C58'%3E%3Cpath d='M10 86h76'/%3E%3Crect x='18' y='52' width='14' height='34' rx='3'/%3E%3Crect x='41' y='34' width='14' height='52' rx='3'/%3E%3Crect x='64' y='14' width='14' height='72' rx='3'/%3E%3C/g%3E%3Cg transform='translate(268 252) rotate(-8 28 28) scale(.54)' stroke='%237541C8'%3E%3Ccircle cx='48' cy='48' r='36'/%3E%3Cpath d='M48 26v44M37 37c0-7 22-7 22 0s-22 7-22 14 22 7 22 0'/%3E%3C/g%3E%3Cg transform='translate(352 268) rotate(10 24 24) scale(.48)' stroke='%23B08EE6'%3E%3Cpath d='M48 8l34 20v40L48 88 14 68V28zM48 30l16 9v18l-16 9-16-9V39z'/%3E%3C/g%3E%3Cg transform='translate(70 350) scale(.46)' stroke='%23D64D9A'%3E%3Cpath d='M4 56c14-30 22 30 36 0s22 30 36 0'/%3E%3C/g%3E%3Cg transform='translate(204 344) rotate(6 28 28) scale(.5)' stroke='%23D64D9A'%3E%3Cpath d='M10 16h76v50H46L26 84V66H10zM26 34h44M26 48h28'/%3E%3C/g%3E%3Cg transform='translate(322 346) rotate(-8 28 28) scale(.48)' stroke='%23B08EE6'%3E%3Ccircle cx='48' cy='48' r='36'/%3E%3Cpath d='M48 48V12M48 48l30 20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+    }
+    body[data-t="4"] .sb { border:0; box-shadow:0 10px 28px rgba(117,65,200,.24) }
+    body[data-t="4"] .sb nav button, body[data-t="4"] .sbf button { border-radius:16px }
     body[data-t="4"] .sb nav button { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28) }
-    body[data-t="4"] .sb nav button:hover, body[data-t="4"] .sbf button:hover { background:rgba(255,255,255,.26); transform:none; filter:none }
+    body[data-t="4"] .sb nav button:hover, body[data-t="4"] .sbf button:hover { background:rgba(255,255,255,.26) }
     body[data-t="4"] .sb nav button.on { background:#fff; color:#7541C8; border-color:#fff; box-shadow:0 6px 18px rgba(60,20,120,.22) }
     body[data-t="4"] .sbf { border-top:1px solid rgba(255,255,255,.3) }
     body[data-t="4"] .sbf button, body[data-t="4"] .sbf a { background:none; border:0; color:#fff }
     body[data-t="4"] .sbf button:hover { background:rgba(255,255,255,.2) }
     body[data-t="4"] .dbn small { color:#fff; opacity:.85 }
     body[data-t="4"] .dbn { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:16px; margin-bottom:6px }
-    body[data-t="4"] .tb { max-width:none; margin:14px 20px 4px; padding:18px 22px; border-radius:26px; background:linear-gradient(100deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%); color:#fff; box-shadow:0 12px 32px rgba(117,65,200,.25) }
+    body[data-t="4"] .tb { max-width:none; margin:14px 20px 4px; padding:18px 22px; border-radius:26px; background:linear-gradient(100deg,#7541C8 0%,#A33DB0 55%,#F47C58 100%); color:#fff; box-shadow:0 8px 24px rgba(117,65,200,.22) }
     body[data-t="4"] .tb h1 { color:#fff; font-size:30px; font-weight:800; letter-spacing:-.3px }
     body[data-t="4"] .tb small { color:rgba(255,255,255,.85) }
     body[data-t="4"] .tb button { background:rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.4) }
     body[data-t="4"] .tb button:hover { background:rgba(255,255,255,.3) }
     body[data-t="4"] .tb #sy { background:rgba(255,255,255,.2)!important; color:#fff }
-    body[data-t="4"] .cd { border-radius:24px; padding:18px 20px; transition:transform .25s,box-shadow .25s }
+    body[data-t="4"] .cd { border-radius:24px; padding:18px 20px }
     body[data-t="4"] .cd>h3:first-child { font-size:13px; letter-spacing:.07em; text-transform:uppercase; color:#7541C8; font-weight:700; margin-bottom:10px }
-    body[data-t="4"] button { border-radius:14px; border:1px solid #E4D3F5; transition:background .25s,transform .25s,box-shadow .25s }
-    body[data-t="4"] button:hover { background:#F5ECFD; filter:none }
-    body[data-t="4"] .pri, body[data-t="4"] .fab { background:linear-gradient(100deg,#7541C8 0%,#D64D9A 62%,#F47C58 100%); color:#fff; border:0; box-shadow:0 8px 20px rgba(214,77,154,.28) }
-    body[data-t="4"] .pri:hover, body[data-t="4"] .fab:hover { background:linear-gradient(100deg,#7541C8 0%,#D64D9A 62%,#F47C58 100%); filter:brightness(1.07) }
+    body[data-t="4"] button { border-radius:14px; border:1px solid #E4D3F5 }
+    body[data-t="4"] button:hover { background:#F5ECFD }
+    body[data-t="4"] .pri, body[data-t="4"] .fab { background:linear-gradient(100deg,#7541C8 0%,#D64D9A 62%,#F47C58 100%); color:#fff; border:0; box-shadow:0 6px 16px rgba(214,77,154,.26) }
+    body[data-t="4"] .pri:hover, body[data-t="4"] .fab:hover { background:linear-gradient(100deg,#7541C8 0%,#D64D9A 62%,#F47C58 100%); opacity:.92 }
     body[data-t="4"] .tabs .on, body[data-t="4"] .chips .on { background:linear-gradient(100deg,#7541C8,#A33DB0); color:#fff; border-color:transparent }
     body[data-t="4"] input, body[data-t="4"] select, body[data-t="4"] textarea { border-radius:14px; border-color:#E4D3F5 }
     body[data-t="4"] .ov .md, body[data-t="4"] .md { border-radius:26px; border:1px solid #EADCF6 }
     body[data-t="4"] .th4 i { background:linear-gradient(90deg,#7541C8 0%,#A33DB0 14%,#F47C58 28%,#F8F0FC 28%) }
     .themes { grid-template-columns:repeat(auto-fit,minmax(92px,1fr)) }
-    @media(hover:hover) { body[data-t="4"] .cd:hover { transform:translateY(-2px); box-shadow:0 14px 36px rgba(110,63,170,.13) } }
     @media(min-width:861px) { body[data-t="4"] .sb { margin:14px 0 14px 14px; top:14px; height:calc(100vh - 28px); border-radius:28px } }
     @media(max-width:860px) {
       body[data-t="4"] .sb { left:10px; right:10px; width:auto; bottom:calc(8px + env(safe-area-inset-bottom)); padding:6px; border-radius:24px; border:1px solid rgba(255,255,255,.35); box-shadow:0 10px 30px rgba(117,65,200,.35) }
@@ -2910,12 +3003,6 @@
 </head>
 
 <body>
-  <svg style="position:absolute;width:0;height:0">
-    <filter id="cr">
-      <feTurbulence baseFrequency=".06" numOctaves="2" seed="3" />
-      <feDisplacementMap in="SourceGraphic" scale="3" />
-    </filter>
-  </svg>
   <div id="app"></div>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -2934,7 +3021,8 @@
     const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'], DW = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], PAL = ['#c8453b', '#2f6db5', '#3f8f4f', '#e0a526', '#7b5aa6', '#e07b39', '#2a9d9d', '#b5547c'];
     const fmtDate = d => { if (!d) return ''; if (d instanceof Date) { if (isNaN(d.getTime())) return ''; return String(d.getDate()).padStart(2, '0') + '-' + MN[d.getMonth()] + '-' + d.getFullYear() } const s = String(d).trim(); const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if (m) { const mo = +m[2] - 1; return String(+m[3]).padStart(2, '0') + '-' + (MN[mo] || m[2]) + '-' + m[1] } const dt = new Date(s.includes('T') ? s : s + 'T00:00'); if (!isNaN(dt.getTime())) return String(dt.getDate()).padStart(2, '0') + '-' + MN[dt.getMonth()] + '-' + dt.getFullYear(); return s };
     function evalMath(str) { if (!str) return 0; let s = String(str).replace(/[xX×]/g, '*').replace(/[÷:]/g, '/').replace(/−/g, '-'); const sym = typeof pf == 'function' ? pf().sym : 'Rp'; s = s.split(sym).join('').trim(); const [T, D] = typeof sep == 'function' ? sep() : ['.', ',']; if (T === '.') s = s.replace(/\./g, '').replace(/,/g, '.'); else s = s.replace(/,/g, ''); if (!/^[\d\s+\-*/().]+$/.test(s)) return 0; try { const tokens = []; let cur = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (/\s/.test(c)) continue; if ('+-*/()'.includes(c)) { if (cur) { tokens.push(parseFloat(cur)); cur = '' } tokens.push(c) } else cur += c } if (cur) tokens.push(parseFloat(cur)); let pos = 0; const parseExpr = () => { let val = parseTerm(); while (pos < tokens.length && (tokens[pos] === '+' || tokens[pos] === '-')) { const op = tokens[pos++]; const next = parseTerm(); val = op === '+' ? val + next : val - next } return val }; const parseTerm = () => { let val = parseFactor(); while (pos < tokens.length && (tokens[pos] === '*' || tokens[pos] === '/')) { const op = tokens[pos++]; const next = parseFactor(); val = op === '*' ? val * next : (next !== 0 ? val / next : 0) } return val }; const parseFactor = () => { if (pos >= tokens.length) return 0; const tok = tokens[pos++]; if (tok === '(') { const val = parseExpr(); if (pos < tokens.length && tokens[pos] === ')') pos++; return val } if (tok === '+') return parseFactor(); if (tok === '-') return -parseFactor(); return typeof tok === 'number' ? tok : 0 }; const res = parseExpr(); return isFinite(res) ? Math.max(0, Math.round(res * 100) / 100) : 0 } catch (e) { return 0 } }
-    let activeMutId = null, activeMutModal = null;
+    let activeMutId = null, _idx = null, _balM = new Map();
+    const invIdx = () => { _idx = null; _balM.clear() };
     const I = { home: 'M3 12l9-8 9 8M5 10v10h14V10', list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', bank: 'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z', plus: 'M12 5v14M5 12h14', edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', x: 'M6 6l12 12M18 6L6 18', dn: 'M6 9l6 6 6-6', rt: 'M9 6l6 6-6 6', swap: 'M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7', sync: 'M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4', search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5', up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', db: 'M4 6c0-2 16-2 16 0v12c0 2-16 2-16 0zM4 6c0 2 16 2 16 0M4 12c0 2 16 2 16 0', out: 'M10 4H5v16h5M15 8l4 4-4 4M19 12H9', coin: 'M12 3a9 9 0 100 18 9 9 0 000-18zM9 9.5c0-2 6-2 6 0s-6 2.5-6 4.5 6 2 6 0M12 6.5V8M12 16v1.5', cart: 'M3 4h3l3 11h10l2-8H7M10 20h.01M18 20h.01', scale: 'M12 3v18M6 21h12M5 7h14M5 7l-3 7a4 4 0 008 0zM19 7l-3 7a4 4 0 008 0z', calc: 'M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM6 8h12M7 12h.01M12 12h.01M17 12h.01M7 16h.01M12 16h.01M17 16h.01' };
     const ic = n => `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d="${I[n]}"/></svg>`;
     const LOGO = '<svg viewBox="0 0 48 48" class=logo><defs><linearGradient id=lgd x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#2f7de1"/><stop offset=1 stop-color="#0e9f8e"/></linearGradient></defs><rect width=48 height=48 rx=12 fill="url(#lgd)"/><rect x=11 y=26 width=6 height=12 rx=2 fill="#fff" opacity=".85"/><rect x=21 y=19 width=6 height=19 rx=2 fill="#fff"/><rect x=31 y=12 width=6 height=26 rx=2 fill="#fff" opacity=".85"/></svg>';
@@ -2943,8 +3031,8 @@
     // ---------- IndexedDB ----------
     const idbo = () => new Promise((ok, no) => { const r = indexedDB.open('kk', 1); r.onupgradeneeded = () => { r.result.createObjectStore('r', { keyPath: 'k' }); r.result.createObjectStore('m') }; r.onsuccess = () => ok(r.result); r.onerror = no });
     const tx = (s, m, f) => new Promise((ok, no) => { const t = idb.transaction(s, m), q = f(t.objectStore(s)); t.oncomplete = () => ok(q && q.result); t.onerror = no });
-    async function load() { R = new Map(); for (const x of await tx('r', 'readonly', o => o.getAll())) if (x.f === fid) R.set(x.id, x) }
-    async function save(x) { const p = R.get(x.id); if (p && !x.nw && !p.nw && same(strip(p), strip(x))) return; if (!R.has(x.id) && !x.base) x.nw = 1; try { lgChange(p, x) } catch (er) { console.warn(er) } x.ts = Date.now(); x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x); await tx('r', 'readwrite', o => o.put(x)); render(); if (activeMutId && typeof renderMut == 'function') renderMut(); qSync() }
+    async function load() { R = new Map(); for (const x of await tx('r', 'readonly', o => o.getAll())) if (x.f === fid) R.set(x.id, x); invIdx() }
+    async function save(x) { const p = R.get(x.id); if (p && !x.nw && !p.nw && same(strip(p), strip(x))) return; if (!R.has(x.id) && !x.base) x.nw = 1; try { lgChange(p, x) } catch (er) { console.warn(er) } x.ts = Date.now(); x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x); invIdx(); await tx('r', 'readwrite', o => o.put(x)); render(); qSync() }
     const del = x => save({ ...x, del: 1 });
     // ---------- Sync ----------
     const fdoc = () => fs.collection('families').doc(fid);
@@ -2952,27 +3040,34 @@
     const J = JSON.stringify, LOCALF = ['dirty', 'k', 'base', 'nw', 'bk', 'f', 'st', 'rev'];
     const strip = x => { const o = {}; for (const f in x) if (!LOCALF.includes(f)) o[f] = x[f]; return o };
     const same = (a, b) => { for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) { if (f == 'ts') continue; if (J(a[f]) !== J(b[f])) return false } return true };
-    const bkey = x => x.t == 'tx' ? 'tx_' + String(x.date || today()).slice(0, 7) + '_' + (parseInt(hsh(x.id), 36) % 2) : x.t == 'lg' ? 'lg_' + fd(new Date(x.at || Date.now())).slice(0, 7) + '_' + (parseInt(hsh(x.id), 36) % 3) : 'c_' + x.t;
+    const bkey = x => x.t == 'tx' ? 'tx_' + String(x.date || today()).slice(0, 7) + '_' + (parseInt(hsh(x.id), 36) % 2) : x.t == 'lg' ? 'lg_' + fd(new Date(x.at || Date.now())).slice(0, 7) + '_0' : 'c_' + x.t;
     let SCH = 0, syncing = 0, redo = 0, syncErr = '', lastET = 0, migrating = 0, PR = new Map();
     function sErr(er) { console.warn(er); if (quotaCheck(er)) { syncErr = 'kuota habis'; return } syncErr = er.code || er.message || 'error'; if (Date.now() - lastET > 30000) { lastET = Date.now(); toast('Gagal kirim ke server: ' + syncErr) } }
     async function pushB(key, list) {
       const ref = fdoc().collection('b').doc(key);
-      return fs.runTransaction(async t => {
-        const s = await t.get(ref), rem = s.exists ? (s.data().recs || {}) : {}, put = {}, out = {};
+      if (list.every(x => x.nw && !x.base)) {
+        const put = {}, out = {};
+        for (const x of list) { const loc = strip(x); put[x.id] = J(loc); out[x.id] = loc }
+        await ref.set({ recs: put, st: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        return { out, reads: 0 }
+      }
+      const out = await fs.runTransaction(async t => {
+        const s = await t.get(ref), rem = s.exists ? (s.data().recs || {}) : {}, put = {}, res = {};
         for (const x of list) {
           const loc = strip(x), b = x.base ? strip(x.base) : {}, rs = rem[x.id]; let o;
           if (!rs) o = loc; else { const r = JSON.parse(rs); if (same(r, b)) o = loc; else { o = { ...r }; for (const f of new Set([...Object.keys(loc), ...Object.keys(b)])) { if (f == 'ts') continue; if (J(loc[f]) !== J(b[f])) { if (loc[f] === undefined) delete o[f]; else o[f] = loc[f] } } o.ts = Date.now() } }
-          put[x.id] = J(o); out[x.id] = o
+          put[x.id] = J(o); res[x.id] = o
         }
-        t.set(ref, { recs: put, st: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); return out
-      })
+        t.set(ref, { recs: put, st: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); return res
+      });
+      return { out, reads: 2 }
     }
     async function done(x, m, key) { const c = R.get(x.id); if (!c) return; if (c.ts == x.ts && c.dirty) R.set(x.id, { ...m, k: fid + '|' + x.id, f: fid, bk: key, base: m, dirty: 0 }); else { c.base = m; c.bk = key; delete c.nw } await tx('r', 'readwrite', o => o.put(R.get(x.id))) }
     async function sync() {
       if (syncing) { redo = 1; return } if (!navigator.onLine || !fid || !fs || !can() || SCH < 2 || qOff()) return setSt(); syncing = 1; let fail = 0, pushed = 0;
       try {
         const G = new Map();[...R.values()].filter(x => x.dirty).forEach(x => { x.bk = x.bk || bkey(x); (G.get(x.bk) || G.set(x.bk, []).get(x.bk)).push(x) });
-        for (const [key, list] of G) { for (let i = 0; i < list.length; i += 200) { const part = list.slice(i, i + 200); let out; try { out = await pushB(key, part); usage('r', 2); usage('w', 1); pushed = 1 } catch (er) { sErr(er); fail = 1; break } for (const x of part) await done(x, out[x.id], key) } if (fail) break }
+        for (const [key, list] of G) { for (let i = 0; i < list.length; i += 200) { const part = list.slice(i, i + 200); let res; try { res = await pushB(key, part); if (res.reads) usage('r', res.reads); usage('w', 1); pushed = 1 } catch (er) { sErr(er); fail = 1; break } for (const x of part) await done(x, res.out[x.id], key) } if (fail) break }
         if (!fail) syncErr = ''; if (pushed) sigPush()
       } finally { syncing = 0 } setSt(); if (redo && !fail) { redo = 0; sync() } else redo = 0
     }
@@ -2984,43 +3079,55 @@
       const ch = []; for (const id in recs) {
         let d; try { d = JSON.parse(recs[id]) } catch { continue } const l = R.get(id);
         if (l && !l.dirty && same(strip(l), d)) { if (!l.bk) { l.bk = key; ch.push(l) } continue } if (l && l.dirty && l.base && same(strip(l.base), d)) continue; const x = mergeIn(l, d, key); R.set(id, x); ch.push(x)
-      } return ch
+      } if (ch.length) invIdx(); return ch
     }
     // ===== Sinkron HEMAT: tarik data berkala (bukan listener realtime), kirim ditunda, sinyal via Realtime Database (opsional) =====
     const smode = () => localStorage.smode || 'hemat', QX = () => +localStorage.qx || 0, qOff = () => Date.now() < QX();
     let lastPull = 0, pulling = 0, lastBel = 0, lastFam = 0, pollT, qT, sigT, rdb = null, sigSeen = 0, presOnce = 0;
+    const tsCmp = (a, b) => !a ? -1 : !b ? 1 : (a.s - b.s) || (a.n - b.n);
+    const tsOf = st => st && st.seconds != null ? { s: st.seconds, n: st.nanoseconds || 0 } : null;
     function nextReset() { const n = new Date(), la = new Date(n.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })), mid = new Date(la); mid.setHours(24, 0, 0, 0); return n.getTime() + (mid - la) + 120000 }
     function quotaCheck(er) { if (er && (er.code == 'resource-exhausted' || /quota/i.test(er.message || ''))) { if (!qOff()) toast('Kuota harian Firestore habis. Data aman di perangkat; sinkron lanjut otomatis setelah kuota diperbarui.'); localStorage.qx = nextReset(); setSt(); return true } return false }
     function qSync(ms) { if (smode() == 'manual') return; clearTimeout(qT); qT = setTimeout(() => sync(), ms == null ? 10000 : ms) }
     async function syncNow() { await sync(); await pullAll(true); toast(qOff() ? 'Kuota Firestore habis, coba lagi nanti' : syncErr ? 'Sinkron bermasalah: ' + syncErr : 'Sinkron selesai') }
-    async function pullAll(force) { await pull(force); if (role != 'viewer' && (force || view == 'bel')) await pullBel(force) }
+    async function pullAll(force) { await pull(force); if (role != 'viewer' && (view == 'bel' || (force && BEL.size > 0))) await pullBel(force) }
     async function pull(force) {
       if (pulling || !fid || !fs || SCH < 2 || !navigator.onLine || qOff()) return; if (!force && Date.now() - lastPull < 20000) return; pulling = 1; const f0 = fid;
       try {
-        let last = await tx('m', 'readonly', o => o.get('st3_' + f0)); const lf = await tx('m', 'readonly', o => o.get('full3_' + f0)), full = force === 'full' || !lf || Date.now() - lf > 30 * 864e5; if (full) last = 0;
-        let q = fdoc().collection('b'); if (last) q = q.where('st', '>', firebase.firestore.Timestamp.fromMillis(last - 5000)).orderBy('st');
-        const s = await q.get(); if (f0 != fid) return; usage('r', Math.max(1, s.size) + 1); const all = [], seen = full ? new Set() : null; let mx = last || 0;
-        for (const d of s.docs) { const x = d.data(); if (x.st && x.st.toMillis && x.st.toMillis() > mx) mx = x.st.toMillis(); all.push(...ingest(d.id, x.recs || {})); if (seen) Object.keys(x.recs || {}).forEach(i => seen.add(i)) }
+        let lastTs = await tx('m', 'readonly', o => o.get('st3t_' + f0)), lastMs = !lastTs ? await tx('m', 'readonly', o => o.get('st3_' + f0)) : 0;
+        const lf = await tx('m', 'readonly', o => o.get('full3_' + f0)), full = force === 'full' || !lf || Date.now() - lf > 30 * 864e5;
+        if (full) { lastTs = null; lastMs = 0 }
+        let q = fdoc().collection('b');
+        if (lastTs && lastTs.s != null) q = q.where('st', '>', new firebase.firestore.Timestamp(lastTs.s, lastTs.n)).orderBy('st');
+        else if (lastMs) q = q.where('st', '>', firebase.firestore.Timestamp.fromMillis(lastMs)).orderBy('st');
+        const s = await q.get(); if (f0 != fid) return; usage('r', Math.max(1, s.size) + 1); const all = [], seen = full ? new Set() : null; let mxTs = lastTs || null;
+        for (const d of s.docs) { const x = d.data(), t2 = tsOf(x.st); if (t2 && tsCmp(t2, mxTs) > 0) mxTs = t2; all.push(...ingest(d.id, x.recs || {})); if (seen) Object.keys(x.recs || {}).forEach(i => seen.add(i)) }
         if (seen) for (const x of R.values()) if (!seen.has(x.id) && !x.dirty && x.f == fid) { x.dirty = 1; x.nw = 1; all.push(x) }
-        if (all.length) await tx('r', 'readwrite', o => { all.forEach(x => o.put(x)) });
-        if (mx && mx !== last) await tx('m', 'readwrite', o => o.put(mx, 'st3_' + f0)); if (full) await tx('m', 'readwrite', o => o.put(Date.now(), 'full3_' + f0));
-        lastPull = Date.now(); localStorage.lpull = lastPull; render(1)
+        if (all.length) { invIdx(); await tx('r', 'readwrite', o => { all.forEach(x => o.put(x)) }) }
+        if (mxTs && tsCmp(mxTs, lastTs) !== 0) await tx('m', 'readwrite', o => o.put(mxTs, 'st3t_' + f0));
+        if (full) await tx('m', 'readwrite', o => o.put(Date.now(), 'full3_' + f0));
+        lastPull = Date.now(); localStorage.lpull = lastPull; if (all.length) render(1)
       } catch (er) { sErr(er) } finally { pulling = 0 } setSt(); if ([...R.values()].some(x => x.dirty)) qSync(1500)
     }
     async function pullBel(force) {
       if (!fid || !fs || role == 'viewer' || !navigator.onLine || qOff()) return; if (!force && Date.now() - lastBel < 15000) return; lastBel = Date.now(); const f0 = fid, cut = Date.now() - 90 * 864e5;
       try {
-        const last = await tx('m', 'readonly', o => o.get('belst_' + f0)); let q = fdoc().collection('belanja'); q = last ? q.where('st', '>', firebase.firestore.Timestamp.fromMillis(last - 5000)).orderBy('st') : q.where('ts', '>', cut);
-        const s = await q.get(); if (f0 != fid) return; usage('r', Math.max(1, s.size) + 1); let mx = last || 0; let catChg = 0; s.docs.forEach(c => { const { st, ...d } = c.data(); if (st && st.toMillis && st.toMillis() > mx) mx = st.toMillis(); if (c.id == '_kategori') { BELCAT = Array.isArray(d.cats) ? d.cats : []; catChg = 1 } else if (d.del) { const p = BEL.get(c.id) || {}, t = R.get('bl_' + c.id); if (t && !t.del) BEL.set(c.id, { items: [], by: [], total: t.amt, date: t.date, tm: t.tm || '', ...p, ...d }); else BEL.delete(c.id) } else BEL.set(c.id, d) }); for (const [k, d] of BEL) if (d.ts < cut) BEL.delete(k);
-        await tx('m', 'readwrite', o => { o.put([...BEL.values()], 'bel_' + f0); if (catChg) o.put(BELCAT, 'belcat_' + f0); if (mx && mx !== last) o.put(mx, 'belst_' + f0) });
+        const lastTs = await tx('m', 'readonly', o => o.get('belstt_' + f0)), lastMs = !lastTs ? await tx('m', 'readonly', o => o.get('belst_' + f0)) : 0;
+        let q = fdoc().collection('belanja');
+        q = (lastTs && lastTs.s != null) ? q.where('st', '>', new firebase.firestore.Timestamp(lastTs.s, lastTs.n)).orderBy('st') : lastMs ? q.where('st', '>', firebase.firestore.Timestamp.fromMillis(lastMs)).orderBy('st') : q.where('ts', '>', cut);
+        const s = await q.get(); if (f0 != fid) return; usage('r', Math.max(1, s.size) + 1); let mxTs = lastTs || null; let catChg = 0; s.docs.forEach(c => { const { st, ...d } = c.data(), t2 = tsOf(st); if (t2 && tsCmp(t2, mxTs) > 0) mxTs = t2; if (c.id == '_kategori') { BELCAT = Array.isArray(d.cats) ? d.cats : []; catChg = 1 } else if (d.del) { const p = BEL.get(c.id) || {}, t = R.get('bl_' + c.id); if (t && !t.del) BEL.set(c.id, { items: [], by: [], total: t.amt, date: t.date, tm: t.tm || '', ...p, ...d }); else BEL.delete(c.id) } else BEL.set(c.id, d) }); for (const [k, d] of BEL) if (d.ts < cut) BEL.delete(k);
+        await tx('m', 'readwrite', o => { o.put([...BEL.values()], 'bel_' + f0); if (catChg) o.put(BELCAT, 'belcat_' + f0); if (mxTs && tsCmp(mxTs, lastTs) !== 0) o.put(mxTs, 'belstt_' + f0) });
         if (can()) { let n = 0; for (const d of [...BEL.values()]) if (!d.del && belSt(d) == 'chg' && belItems(d)) { await belPost(d, true); n++ } if (n) toast(n + ' belanja diperbarui otomatis dari BelanjaApp') }
-        render(1)
+        if (s.size) render(1)
       } catch (er) { quotaCheck(er) }
     }
-    async function famCheck(f0) {
-      if (!navigator.onLine || qOff()) return; lastFam = Date.now();
+    async function famCheck(f0, force) {
+      if (!navigator.onLine || qOff()) return;
+      const lastCk = +localStorage['fam_at_' + f0] || 0;
+      if (!force && SCH >= 2 && Date.now() - lastCk < 9e5) { lastFam = lastCk; return }
+      lastFam = Date.now();
       try {
-        const s = await fdoc().get(); usage('r', 2); if (f0 != fid) return; if (!s.exists) { toast('Database ini sudah dihapus'); return toPick() } const d = s.data(), m = (d.members || {})[user.uid]; if (!m && role != 'super') { toast('Anda dikeluarkan dari database ini'); return toPick() } if (m && role != 'super') { role = m.role; vacc = m.accs || [] } famName = d.name; SCH = d.sch || 1;
+        const s = await fdoc().get(); usage('r', 2); if (f0 != fid) return; if (!s.exists) { toast('Database ini sudah dihapus'); return toPick() } const d = s.data(), m = (d.members || {})[user.uid]; if (!m && role != 'super') { toast('Anda dikeluarkan dari database ini'); return toPick() } if (m && role != 'super') { role = m.role; vacc = m.accs || [] } famName = d.name; SCH = d.sch || 1; localStorage['fam_at_' + f0] = Date.now();
         if (SCH >= 2) tx('m', 'readwrite', o => o.put(SCH, 'sch_' + f0)); else if (can() && adm() && !migrating) { migrating = 1; await migrate(); migrating = 0 } render(1)
       } catch (er) { sErr(er) }
     }
@@ -3049,15 +3156,16 @@
     const presH = () => { const o = onl(); return o.length ? `<button class=pill id=pres onclick="presModal()" title="${e(o.map(pname).join(', '))}">🟢 ${o.length} online</button>` : '' };
     function presModal() { const Mo = modal(); Mo.innerHTML = `<h3>Sedang online di database ini</h3>${onl().map(p => `<div class=tr><span>🟢 <b>${e(pname(p))}</b><br><small>${e(p.email || '')}</small></span><small>${PGN[p.at] || ''}</small></div>`).join('') || '<p class=mt>Hanya Anda yang online saat ini.</p>'}<p class=mut style="font-size:12px">Anda ${presOn() ? 'terlihat' : 'tidak terlihat'} oleh anggota lain (atur di Pengaturan → Preferensi).</p><div class=row><button id=x>Tutup</button></div>`; Mo.querySelector('#x').onclick = Mo.close }
     const rtAt = k => { if (rdb && fid && user && presOn()) rdb.ref('fam/' + fid + '/p/' + user.uid + '/at').set(k || view) }, hb = off => { if (!rdb || !fid || !user) return; if (off) rdb.ref('fam/' + fid + '/p/' + user.uid).remove(); else rtAt() };
-    const sigPush = () => { if (rdb && fid && user) rdb.ref('fam/' + fid + '/sig').set({ t: Date.now(), by: user.uid }) };
+    const sigPush = () => { if (rdb && fid && user) { const t = Date.now(); sigSeen = t; localStorage['sig_' + fid] = t; rdb.ref('fam/' + fid + '/sig').set({ t, by: user.uid }) } };
     function rtdbStop() { if (!rdb || !fid || !user) return; try { rdb.ref('fam/' + fid + '/sig').off(); rdb.ref('fam/' + fid + '/p').off(); rdb.ref('.info/connected').off(); rdb.ref('fam/' + fid + '/p/' + user.uid).remove() } catch { } PR.clear() }
     const stopPres = () => rtdbStop(), startPres = () => { };
     function setPres(v) { localStorage.pres_off = v ? '' : '1'; if (rdb && fid && user) { if (v) rdb.ref('fam/' + fid + '/p/' + user.uid).set({ email: user.email, name: user.displayName || '', at: view }); else hb(1) } render() }
     async function rtdbStart() {
       if (!FB.databaseURL || !navigator.onLine || !fid) return; const f0 = fid, base = 'fam/' + f0;
+      sigSeen = +localStorage['sig_' + f0] || 0;
       try {
         if (!rdb) { if (!firebase.database) await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js'); rdb = firebase.database() } if (f0 != fid) return;
-        rdb.ref(base + '/sig').on('value', s => { const v = s.val(); if (!v || v.by == user.uid || v.t <= sigSeen) return; sigSeen = v.t; if (smode() == 'manual') return; clearTimeout(sigT); sigT = setTimeout(() => pullAll(true), 2500) });
+        rdb.ref(base + '/sig').on('value', s => { const v = s.val(); if (!v || v.by == user.uid || v.t <= sigSeen) return; sigSeen = v.t; localStorage['sig_' + f0] = v.t; if (smode() == 'manual') return; clearTimeout(sigT); sigT = setTimeout(() => pullAll(true), 2500) });
         rdb.ref('.info/connected').on('value', s => { if (s.val() && presOn()) { const r = rdb.ref(base + '/p/' + user.uid); r.onDisconnect().remove(); r.set({ email: user.email, name: user.displayName || '', at: view }) } });
         rdb.ref(base + '/p').on('value', s => { PR.clear(); const v = s.val() || {}; for (const u in v) PR.set(u, { uid: u, ...v[u] }); const w = $('#presw'); if (w) w.innerHTML = presH() })
       } catch (er) { console.warn('RTDB', er) }
@@ -3075,16 +3183,24 @@
     }
     async function afterAuth(u, fresh) {
       let ds = await tx('m', 'readonly', o => o.get('dbs_' + u.uid));
-      if (navigator.onLine) { try { const s = await fs.collection('families').where('uids', 'array-contains', u.uid).get(); ds = s.docs.map(d => { const x = d.data(), m = x.members[u.uid] || {}; return { fid: d.id, name: x.name, own: x.owner == u.uid, role: m.role || 'viewer', accs: m.accs || [] } }); await tx('m', 'readwrite', o => o.put(ds, 'dbs_' + u.uid)); if (!ds.length || ds.length < 2) await loadInv() } catch (er) { console.warn(er) } }
+      const dbsAge = Date.now() - (+localStorage['dbs_at_' + u.uid] || 0);
+      if (navigator.onLine && (!ds || !ds.length || fresh || dbsAge > 6 * 36e5)) {
+        try {
+          const s = await fs.collection('families').where('uids', 'array-contains', u.uid).get(); usage('r', Math.max(1, s.size));
+          ds = s.docs.map(d => { const x = d.data(), m = x.members[u.uid] || {}; return { fid: d.id, name: x.name, own: x.owner == u.uid, role: m.role || 'viewer', accs: m.accs || [] } });
+          await tx('m', 'readwrite', o => o.put(ds, 'dbs_' + u.uid)); localStorage['dbs_at_' + u.uid] = Date.now();
+          if (!ds.length || (ds.length < 2 && fresh)) await loadInv()
+        } catch (er) { console.warn(er) }
+      }
       await themeSync(u); dbs = ds || []; const d = dbs.find(x => x.fid == localStorage['last_' + u.uid]);
       if (dbs.length == 1 || (dbs.length > 1 && d && !fresh)) return openDb(d || dbs[0]); scr = 'pick'; render()
     }
     async function loadInv() { const s = await fs.collection('invites').where('email', '==', user.email.toLowerCase()).get(); invs = s.docs.map(d => ({ id: d.id, ...d.data() })) }
-    async function openDb(d) { fid = d.fid; famName = d.name; role = user.email == SUPER ? 'super' : d.role; vacc = d.accs || []; localStorage['last_' + user.uid] = fid; await load(); scr = 'app'; view = 'home'; render(); listen() }
-    const APPV = '2026.12.13-a';
-    function fullSync() { tx('m', 'readwrite', o => { o.delete('full3_' + fid); o.delete('st3_' + fid) }).then(() => pullAll('full')).then(() => toast('Sinkron ulang penuh selesai')) }
+    async function openDb(d) { activeMutId = null; fid = d.fid; famName = d.name; role = user.email == SUPER ? 'super' : d.role; vacc = d.accs || []; localStorage['last_' + user.uid] = fid; await load(); scr = 'app'; view = 'home'; render(); listen() }
+    const APPV = '2026.12.13-b';
+    function fullSync() { tx('m', 'readwrite', o => { o.delete('full3_' + fid); o.delete('st3_' + fid); o.delete('st3t_' + fid) }).then(() => pullAll('full')).then(() => toast('Sinkron ulang penuh selesai')) }
     const modeBox = () => { const m = smode(), lp = +localStorage.lpull || 0; return `<div class=sr><div><b>Mode sinkron</b><small>Seberapa sering data orang lain ditarik dari server. Makin jarang = makin hemat kuota. Perubahan Anda tetap terkirim otomatis (ditunda 10 detik agar digabung).</small></div><div class=ctl><select onchange="setMode(this.value)">${opt([['hemat', 'Hemat: tarik tiap 5 menit, 20 menit bila sinyal RTDB aktif (disarankan)'], ['cepat', 'Cepat: tarik tiap 1 menit'], ['manual', 'Manual: hanya tombol Sync']], m)}</select></div></div><p class=mut style="font-size:12.5px;margin:6px 0">Terakhir menarik data: ${lp ? new Date(lp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-'}. ${FB.databaseURL ? '🟢 Sinyal perubahan dan status online aktif (Realtime Database): perangkat lain langsung menarik data saat ada perubahan.' : '⚪ Status online dan sinyal instan belum aktif (butuh Realtime Database gratis, lihat petunjuk).'}</p><p class=mut style="font-size:12px;margin:0">Versi aplikasi ${APPV}. Pastikan semua perangkat menampilkan versi yang sama.</p>` };
-    function toPick() { unsub && unsub(); unsubF && unsubF(); unsubB && unsubB(); stopPres(); hb(1); fid = null; scr = 'load'; render(); afterAuth(user, 1) }
+    function toPick() { activeMutId = null; unsub && unsub(); unsubF && unsubF(); unsubB && unsubB(); stopPres(); hb(1); fid = null; scr = 'load'; render(); afterAuth(user, 1) }
     async function mkDb() {
       const n = ($('#nn').value || '').trim(); if (!n) return toast('Isi nama keluarga'); if (dbs.length >= 2) return toast('Maksimal 2 database'); if (!navigator.onLine) return toast('Perlu koneksi internet');
       try { const f = uid(); await fs.collection('families').doc(f).set({ name: n, owner: user.uid, uids: [user.uid], members: { [user.uid]: { email: user.email, role: 'admin', accs: [] } }, sch: 2 }); const d = { fid: f, name: n, own: true, role: 'admin', accs: [] }; dbs.push(d); await openDb(d); await seed() } catch (x) { toast(errm(x)) }
@@ -3130,7 +3246,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     const pn = s => { const [T, D] = sep(); if (/[+\-*/×÷()]/.test(String(s || ''))) return evalMath(s); return +String(s || '').split(T).join('').replace(D, '.') || 0 };
     document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.classList.contains('mn')) { const s = e.target.value; if (/[+\-*/×÷()]/.test(s)) { const val = evalMath(s); e.target.value = nf(val); e.target.dispatchEvent(new Event('input', { bubbles: true })); e.target.dispatchEvent(new Event('change', { bubbles: true })) } } });
     document.addEventListener('blur', e => { if (e.target && e.target.classList.contains('mn')) { const s = e.target.value; if (/[+\-*/×÷()]/.test(s)) { const val = evalMath(s); e.target.value = nf(val); e.target.dispatchEvent(new Event('input', { bubbles: true })); e.target.dispatchEvent(new Event('change', { bubbles: true })) } } }, true);
-    const L = t => [...R.values()].filter(x => x.t === t && !x.del), kids = (t, p, k) => L(t).filter(x => (x.p || '') === (p || '') && (!k || x.kind === k)).sort((a, b) => a.n.localeCompare(b.n));
+    function getIdx() { if (!_idx) { _idx = {}; for (const x of R.values()) if (x && !x.del && x.t) (_idx[x.t] || (_idx[x.t] = [])).push(x) } return _idx }
+    const L = t => getIdx()[t] || [], kids = (t, p, k) => L(t).filter(x => (x.p || '') === (p || '') && (!k || x.kind === k)).sort((a, b) => a.n.localeCompare(b.n));
     const chain = id => { const o = []; let x = R.get(id); while (x) { o.unshift(x.n); x = x.p && R.get(x.p) } return o }, path = id => chain(id).join(' › ');
     const desc = (t, id) => [id, ...L(t).filter(x => x.p === id).flatMap(c => desc(t, c.id))];
     const root = id => { let x = R.get(id); while (x && x.p && R.get(x.p)) x = R.get(x.p); return x ? x.id : id }, lab = k => (R.get(k) && R.get(k).n) || 'Biaya transfer (tanpa kategori)';
@@ -3138,6 +3255,121 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     accsOf = x => { const z = new Set(); if (x.type == 'out') srcOf(x).forEach(r => z.add(r.acc)); else if (x.acc) z.add(x.acc); if (x.to) z.add(x.to); (x.mv || []).forEach(m => z.add(m.to)); return [...z].filter(Boolean) },
     outTot = x => x.type == 'out' ? (x.amt || 0) + mvSum(x) : x.amt,
     eff = x => x.type == 'in' ? [[x.acc, x.amt]] : x.type == 'out' ? [...srcOf(x).map(r => [r.acc, -r.amt]), ...(x.mv || []).map(m => [m.to, m.amt])] : [[x.acc, -x.amt - (x.fee || 0)], [x.to, x.amt]];
+    // ---------- Closing Book ----------
+    const cbDoc = () => { const d = R.get('closebook'); return d && !d.del ? d : null };
+    const cbRules = () => (cbDoc()?.rules || []).slice();
+    const cbRuleLabel = r => { if (!r) return ''; if (r.from && r.to) return r.from == r.to ? fmtDate(r.from) : fmtDate(r.from) + ' s/d ' + fmtDate(r.to); if (r.to) return 's/d ' + fmtDate(r.to); if (r.from) return 'Mulai ' + fmtDate(r.from); return 'Semua tanggal' };
+    function dateClosedRule(date, accIds) {
+      if (!date) return null;
+      const rules = cbRules().filter(r => r && r.closed);
+      for (const r of rules) {
+        if (r.from && date < r.from) continue;
+        if (r.to && date > r.to) continue;
+        if (!r.acc) return r;
+        if (accIds && accIds.length) { const s = new Set(desc('acc', r.acc)); if (accIds.some(a => s.has(a))) return r }
+      }
+      return null
+    }
+    function txClosedInfo(x) {
+      if (!x) return { locked: false };
+      const pr = dateClosedRule(x.date, accsOf(x));
+      if (pr) return { locked: true, byPeriod: pr, label: 'Close Book: ' + cbRuleLabel(pr) + (pr.note ? ' (' + pr.note + ')' : '') };
+      if (x.cb) return { locked: true, byTx: true, label: 'Close Book per transaksi' };
+      return { locked: false }
+    }
+    async function toggleTxClose(id, checked) {
+      if (!can()) return toast('Tidak punya izin');
+      const x = R.get(id); if (!x || x.del) return;
+      const pr = dateClosedRule(x.date, accsOf(x));
+      if (pr) { toast('Terkunci oleh Close Book periode (' + cbRuleLabel(pr) + '). Buka periode tsb terlebih dahulu.'); render(); return }
+      const nx = { ...x };
+      if (checked) nx.cb = 1; else delete nx.cb;
+      await save(nx);
+      toast(checked ? 'Transaksi di-Close Book' : 'Close Book transaksi dibuka')
+    }
+    function closeBookModal(scopeAccId) {
+      if (!can()) return toast('Tidak punya izin');
+      const Mo = modal(true, true), q = s => Mo.querySelector(s);
+      let mode = 'until', useScope = scopeAccId ? 'acc' : 'all';
+      const draw = () => {
+        const doc = cbDoc(), rules = cbRules().slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+        Mo.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 style="margin:0">🔒 Closing Book</h3>
+            <button class=ico id=cb-cx title="Tutup">${ic('x')}</button>
+          </div>
+          <p class=mut style="margin:0 0 10px;font-size:13px">Periode atau tanggal yang sudah di-Close Book tidak bisa diinput transaksi baru maupun diubah/dihapus oleh siapapun hingga dibuka kembali (Open Book).</p>
+          <div style="border:1.5px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:14px;background:color-mix(in srgb,var(--ac) 4%,var(--cd))">
+            <b style="display:block;margin-bottom:8px">Tambah Closing Book Baru</b>
+            <div class=tabs style="margin:0 0 8px">
+              <button type=button data-cm="until" class="${mode == 'until' ? 'on' : ''}">Per Tanggal (s/d)</button>
+              <button type=button data-cm="range" class="${mode == 'range' ? 'on' : ''}">Rentang Periode</button>
+            </div>
+            ${mode == 'until'
+              ? `<label>Tutup buku s/d tanggal (termasuk tanggal tsb)</label><input type=date id=cb-to value="${today()}">`
+              : `<div class=row style="margin:0"><div><label>Dari tanggal</label><input type=date id=cb-from value="${today().slice(0, 7) + '-01'}"></div><div><label>Sampai tanggal</label><input type=date id=cb-to value="${today()}"></div></div>`}
+            ${scopeAccId ? `
+              <label>Berlaku untuk</label>
+              <div class=tabs style="margin:0 0 6px">
+                <button type=button data-cs="acc" class="${useScope == 'acc' ? 'on' : ''}">Akun ${e(R.get(scopeAccId)?.n || '')}</button>
+                <button type=button data-cs="all" class="${useScope == 'all' ? 'on' : ''}">Semua Akun</button>
+              </div>` : ''}
+            <label>Keterangan (opsional)</label>
+            <input id=cb-note placeholder="mis. Tutup buku per 12-Des-2026" autocomplete=off>
+            <div class=row style="margin-top:10px"><button class=pri id=cb-add>🔒 Close Book Sekarang</button></div>
+          </div>
+          <h4 style="margin:6px 0">Daftar Closing Book (${rules.length})</h4>
+          <div style="max-height:42vh;overflow:auto">
+            ${rules.length ? rules.map(r => `
+              <div class="cb-rule ${r.closed ? 'closed' : 'open'}">
+                <div class=g1>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <span class="cb-pill" style="${r.closed ? '' : 'background:rgba(30,158,106,.14);color:var(--in);border-color:rgba(30,158,106,.3)'}">${r.closed ? '🔒 CLOSED' : '🔓 OPEN'}</span>
+                    <b>${e(cbRuleLabel(r))}</b>
+                    <small class="mut">· ${r.acc ? 'Akun: ' + e(path(r.acc)) : 'Semua Akun'}</small>
+                  </div>
+                  ${r.note ? `<div style="font-size:12.5px;margin-top:2px">${e(r.note)}</div>` : ''}
+                  <small class=mut>${r.by ? e(lgShort(r.by)) : ''}${r.at ? ' · ' + fmtDate(new Date(r.at)) : ''}</small>
+                </div>
+                <div style="display:flex;gap:6px;flex:none">
+                  <button class="sm" data-tog="${r.id}">${r.closed ? '🔓 Open Book' : '🔒 Close Book'}</button>
+                  <button class="ico dng sm" data-del="${r.id}" title="Hapus aturan">${ic('trash')}</button>
+                </div>
+              </div>
+            `).join('') : '<p class=mt>Belum ada periode Closing Book.</p>'}
+          </div>
+        `;
+        q('#cb-cx').onclick = Mo.close;
+        Mo.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => { mode = b.dataset.cm; draw() });
+        Mo.querySelectorAll('[data-cs]').forEach(b => b.onclick = () => { useScope = b.dataset.cs; draw() });
+        q('#cb-add').onclick = async () => {
+          const to = q('#cb-to').value, from = mode == 'range' ? q('#cb-from').value : '';
+          if (!dateOk(to) || (mode == 'range' && !dateOk(from))) return toast('Tanggal wajib diisi');
+          if (from && from > to) return toast('Tanggal awal tidak boleh melebihi tanggal akhir');
+          const nr = { id: uid(), from, to, acc: (scopeAccId && useScope == 'acc') ? scopeAccId : '', note: CLN(q('#cb-note').value), closed: true, by: lgName(), at: Date.now() };
+          const cur = cbDoc();
+          await save({ ...(cur || { id: 'closebook', t: 'cb' }), rules: [...(cur?.rules || []), nr] });
+          toast('Closing Book ditambahkan (' + cbRuleLabel(nr) + ')');
+          draw()
+        };
+        Mo.querySelectorAll('[data-tog]').forEach(b => b.onclick = async () => {
+          const cur = cbDoc(); if (!cur) return;
+          const next = cur.rules.map(r => r.id == b.dataset.tog ? { ...r, closed: !r.closed, by: lgName(), at: Date.now() } : r);
+          await save({ ...cur, rules: next });
+          const tgt = next.find(r => r.id == b.dataset.tog);
+          toast(tgt && tgt.closed ? 'Close Book diaktifkan kembali' : 'Open Book berhasil — periode dibuka');
+          draw()
+        });
+        Mo.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+          if (!confirm('Hapus aturan Closing Book ini?')) return;
+          const cur = cbDoc(); if (!cur) return;
+          await save({ ...cur, rules: cur.rules.filter(r => r.id != b.dataset.del) });
+          toast('Aturan Closing Book dihapus');
+          draw()
+        })
+      };
+      draw()
+    }
     // Memecah transaksi 'out' menjadi bagian Expense dan bagian Pindah buku / Bayar utang.
     // Sumber dana dipakai berurutan: expense dulu, lalu tiap tujuan pindah buku / bayar utang.
     const legsOf = x => { const rem = srcOf(x).map(r => ({ acc: r.acc, amt: r.amt || 0 })), take = a => { const f = []; let need = a; for (const r of rem) { if (need <= .5) break; const t = Math.min(r.amt, need); if (t > 0) { f.push({ acc: r.acc, amt: t }); r.amt -= t; need -= t } } if (need > .5) { if (f.length) f[f.length - 1].amt += need; else if (rem.length) f.push({ acc: rem[0].acc, amt: need }) } return f }, L = []; if ((x.amt || 0) > 0 || !(x.mv || []).length) L.push({ k: 'exp', amt: x.amt || 0, from: take(x.amt || 0) }); (x.mv || []).forEach(m => L.push({ k: 'mv', to: m.to, amt: m.amt || 0, from: take(m.amt || 0) })); return L };
@@ -3145,7 +3377,14 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     function setVis() { VIS = role == 'viewer' ? new Set(vacc.filter(a => R.get(a) && !R.get(a).del).flatMap(a => desc('acc', a))) : null }
     const isV = x => !VIS || accsOf(x).some(a => VIS.has(a)), LT = () => L('tx').filter(isV);
     const tops = k => VIS ? vacc.filter(a => R.get(a) && !R.get(a).del && R.get(a).kind == k).map(a => R.get(a)) : kids('acc', '', k);
-    function bal(id, until) { const ids = new Set(desc('acc', id)); let s = 0; for (const a of ids) s += R.get(a).open || 0; for (const x of L('tx')) { if (until && x.date > until) continue; for (const [a, v] of eff(x)) if (ids.has(a)) s += v } return s }
+    function balMap(until) {
+      const k = until || ''; let m = _balM.get(k); if (m) return m;
+      m = new Map();
+      for (const a of L('acc')) m.set(a.id, a.open || 0);
+      for (const x of L('tx')) { if (until && x.date > until) continue; for (const [a, v] of eff(x)) m.set(a, (m.get(a) || 0) + v) }
+      _balM.set(k, m); return m
+    }
+    function bal(id, until) { const bm = balMap(until); let s = 0; for (const a of desc('acc', id)) s += bm.get(a) || 0; return s }
     const tk = (k, u) => tops(k).reduce((s, c) => s + bal(c.id, u), 0) * sg(k);
     function rowsIn(a, b) {
       const E = [], Ii = [], T = []; for (const x of LT()) {
@@ -3198,11 +3437,21 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       m.className = 'md' + (wide ? ' wide' : '') + (isCalc ? ' calc-modal' : '');
       d.append(m); d._m = m;
       d.onmousedown = ev => { d._s = ev.target == d };
-      d.onclick = ev => { if (ev.target == d && d._s) { if (activeMutModal === m) { activeMutId = null; activeMutModal = null } d.remove() } };
+      d.onclick = ev => { if (ev.target == d && d._s) d.remove() };
       document.body.append(d);
-      m.close = () => { if (activeMutModal === m) { activeMutId = null; activeMutModal = null } d.remove() };
+      m.close = () => d.remove();
       return m
     }
+    document.addEventListener('keydown', ev => {
+      if (ev.key !== 'Escape') return;
+      const ovs = document.querySelectorAll('.ov');
+      if (ovs.length) {
+        const top = ovs[ovs.length - 1];
+        if (top._m && top._m.close) top._m.close();
+        else top.remove();
+        ev.preventDefault();
+      }
+    });
     function showCalculator(targetInput, onApply) {
       const Mo = modal(false, true, true); let expr = ''; const curVal = targetInput ? pn(targetInput.value) : 0; if (curVal > 0) expr = String(curVal);
       const getRes = () => { if (!expr) return 0; return evalMath(expr) };
@@ -3213,7 +3462,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         Mo.querySelectorAll('[data-v]').forEach(b => b.onclick = () => { expr += b.dataset.v; draw() });
         Mo.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { if (b.dataset.a === 'C') expr = ''; else if (b.dataset.a === 'BS') expr = expr.slice(0, -1); draw() })
       };
-      const kh = ev => { if (!document.body.contains(Mo)) { document.removeEventListener('keydown', kh); return } if (ev.key >= '0' && ev.key <= '9') { expr += ev.key; draw(); ev.preventDefault() } else if (['+', '-', '*', '/', '(', ')', '.'].includes(ev.key)) { expr += (ev.key === '*' ? '×' : ev.key === '/' ? '÷' : ev.key === '-' ? '−' : ev.key); draw(); ev.preventDefault() } else if (ev.key === 'Backspace') { expr = expr.slice(0, -1); draw(); ev.preventDefault() } else if (ev.key === 'Escape') { Mo.close(); ev.preventDefault() } else if (ev.key === 'Enter') { const b = Mo.querySelector('#cap'); if (b) b.click(); ev.preventDefault() } };
+      const kh = ev => { if (!document.body.contains(Mo)) { document.removeEventListener('keydown', kh); return } if (ev.key >= '0' && ev.key <= '9') { expr += ev.key; draw(); ev.preventDefault() } else if (['+', '-', '*', '/', '(', ')', '.'].includes(ev.key)) { expr += (ev.key === '*' ? '×' : ev.key === '/' ? '÷' : ev.key === '-' ? '−' : ev.key); draw(); ev.preventDefault() } else if (ev.key === 'Backspace') { expr = expr.slice(0, -1); draw(); ev.preventDefault() } else if (ev.key === 'Enter') { const b = Mo.querySelector('#cap'); if (b) b.click(); ev.preventDefault() } };
       document.addEventListener('keydown', kh); draw()
     }
     function catRows(host, kind, items, onTot) {
@@ -3261,6 +3510,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const x = isNew ? { ...pre, type: pre.type || 'out', acc: defAcc, items: pre.items || [{}], date: pre.date || today() } : { ...old };
       if (!x.date) x.date = today();
       if (x.type == 'out') { x.srcs = srcOf(x).map(r => ({ ...r })); x.mv = (x.mv || []).map(m => ({ ...m })) }
+      const lockInfo = !isNew ? txClosedInfo(old) : { locked: false };
       const Mo = modal(false, true); let pa, pb, cr, srr, mrr; const q = s => Mo.querySelector(s);
       const grab = () => {
         x.date = q('#fd').value; x.note = q('#fn').value; x.desc = q('#fx').value;
@@ -3269,43 +3519,64 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       };
       const draw = () => {
         const ty = x.type, fl = x.feeItems && x.feeItems.length;
-        const PA = `<label>${ty == 'in' ? 'Masuk ke aset' : 'Dari aset / liabilitas'}</label><div id=pa></div>`;
-        const SW = `<div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 2px"><label style="margin:0">Ke aset / liabilitas</label><button type=button class=sm id=btn-sw style="display:inline-flex;align-items:center;gap:6px;padding:3px 9px;font-size:12px;border-radius:8px;background:var(--cd);color:var(--ac);border:1px solid var(--bd);cursor:pointer">${ic('swap')} Tukar (Dari ⇄ Ke)</button></div><div id=pb></div>`;
-        const TF = `<label>Jumlah</label><div style="display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('fa', x.amt)}</div><button type=button class=ico id=calc-fa title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><label>Biaya transfer / admin (opsional)</label><div class=row style="margin:0"><div style="flex:1;display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('ff', x.fee)}</div><button type=button class=ico id=calc-ff title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><button id=fk class=sm style="flex:none">${fl ? x.feeItems.length + ' kategori ✎' : 'Atur kategori'}</button></div>`;
-        const CT = `<label>Kategori ${ty == 'in' ? 'penerimaan' : 'pengeluaran'} (bisa lebih dari satu)</label><div id=it></div><button id=ad class=sm>+ Tambah kategori</button> <b id=tt style="float:right"></b>`;
+        const REV = `<div class="sec3 src"><div class=sh><span class=sn>1</span><b>🏦 Masuk ke akun</b><small>dana diterima di akun mana</small></div><div id=pa></div></div>
+ <div class="sec3 rev"><div class=sh><span class=sn>2</span><b>💰 Jenis Revenue (Pemasukan)</b><small>sumber / kategori pendapatan</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button> <b id=tt style="float:right;color:var(--in)"></b></div>`;
+        const TRF = `<div class="sec3 src"><div class=sh><span class=sn>1</span><b>🏦 Sumber dana (Dari akun)</b><small>akun asal yang berkurang</small></div><div id=pa></div></div>
+ <div class="sec3-div"><button type=button id=btn-sw>${ic('swap')} Tukar (Dari ⇄ Ke)</button></div>
+ <div class="sec3 mvb"><div class=sh><span class=sn>2</span><b>🔁 Akun pindah buku / tujuan (Ke akun)</b><small>akun tujuan yang bertambah</small></div><div id=pb></div><label>Jumlah pindah buku</label><div style="display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('fa', x.amt)}</div><button type=button class=ico id=calc-fa title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div></div>
+ <div class="sec3 fee"><div class=sh><span class=sn>3</span><b>🧾 Biaya transfer / admin</b><small>opsional</small></div><div class=row style="margin:0"><div style="flex:1;display:flex;gap:6px;align-items:center"><div style="flex:1">${mi('ff', x.fee)}</div><button type=button class=ico id=calc-ff title="Kalkulator" style="flex:none;height:38px;width:38px;border-radius:10px">${ic('calc')}</button></div><button type=button id=fk class=sm style="flex:none">${fl ? x.feeItems.length + ' kategori ✎' : 'Atur kategori'}</button></div></div>`;
         const OUT = `<div class="sec3 src"><div class=sh><span class=sn>1</span><b>🏦 Sumber dana</b><small>uang keluar dari akun mana</small></div><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button></div>
  <div class="sec3 exp"><div class=sh><span class=sn>2</span><b>💸 Expense (beban)</b><small>dicatat sebagai pengeluaran</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button></div>
  <div class="sec3 mvb"><div class=sh><span class=sn>3</span><b>🔁 Pindah buku / bayar utang</b><small>bukan beban, hanya memindahkan dana</small></div><div id=mv></div><button type=button id=mad class=sm>+ Tambah tujuan</button></div>
  <div id=tt class=mut style="margin:10px 0 2px;font-size:13px;line-height:1.6"></div>`;
-        Mo.innerHTML = `<h3>${CTX && CTX.title ? e(CTX.title) : (isNew ? 'Catat' : 'Edit') + ' transaksi'}</h3>${CTX && CTX.sub ? `<p class=mut style="margin:-6px 0 10px;font-size:12.5px">🔁 ${e(CTX.sub)}</p>` : ''}<div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}">${l}</button>`).join('')}</div>
+        const lockBan = lockInfo.locked ? `<div class=cb-banner><span>🔒 <b>Terkunci (${e(lockInfo.label)})</b>. Transaksi yang sudah di-Close Book tidak bisa diubah atau dihapus.</span>${lockInfo.byTx && can() ? '<button type=button class=sm id=tx-unclose>🔓 Buka Close Book</button>' : (lockInfo.byPeriod && can() ? '<button type=button class=sm id=tx-open-cb>Atur Closing Book</button>' : '')}</div>` : '';
+        Mo.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><h3 style="margin:0">${CTX && CTX.title ? e(CTX.title) : (lockInfo.locked ? 'Detail' : isNew ? 'Catat' : 'Edit') + ' transaksi'}</h3><button class=ico id=tx-cx title="Tutup">${ic('x')}</button></div>${CTX && CTX.sub ? `<p class=mut style="margin:0 0 8px;font-size:12.5px">🔁 ${e(CTX.sub)}</p>` : ''}${lockBan}<div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}" ${lockInfo.locked ? 'disabled' : ''}>${l}</button>`).join('')}</div>
  <label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=fd required value="${e(x.date)}">
- ${ty == 'out' ? OUT : PA + (ty == 'tf' ? SW : '') + (ty == 'tf' ? TF : CT)}
+ <div id=fd-cb-warn></div>
+ ${ty == 'out' ? OUT : ty == 'tf' ? TRF : REV}
  <label>Catatan</label><input id=fn list=nl value="${e(x.note)}" autocomplete=off placeholder="Ketik; saran dari catatan sebelumnya muncul">${dlist()}<label>Deskripsi (opsional)</label><textarea id=fx rows=2 placeholder="Rincian tambahan: nama barang, tujuan, keterangan…">${e(x.desc)}</textarea>
- <div class=row><button id=sv class=pri>Simpan</button>${isNew ? '' : '<button id=dl class=dng>Hapus</button>'}<button id=cx>Batal</button></div>`;
+ <div class=row>${lockInfo.locked ? '' : `<button id=sv class=pri>Simpan</button>${isNew ? '' : '<button id=dl class=dng>Hapus</button>'}`}<button id=cx>${lockInfo.locked ? 'Tutup' : 'Batal'}</button></div>`;
+        let chkLock = () => {};
         if (ty == 'out') {
           const upd = () => {
             const E = cr.sum(), M = mrr.sum(), T = E + M, one = srr.one(); if (one) one.a.value = T ? nf(T) : '';
             const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1, sv = srr.get().filter(r => r.acc), mvs = mrr.get().filter(m => m.to && m.amt);
             let al = ''; if (sv.length > 1 && ok && T) al = `<div class=alc><b>Rincian: sumber dana dipakai berurutan</b>${legsOf({ amt: E, srcs: sv, mv: mvs }).map(g => `<div>${g.k == 'exp' ? '<span style="color:#c8453b">● Expense</span>' : '<span style="color:#7a4fc0">● ' + (isL(g.to) ? 'Bayar utang' : 'Pindah buku') + ' → ' + e(sp2(g.to)) + '</span>'} ${fm(g.amt)} ← ${g.from.map(f => e(sp2(f.acc)) + ' ' + fm(f.amt)).join(' + ')}</div>`).join('')}</div>`;
-            q('#tt').innerHTML = `<span class=chipx style="background:#c8453b">Expense ${fm(E)}</span><span class=chipx style="background:#7a4fc0">Pindah/utang ${fm(M)}</span><span class=chipx style="background:#293247">Total keluar ${fm(T)}</span><span class=chipx style="background:#2f6db5">Sumber ${fm(S)}</span>` + (srr.n() > 1 ? `<br><span style="color:${ok ? 'var(--in)' : 'var(--out)'}">${ok ? '✓ Total sumber dana sesuai' : df > 0 ? 'Sumber dana lebih ' + fm(df) : 'Sumber dana kurang ' + fm(-df)}</span>` : '') + al
+            q('#tt').innerHTML = `<span class=chipx style="background:#c8453b">Expense ${fm(E)}</span><span class=chipx style="background:#7a4fc0">Pindah/utang ${fm(M)}</span><span class=chipx style="background:#293247">Total keluar ${fm(T)}</span><span class=chipx style="background:#2f6db5">Sumber ${fm(S)}</span>` + (srr.n() > 1 ? `<br><span style="color:${ok ? 'var(--in)' : 'var(--out)'}">${ok ? '✓ Total sumber dana sesuai' : df > 0 ? 'Sumber dana lebih ' + fm(df) : 'Sumber dana kurang ' + fm(-df)}</span>` : '') + al;
+            chkLock()
           };
           srr = accRows(q('#sr'), 'acc', 'A', x.srcs, upd, () => cr.sum() + mrr.sum(), 1); cr = catRows(q('#it'), 'E', x.items, upd); mrr = accRows(q('#mv'), 'to', null, x.mv, upd, null, 0);
           q('#sad').onclick = () => { srr.add(); upd() }; q('#ad').onclick = () => { cr.add() }; q('#mad').onclick = () => { mrr.add(); upd() }; upd()
         } else {
-          pa = picker('acc', ty == 'tf' ? null : 'A', x.acc); q('#pa').append(pa); pb = null;
+          pa = picker('acc', ty == 'tf' ? null : 'A', x.acc, () => chkLock()); q('#pa').append(pa); pb = null;
           if (ty == 'tf') {
-            pb = picker('acc', null, x.to); q('#pb').append(pb); if (fl) q('#ff').readOnly = true; q('#fk').onclick = () => { grab(); feeForm(x, it => { x.feeItems = it; x.fee = it.reduce((t, i) => t + i.amt, 0); draw() }) };
+            pb = picker('acc', null, x.to, () => chkLock()); q('#pb').append(pb); if (fl) q('#ff').readOnly = true; q('#fk').onclick = () => { grab(); feeForm(x, it => { x.feeItems = it; x.fee = it.reduce((t, i) => t + i.amt, 0); draw() }) };
             const swBtn = q('#btn-sw'); if (swBtn) swBtn.onclick = () => { grab(); const tmp = x.acc; x.acc = x.to; x.to = tmp; draw() };
             const cFa = q('#calc-fa'); if (cFa) cFa.onclick = () => showCalculator(q('#fa'));
             const cFf = q('#calc-ff'); if (cFf) cFf.onclick = () => showCalculator(q('#ff'))
           } else { const t = () => q('#tt').textContent = 'Total: ' + fm(cr.sum()); cr = catRows(q('#it'), ty == 'in' ? 'I' : 'E', x.items, t); q('#ad').onclick = () => { cr.add() }; t() }
         }
-        Mo.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { const nt = b.dataset.ty; grab(); if ((nt == 'in') != (x.type == 'in')) x.items = [{}]; if (nt == 'out' && x.type != 'out') { x.srcs = [{ acc: x.acc, amt: 0 }]; x.mv = [] } x.type = nt; draw() });
-        const fdEl = q('#fd'), svEl = q('#sv'), chkD = () => { const ok = dateOk(fdEl.value); svEl.disabled = !ok; fdEl.style.borderColor = ok ? '' : 'var(--out)' };
-        fdEl.oninput = fdEl.onchange = chkD; chkD();
-        q('#cx').onclick = Mo.close;
-        svEl.onclick = () => {
-          grab(); if (!dateOk(x.date)) { chkD(); return toast('Tanggal wajib diisi') }
+        Mo.querySelectorAll('[data-ty]').forEach(b => b.onclick = () => { if (lockInfo.locked) return; const nt = b.dataset.ty; grab(); if ((nt == 'in') != (x.type == 'in')) x.items = [{}]; if (nt == 'out' && x.type != 'out') { x.srcs = [{ acc: x.acc, amt: 0 }]; x.mv = [] } x.type = nt; draw() });
+        const fdEl = q('#fd'), svEl = q('#sv'), warnEl = q('#fd-cb-warn');
+        const curAccIds = () => ty == 'out' ? [...(srr ? srr.get().map(r => r.acc) : []), ...(mrr ? mrr.get().map(m => m.to) : [])].filter(Boolean) : [pa ? pa.value() : x.acc, pb ? pb.value() : x.to].filter(Boolean);
+        chkLock = () => {
+          const ok = dateOk(fdEl.value);
+          const pr = (!lockInfo.locked && ok) ? dateClosedRule(fdEl.value, curAccIds()) : null;
+          if (warnEl) warnEl.innerHTML = pr ? `<div class=cb-banner><span>⛔ Tanggal <b>${fmtDate(fdEl.value)}</b> masuk periode Close Book (<b>${e(cbRuleLabel(pr))}</b>). Buka Close Book di Neraca / Mutasi untuk input di tanggal ini.</span></div>` : '';
+          fdEl.style.borderColor = (ok && !pr) ? '' : 'var(--out)';
+          if (svEl) svEl.disabled = !ok || !!pr || lockInfo.locked
+        };
+        fdEl.oninput = fdEl.onchange = chkLock; chkLock();
+        q('#cx').onclick = Mo.close; q('#tx-cx').onclick = Mo.close;
+        if (lockInfo.locked) {
+          Mo.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = true });
+          const uc = q('#tx-unclose'), oc = q('#tx-open-cb');
+          if (uc) uc.onclick = async () => { await toggleTxClose(old.id, false); Mo.close(); ed(old.id) };
+          if (oc) oc.onclick = () => { Mo.close(); closeBookModal(activeMutId || '') };
+          return
+        }
+        if (svEl) svEl.onclick = () => {
+          grab(); if (!dateOk(x.date)) { chkLock(); return toast('Tanggal wajib diisi') }
           const d = { ...x, t: 'tx', id: x.id || uid() }; if (CTX && CTX.rl) { d.rl = CTX.rl; d.rb = lgName() }
           if (d.type == 'tf') { if (!d.acc) return toast('Pilih aset/akun'); if (!d.to || d.to == d.acc || !d.amt) return toast('Lengkapi akun tujuan dan jumlah'); d.items = []; d.feeItems = d.feeItems || []; d.fee = d.feeItems.length ? d.feeItems.reduce((t, i) => t + i.amt, 0) : d.fee || 0; delete d.srcs; delete d.mv }
           else if (d.type == 'out') {
@@ -3320,34 +3591,45 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
             d.items = items; d.amt = E; d.acc = srcs[0].acc; if (srcs.length > 1) d.srcs = srcs; else delete d.srcs; if (mv.size) d.mv = [...mv].map(([to, amt]) => ({ to, amt })); else delete d.mv; delete d.to; delete d.fee; delete d.feeItems
           }
           else { if (!d.acc) return toast('Pilih aset/akun'); d.items = d.items.filter(i => i.cat && i.amt); if (!d.items.length) return toast('Pilih kategori dan isi jumlah'); d.amt = d.items.reduce((t, i) => t + i.amt, 0); delete d.to; delete d.fee; delete d.feeItems; delete d.srcs; delete d.mv }
+          const pr = dateClosedRule(d.date, accsOf(d));
+          if (pr) return toast('Periode/tanggal sudah di-Close Book (' + cbRuleLabel(pr) + ')');
           save(d); Mo.close()
         };
-        if (!isNew) q('#dl').onclick = () => { if (confirm('Hapus transaksi ini?')) { del(old); Mo.close() } }
+        if (!isNew) q('#dl').onclick = () => { if (txClosedInfo(old).locked) return toast('Transaksi sudah di-Close Book'); if (confirm('Hapus transaksi ini?')) { del(old); Mo.close() } }
       };
       draw()
     }
     const ed = id => can() && txForm(R.get(id));
     function liaForm(id, mode) {
       const Mo = modal(), q = s => Mo.querySelector(s), add = mode == 'add'; let pk, srr;
-      Mo.innerHTML = `<h3>${add ? 'Tambah utang' : 'Bayar / kurangi utang'}</h3><p class=mut>${e(path(id))}</p><label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=ld required value="${today()}">` +
+      Mo.innerHTML = `<h3>${add ? 'Tambah utang' : 'Bayar / kurangi utang'}</h3><p class=mut>${e(path(id))}</p><label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=ld required value="${today()}"><div id=ld-cb></div>` +
         (add ? `<label>Dana diterima di aset</label><div id=lp></div><label>Jumlah</label>${mi('la', '')}` : `<label>Jumlah dibayar</label>${mi('la', '')}<label>Dibayar dari aset (boleh lebih dari satu sumber dana)</label><div id=lp></div><button type=button id=lad class=sm>+ Tambah sumber dana</button><div id=lt class=mut style="margin:8px 0 0;font-size:13px"></div>`) +
         `<label>Catatan</label><input id=ln list=nl autocomplete=off>${dlist()}<div class=row><button class=pri id=ls>Simpan</button><button id=lc>Batal</button></div>`;
-      if (add) { pk = picker('acc', 'A', ''); q('#lp').append(pk) }
+      let chk = () => {};
+      if (add) { pk = picker('acc', 'A', '', () => chk()); q('#lp').append(pk) }
       else {
-        const upd = () => { const T = pn(q('#la').value), one = srr.one(); if (one) one.a.value = T ? nf(T) : ''; const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1; q('#lt').innerHTML = srr.n() > 1 ? `<span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : '' };
+        const upd = () => { const T = pn(q('#la').value), one = srr.one(); if (one) one.a.value = T ? nf(T) : ''; const S = srr.sum(), df = S - T, ok = Math.abs(df) < 1; q('#lt').innerHTML = srr.n() > 1 ? `<span style="color:${ok ? 'var(--in)' : 'var(--out)'}">Total sumber dana ${fm(S)}${ok ? ' ✓ sesuai' : df > 0 ? ' · lebih ' + fm(df) : ' · kurang ' + fm(-df)}</span>` : ''; chk() };
         srr = accRows(q('#lp'), 'acc', 'A', [], upd, () => pn(q('#la').value), 1); q('#lad').onclick = () => { srr.add(); upd() }; q('#la').addEventListener('input', upd)
       }
-      const ld = q('#ld'), ls = q('#ls'), chk = () => { const ok = dateOk(ld.value); ls.disabled = !ok; ld.style.borderColor = ok ? '' : 'var(--out)' }; ld.oninput = ld.onchange = chk; chk();
+      const ld = q('#ld'), ls = q('#ls'), cw = q('#ld-cb');
+      chk = () => {
+        const ok = dateOk(ld.value), accsNow = add ? [id, pk ? pk.value() : ''].filter(Boolean) : [id, ...(srr ? srr.get().map(r => r.acc) : [])].filter(Boolean);
+        const pr = ok ? dateClosedRule(ld.value, accsNow) : null;
+        cw.innerHTML = pr ? `<div class=cb-banner><span>⛔ Tanggal masuk Close Book (${e(cbRuleLabel(pr))}).</span></div>` : '';
+        ls.disabled = !ok || !!pr; ld.style.borderColor = (ok && !pr) ? '' : 'var(--out)'
+      };
+      ld.oninput = ld.onchange = chk; chk();
       q('#lc').onclick = Mo.close;
       ls.onclick = () => {
         if (!dateOk(ld.value)) { chk(); return toast('Tanggal wajib diisi') }
         const a = pn(q('#la').value), note = q('#ln').value || (add ? 'Tambah utang' : 'Bayar utang');
-        if (add) { const p = pk.value(); if (!p || !a) return toast('Pilih aset dan isi jumlah'); save({ id: uid(), t: 'tx', type: 'tf', date: ld.value, acc: id, to: p, amt: a, fee: 0, feeItems: [], items: [], note }); return Mo.close() }
+        if (add) { const p = pk.value(); if (!p || !a) return toast('Pilih aset dan isi jumlah'); if (dateClosedRule(ld.value, [id, p])) return toast('Tanggal masuk periode Close Book'); save({ id: uid(), t: 'tx', type: 'tf', date: ld.value, acc: id, to: p, amt: a, fee: 0, feeItems: [], items: [], note }); return Mo.close() }
         if (!a) return toast('Isi jumlah yang dibayar');
         const m = new Map(); for (const r of srr.get()) if (r.acc) m.set(r.acc, (m.get(r.acc) || 0) + r.amt);
         if (!m.size) return toast('Pilih sumber dana'); if (m.has(id)) return toast('Sumber dana tidak boleh sama dengan akun utang');
         const srcs = [...m].map(([acc, amt]) => ({ acc, amt })), S = srcs.reduce((t, r) => t + r.amt, 0);
         if (srcs.length > 1 && Math.abs(S - a) >= 1) return toast('Total sumber dana (' + fm(S) + ') harus sama dengan jumlah dibayar (' + fm(a) + ')');
+        if (dateClosedRule(ld.value, [id, ...m.keys()])) return toast('Tanggal masuk periode Close Book');
         if (srcs.length == 1) save({ id: uid(), t: 'tx', type: 'tf', date: ld.value, acc: srcs[0].acc, to: id, amt: a, fee: 0, feeItems: [], items: [], note });
         else save({ id: uid(), t: 'tx', type: 'out', date: ld.value, acc: srcs[0].acc, srcs, mv: [{ to: id, amt: a }], items: [], amt: 0, note });
         Mo.close()
@@ -3470,7 +3752,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         cats = cs.slice(0, 2).map(c => `<span class=ct title="${e(path(c))}">${ic('tag')}${e(sp2(c))}</span>`).join('') + (cs.length > 2 ? `<span class=ct>+${cs.length - 2}</span>` : '');
       const lines = linesOf(x), mvO = x.type == 'out' && !(x.items || []).length && (x.mv || []).length, cls = lines.length ? lines[0].cls : x.type, ia = FX.ia;
       const srcs = (x.type == 'out' ? srcOf(x) : [{ acc: x.acc }]).filter(r => !ia || ia.has(r.acc) || x.type != 'out' || !srcOf(x).some(z => ia.has(z.acc)));
-      return `<div class="tx ${cls}${lines.length > 1 ? ' mixed' : ''}" onclick="ed('${x.id}')"><div class=dt title="${fmtDate(x.date)}"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${MN[d.getMonth()]} ${d.getFullYear()}</small></div><div class=mn2><b class=nt>${e(x.note || (tf || mvO ? 'Transfer' : cn.join(', ')) || '-')}</b>${x.desc ? `<i class=ds>${e(x.desc)}</i>` : ''}<div class=cp>${srcs.map(r => `<span class=ac title="${e(path(r.acc))}">${ic('bank')}${e(sp2(r.acc))}${x.type == 'out' && srcOf(x).length > 1 ? ' ' + fm(r.amt) : ''}</span>`).join('')}${tf ? `<span class=ac title="${e(path(x.to))}">→ ${e(sp2(x.to))}</span>` : ''}${(x.mv || []).map(m => `<span class=ac title="${e(path(m.to))}">→ ${e(sp2(m.to))} ${fm(m.amt)}</span>`).join('')}${cats}${[...new Set((x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []))].map(tgChip).join('')}${x.fee ? `<span class=ct>admin ${fm(x.fee)}</span>` : ''}</div></div><div class=am>${lines.map(l => `<div class=al><span class="tp ${l.cls}">${l.label}</span><b style="color:${CLR[l.cls]}">${l.sign}${fm(l.amt)}</b>${l.to ? `<small class=to>→ ${e(sp2(l.to))}</small>` : ''}</div>`).join('')}<small>${x.tm || ''}</small></div></div>`
+      const ci = txClosedInfo(x);
+      return `<div class="tx ${cls}${lines.length > 1 ? ' mixed' : ''}${ci.locked ? ' closed' : ''}" onclick="ed('${x.id}')"><div class=dt title="${fmtDate(x.date)}"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${MN[d.getMonth()]} ${d.getFullYear()}</small></div><div class=mn2><b class=nt>${ci.locked ? '<span class="cb-pill" style="margin-right:5px">🔒 Closed</span>' : ''}${e(x.note || (tf || mvO ? 'Transfer' : cn.join(', ')) || '-')}</b>${x.desc ? `<i class=ds>${e(x.desc)}</i>` : ''}<div class=cp>${srcs.map(r => `<span class=ac title="${e(path(r.acc))}">${ic('bank')}${e(sp2(r.acc))}${x.type == 'out' && srcOf(x).length > 1 ? ' ' + fm(r.amt) : ''}</span>`).join('')}${tf ? `<span class=ac title="${e(path(x.to))}">→ ${e(sp2(x.to))}</span>` : ''}${(x.mv || []).map(m => `<span class=ac title="${e(path(m.to))}">→ ${e(sp2(m.to))} ${fm(m.amt)}</span>`).join('')}${cats}${[...new Set((x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []))].map(tgChip).join('')}${x.fee ? `<span class=ct>admin ${fm(x.fee)}</span>` : ''}</div></div><div class=am>${lines.map(l => `<div class=al><span class="tp ${l.cls}">${l.label}</span><b style="color:${CLR[l.cls]}">${l.sign}${fm(l.amt)}</b>${l.to ? `<small class=to>→ ${e(sp2(l.to))}</small>` : ''}</div>`).join('')}<small>${x.tm || ''}</small></div></div>`
     };
 
     const vList = () => navH(st, 'st') + `<input id=sq placeholder="🔍 Cari catatan, kategori, akun, tanggal, jumlah…" value="${e(st.q)}" oninput="st.q=this.value;fl()"><div id=fbar></div><div id=lst></div>`;
@@ -3492,12 +3775,13 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     const tree = (id, d, u, s) => { const a = R.get(id), ch = kids('acc', id), v = bal(id, u) * sg(a.kind), dl = s ? v - bal(id, s) * sg(a.kind) : 0; return `<div class=tr onclick="mut('${id}')" title="Lihat mutasi" style="padding-left:${d * 18}px;cursor:pointer"><span class=nm style="flex:1">${e(a.n)}</span><span style="text-align:right"><b>${fmn(v)}</b>${s && dl ? `<small class="dd ${dl > 0 ? 'up' : 'dn'}">${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))}</small>` : ''}</span>${can() && !u && a.kind == 'L' && !ch.length ? `<span style="display:flex;gap:4px"><button class=sm onclick="event.stopPropagation();liaForm('${id}','add')">+ Utang</button><button class=sm onclick="event.stopPropagation();liaForm('${id}','pay')">Bayar</button></span>` : ''}</div>` + ch.map(c => tree(c.id, d + 1, u, s)).join('') };
     function vBS() {
       const [u, s] = nbU(), keys = Array.from({ length: 36 }, (_, i) => addM(pKey(today()), -i)),
-      ctl = `<div class=cd style="padding:10px"><div class=row style="margin:0;align-items:center"><select onchange="nb.m=this.value;render()"><option value=now ${nb.m == 'now' ? 'selected' : ''}>Neraca saat ini</option><option value=date ${nb.m == 'date' ? 'selected' : ''}>Per tanggal tertentu…</option>${keys.map(k => `<option value="${k}" ${nb.m == k ? 'selected' : ''}>Akhir periode ${kl(k)}</option>`).join('')}</select>${nb.m == 'date' ? `<input type=date value="${nb.d || today()}" onchange="nb.d=this.value;render()">` : ''}</div>${u ? `<p class=mut style="margin:6px 0 0;font-size:13px">Neraca per <b>${fmtDate(u)}</b>${s ? '. Angka kecil di bawah saldo = perubahan selama periode itu' : ''}.</p>` : ''}</div>`,
+      closedRules = cbRules().filter(r => r && r.closed),
+      ctl = `<div class=cd style="padding:10px"><div class=row style="margin:0;align-items:center"><select onchange="nb.m=this.value;render()"><option value=now ${nb.m == 'now' ? 'selected' : ''}>Neraca saat ini</option><option value=date ${nb.m == 'date' ? 'selected' : ''}>Per tanggal tertentu…</option>${keys.map(k => `<option value="${k}" ${nb.m == k ? 'selected' : ''}>Akhir periode ${kl(k)}</option>`).join('')}</select>${nb.m == 'date' ? `<input type=date value="${nb.d || today()}" onchange="nb.d=this.value;render()">` : ''}${can() ? `<button class="sm" style="flex:none" onclick="closeBookModal('')">🔒 Closing Book${closedRules.length ? ` (${closedRules.length})` : ''}</button>` : ''}</div>${u ? `<p class=mut style="margin:6px 0 0;font-size:13px">Neraca per <b>${fmtDate(u)}</b>${s ? '. Angka kecil di bawah saldo = perubahan selama periode itu' : ''}.</p>` : ''}${closedRules.length ? `<p class=mut style="margin:6px 0 0;font-size:12px">🔒 Closing Book aktif: ${closedRules.map(r => `<b>${e(cbRuleLabel(r))}</b>${r.acc ? ' (' + e(R.get(r.acc)?.n || '') + ')' : ''}`).join(' · ')}</p>` : ''}</div>`,
       sec = (k, t) => { const r = tops(k); return r.length || (!VIS && k != 'Q') ? `<section class=cd><h3>${t}</h3>${r.map(n => tree(n.id, 0, u, s)).join('') || '<p class=mt>Belum ada akun</p>'}<div class="tr tot"><span>Total ${t}</span><span style="text-align:right"><b>${fmn(tk(k, u))}</b>${s ? (() => { const dl = tk(k, u) - tk(k, s); return dl ? `<small class="dd ${dl > 0 ? 'up' : 'dn'}">${dl > 0 ? '+' : '−'}${nf(Math.abs(dl))}</small>` : '' })() : ''}</span></div></section>` : '' };
-      return ctl + sec('A', 'Aset') + sec('L', 'Liabilitas') + sec('Q', 'Ekuitas') + '<p class=mt>Ketuk nama atau nilai akun untuk melihat mutasi masuk/keluar.</p>'
+      return ctl + sec('A', 'Aset') + sec('L', 'Liabilitas') + sec('Q', 'Ekuitas') + '<p class=mt>Ketuk nama atau nilai akun untuk melihat mutasi (rekening koran / buku besar) secara full screen.</p>'
     }
 
-    let mutFilter = { period: 'month', from: '', to: '', q: '', type: '', page: 1 };
+    let mutFilter = { period: 'month', from: '', to: '', q: '', type: '', sort: 'asc', page: 1 };
 
     function getMutPeriodRange() {
       const now = new Date();
@@ -3536,107 +3820,243 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       return ['', '', 'Semua Transaksi'];
     }
 
-    function renderMut() {
-      if (!activeMutId || !activeMutModal) return;
-      const id = activeMutId, ids = new Set(desc('acc', id)), a = R.get(id);
-      if (!a) { activeMutModal.close(); return }
+    function computeMutData(id) {
+      const ids = new Set(desc('acc', id)), a = R.get(id);
+      if (!a) return null;
       const s = sg(a.kind);
       const [pFrom, pTo, pLabel] = getMutPeriodRange();
       const baseOpen = [...ids].reduce((t, x) => t + (R.get(x).open || 0), 0);
-      const xs = L('tx').filter(x => accsOf(x).some(z => ids.has(z))).sort((p, q) => p.date.localeCompare(q.date) || p.ts - q.ts);
+      const xs = L('tx').filter(x => accsOf(x).some(z => ids.has(z))).sort((p, q) => p.date.localeCompare(q.date) || (p.tm || '').localeCompare(q.tm || '') || p.ts - q.ts);
 
       let run = baseOpen;
       let openBal = baseOpen;
       const periodItems = [];
-      let totalIn = 0;
-      let totalOut = 0;
+      let totalDeb = 0, totalCrd = 0;
 
       for (const x of xs) {
         const dRaw = eff(x).filter(([k]) => ids.has(k)).reduce((t, [, v]) => t + v, 0);
         run += dRaw;
         const delta = dRaw * s;
+        const deb = dRaw > 0 ? dRaw : 0;
+        const crd = dRaw < 0 ? Math.abs(dRaw) : 0;
         const curRun = run * s;
 
-        if (pFrom && x.date < pFrom) {
-          openBal = run;
-          continue;
-        }
-        if (pTo && x.date > pTo) {
-          continue;
-        }
+        if (pFrom && x.date < pFrom) { openBal = run; continue }
+        if (pTo && x.date > pTo) continue;
 
-        if (delta > 0) totalIn += delta;
-        else if (delta < 0) totalOut += Math.abs(delta);
-
-        periodItems.push({ x, d: delta, run: curRun, date: x.date });
+        totalDeb += deb;
+        totalCrd += crd;
+        periodItems.push({ x, d: delta, dRaw, deb, crd, run: curRun, date: x.date });
       }
 
       const saldoAwal = openBal * s;
       const saldoAkhir = periodItems.length ? periodItems[periodItems.length - 1].run : saldoAwal;
-      const netChange = totalIn - totalOut;
 
-      let filtered = periodItems.slice().reverse();
-
-      if (mutFilter.type === 'in') {
-        filtered = filtered.filter(item => item.d > 0);
-      } else if (mutFilter.type === 'out') {
-        filtered = filtered.filter(item => item.d < 0);
-      }
+      let filtered = mutFilter.sort === 'desc' ? periodItems.slice().reverse() : periodItems.slice();
+      if (mutFilter.type === 'in') filtered = filtered.filter(item => item.deb > 0);
+      else if (mutFilter.type === 'out') filtered = filtered.filter(item => item.crd > 0);
 
       if (mutFilter.q && mutFilter.q.trim()) {
         const qStr = mutFilter.q.trim().toLowerCase();
         filtered = filtered.filter(item => {
           const x = item.x;
           return (x.note && x.note.toLowerCase().includes(qStr)) ||
-                 (x.desc && x.desc.toLowerCase().includes(qStr)) ||
-                 (x.date && x.date.includes(qStr)) ||
-                 String(Math.abs(item.d)).includes(qStr) ||
-                 (x.items && x.items.some(i => path(i.cat).toLowerCase().includes(qStr))) ||
-                 (x.to && path(x.to).toLowerCase().includes(qStr)) ||
-                 (x.mv || []).some(m => path(m.to).toLowerCase().includes(qStr)) ||
-                 srcOf(x).some(r => path(r.acc).toLowerCase().includes(qStr));
+            (x.desc && x.desc.toLowerCase().includes(qStr)) ||
+            (x.date && x.date.includes(qStr)) ||
+            String(Math.abs(item.dRaw)).includes(qStr) ||
+            (x.items && x.items.some(i => path(i.cat).toLowerCase().includes(qStr))) ||
+            (x.to && path(x.to).toLowerCase().includes(qStr)) ||
+            (x.mv || []).some(m => path(m.to).toLowerCase().includes(qStr)) ||
+            srcOf(x).some(r => path(r.acc).toLowerCase().includes(qStr));
         });
       }
+      return { id, ids, a, s, pFrom, pTo, pLabel, saldoAwal, saldoAkhir, totalDeb, totalCrd, periodItems, filtered };
+    }
 
-      const pageSize = 30;
-      const pageCount = mutFilter.page || 1;
-      const visibleItems = filtered.slice(0, pageCount * pageSize);
-      const hasMore = filtered.length > visibleItems.length;
-      const remainingCount = filtered.length - visibleItems.length;
-
-      // Group visible items by date
-      const groups = [];
-      let curGroup = null;
-      for (const item of visibleItems) {
-        if (!curGroup || curGroup.date !== item.date) {
-          curGroup = { date: item.date, items: [], dayIn: 0, dayOut: 0 };
-          groups.push(curGroup);
-        }
-        curGroup.items.push(item);
-        if (item.d > 0) curGroup.dayIn += item.d;
-        else curGroup.dayOut += Math.abs(item.d);
+    function mutItemMeta(x, item, a, ids) {
+      const isTf = x.type === 'tf';
+      let tpLabel = '', tpCls = '', detail = '';
+      if (x.type === 'in') {
+        tpLabel = 'Revenue'; tpCls = 'in';
+        detail = (x.items || []).map(i => path(i.cat)).filter(Boolean).join(', ');
+      } else if (x.type === 'out' && (x.mv || []).some(m => ids.has(m.to)) && !srcOf(x).some(r => ids.has(r.acc))) {
+        tpLabel = a.kind === 'L' ? 'Bayar Utang' : 'Transfer Masuk'; tpCls = 'tf-in';
+        detail = 'Dari ' + srcOf(x).map(r => path(r.acc)).join(' + ');
+      } else if (x.type === 'out') {
+        const lg = legsOf(x); let ea = 0, ma = 0;
+        lg.forEach(g => g.from.forEach(f => { if (ids.has(f.acc)) { if (g.k == 'exp') ea += f.amt; else ma += f.amt } }));
+        tpLabel = ea && ma ? 'Expense + Pindah' : ea || !(x.mv || []).length ? 'Expense' : 'Pindah / Bayar';
+        tpCls = 'out';
+        detail = (x.items || []).map(i => path(i.cat)).filter(Boolean).join(', ');
+        if ((x.mv || []).length) detail += (detail ? ' · ' : '') + 'Ke ' + x.mv.map(m => path(m.to)).join(', ');
+        if (srcOf(x).length > 1) detail += (detail ? ' · ' : '') + 'dari ' + srcOf(x).length + ' sumber';
+        if (ea && ma) detail = 'Expense ' + fm(ea) + ' · Pindah/bayar ' + fm(ma) + (detail ? ' · ' + detail : '');
+      } else {
+        if (item.dRaw < 0) { tpLabel = 'Transfer Keluar'; tpCls = 'tf-out'; detail = 'Ke ' + path(x.to) }
+        else { tpLabel = a.kind === 'L' ? 'Bayar Utang' : 'Transfer Masuk'; tpCls = 'tf-in'; detail = 'Dari ' + path(x.acc) }
       }
+      if (ids.size > 1) {
+        const subAccs = eff(x).filter(([k]) => ids.has(k) && k !== a.id).map(([k]) => R.get(k)?.n).filter(Boolean);
+        if (subAccs.length) detail = '[' + [...new Set(subAccs)].join(', ') + '] ' + (detail || '');
+      }
+      const noteText = x.note || (isTf ? tpLabel : detail) || '-';
+      return { tpLabel, tpCls, detail, noteText };
+    }
 
+    function exportMutExcel() {
+      if (!activeMutId) return;
+      const data = computeMutData(activeMutId);
+      if (!data) return;
+      const { a, pLabel, saldoAwal, saldoAkhir, totalDeb, totalCrd, periodItems, ids } = data;
+      const rowsChrono = data.filtered.slice().sort((p, q) => p.x.date.localeCompare(q.x.date) || (p.x.tm || '').localeCompare(q.x.tm || '') || p.x.ts - q.x.ts);
+      const debLbl = a.kind == 'A' ? 'Debit (Masuk)' : 'Debit (Kurang)';
+      const crdLbl = a.kind == 'A' ? 'Kredit (Keluar)' : 'Kredit (Tambah)';
+      const aoa = [
+        ['MUTASI REKENING KORAN / BUKU BESAR'],
+        ['Akun', path(activeMutId), '', 'Jenis', { A: 'Aset', L: 'Liabilitas', Q: 'Ekuitas' }[a.kind] || ''],
+        ['Periode', pLabel, '', 'Diekspor', fmtDate(today())],
+        ['Saldo Awal Periode', saldoAwal, '', 'Saldo Akhir Periode', saldoAkhir],
+        [],
+        ['Tanggal', 'Waktu', 'Jenis', 'Catatan', 'Akun / Kategori / Lawan', 'Deskripsi', 'Tag', 'Biaya Admin', debLbl, crdLbl, 'Saldo', 'Status Close Book'],
+        ['', '', 'Saldo Awal', 'Saldo awal periode', '', '', '', '', '', '', saldoAwal, '']
+      ];
+      for (const item of rowsChrono) {
+        const x = item.x, meta = mutItemMeta(x, item, a, ids), ci = txClosedInfo(x);
+        const tags = (x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []).filter(lv).map(tgn).join(', ');
+        aoa.push([
+          fmtDate(x.date), x.tm || '', meta.tpLabel, meta.noteText, meta.detail, x.desc || '', tags,
+          x.fee || 0, item.deb || 0, item.crd || 0, item.run,
+          ci.locked ? (ci.byPeriod ? 'Closed (Periode)' : 'Closed (Transaksi)') : 'Open'
+        ]);
+      }
+      aoa.push(['', '', 'TOTAL / SALDO AKHIR', '', '', '', '', '', totalDeb, totalCrd, saldoAkhir, '']);
+      const ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [
+        { wch: 14 }, { wch: 8 }, { wch: 16 }, { wch: 24 }, { wch: 30 }, { wch: 26 },
+        { wch: 16 }, { wch: 12 }, { wch: 15 }, { wch: 15 }, { wch: 16 }, { wch: 18 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Mutasi');
+      const safeName = (a.n || 'akun').replace(/[^a-zA-Z0-9_-]+/g, '-').slice(0, 32);
+      XLSX.writeFile(wb, `mutasi-${safeName}-${today()}.xlsx`);
+      toast('Excel mutasi berhasil diekspor');
+    }
+
+    let mutSearchT = null;
+    function renderMut(bodyOnly) {
+      const host = $('#mut-fs');
+      if (!activeMutId || !host) return;
+      const data = computeMutData(activeMutId);
+      if (!data) { closeMut(); return }
+      const { id, ids, a, s, pFrom, pTo, pLabel, saldoAwal, saldoAkhir, totalDeb, totalCrd, periodItems, filtered } = data;
       const kindName = { A: 'Aset', L: 'Liabilitas', Q: 'Ekuitas' }[a.kind] || 'Akun';
       const kindCls = 'kind-' + a.kind;
+      const debTitle = a.kind === 'A' ? 'Debit (Masuk)' : 'Debit (Bayar/Kurang)';
+      const crdTitle = a.kind === 'A' ? 'Kredit (Keluar)' : 'Kredit (Tambah)';
 
-      activeMutModal.innerHTML = `
-        <div class="mut-hdr">
-          <div class="mut-title-wrap">
-            <span class="mut-badge-kind ${kindCls}">${kindName}</span>
-            <h3 class="mut-acc-title">${e(path(id))}</h3>
+      if (!bodyOnly) {
+        host.innerHTML = `
+          <div class="mut-fs-top">
+            <div class="mut-fs-left">
+              <button class="sm" id="mut-back" style="display:inline-flex;align-items:center;gap:5px">← Neraca</button>
+              <span class="mut-badge-kind ${kindCls}">${kindName}</span>
+              <h3 class="mut-acc-title">${e(path(id))}</h3>
+            </div>
+            <div class="mut-fs-actions">
+              <button class="sm" id="btn-mut-xls" style="display:inline-flex;align-items:center;gap:5px">${ic('down')} Export Excel</button>
+              ${can() ? `<button class="sm" id="btn-mut-cb">🔒 Closing Book</button>` : ''}
+              ${can() ? `<button class="pri sm" id="btn-mut-add" style="display:inline-flex;align-items:center;gap:5px">${ic('plus')} Catat Transaksi</button>` : ''}
+            </div>
           </div>
-          <div class="mut-hdr-actions">
-            ${can() ? `<button class="pri sm" id="btn-mut-add" style="display:inline-flex;align-items:center;gap:6px">${ic('plus')} Catat Transaksi</button>` : ''}
-            <button class="ico" id="mut-cx" title="Tutup">${ic('x')}</button>
+
+          <div class="mut-ctrls">
+            <div class="mut-pills-row">
+              ${[
+                ['month', 'Bulan Ini'],
+                ['last_month', 'Bulan Lalu'],
+                ['30d', '30 Hari'],
+                ['year', 'Tahun Ini'],
+                ['all', 'Semua'],
+                ['custom', 'Pilih Tanggal 📅']
+              ].map(([pk, pl]) => `<button type="button" class="mut-pill ${mutFilter.period === pk ? 'on' : ''}" data-p="${pk}">${pl}</button>`).join('')}
+            </div>
+            ${mutFilter.period === 'custom' ? `
+            <div class="mut-custom-date-row">
+              <label>Dari: <input type="date" id="mut-d-from" value="${mutFilter.from || (pFrom || today())}"></label>
+              <label>Sampai: <input type="date" id="mut-d-to" value="${mutFilter.to || (pTo || today())}"></label>
+              <button class="pri sm" id="btn-mut-apply-date">Terapkan</button>
+            </div>` : ''}
+            <div class="mut-filter-row">
+              <div class="mut-search-wrap">
+                <span class="mut-search-ico">${ic('search')}</span>
+                <input type="text" id="mut-search" placeholder="Cari catatan, kategori, akun, keterangan, jumlah..." value="${e(mutFilter.q)}" autocomplete="off">
+                ${mutFilter.q ? `<button type="button" class="ico sm" id="mut-clear-q">${ic('x')}</button>` : ''}
+              </div>
+              <div class="mut-type-tabs">
+                <button class="mut-type-btn ${!mutFilter.type ? 'on' : ''}" data-t="">Semua</button>
+                <button class="mut-type-btn ${mutFilter.type === 'in' ? 'on' : ''}" data-t="in" style="color:var(--in)">Debit</button>
+                <button class="mut-type-btn ${mutFilter.type === 'out' ? 'on' : ''}" data-t="out" style="color:var(--out)">Kredit</button>
+                <button class="mut-type-btn" id="mut-sort-btn" title="Ubah urutan tanggal">${mutFilter.sort === 'asc' ? '↑ Terlama' : '↓ Terbaru'}</button>
+              </div>
+            </div>
           </div>
-        </div>
+
+          <div id="mut-body"></div>
+        `;
+
+        host.querySelector('#mut-back').onclick = closeMut;
+        host.querySelector('#btn-mut-xls').onclick = exportMutExcel;
+        const bCb = host.querySelector('#btn-mut-cb'); if (bCb) bCb.onclick = () => closeBookModal(id);
+        const bAdd = host.querySelector('#btn-mut-add'); if (bAdd) bAdd.onclick = () => txForm({ acc: id, type: a.kind == 'L' ? 'tf' : 'out' });
+
+        host.querySelectorAll('.mut-pill').forEach(btn => btn.onclick = () => { mutFilter.period = btn.dataset.p; mutFilter.page = 1; renderMut(false) });
+        const applyDateBtn = host.querySelector('#btn-mut-apply-date');
+        if (applyDateBtn) applyDateBtn.onclick = () => {
+          const dFrom = host.querySelector('#mut-d-from'), dTo = host.querySelector('#mut-d-to');
+          if (dFrom && dTo) { mutFilter.from = dFrom.value; mutFilter.to = dTo.value; mutFilter.page = 1; renderMut(false) }
+        };
+        const sInp = host.querySelector('#mut-search');
+        if (sInp) sInp.oninput = () => {
+          mutFilter.q = sInp.value; mutFilter.page = 1;
+          clearTimeout(mutSearchT);
+          mutSearchT = setTimeout(() => renderMut(true), 90);
+        };
+        const clearQ = host.querySelector('#mut-clear-q');
+        if (clearQ) clearQ.onclick = () => { mutFilter.q = ''; mutFilter.page = 1; renderMut(false) };
+        host.querySelectorAll('.mut-type-btn[data-t]').forEach(btn => btn.onclick = () => {
+          mutFilter.type = btn.dataset.t; mutFilter.page = 1;
+          host.querySelectorAll('.mut-type-btn[data-t]').forEach(x => x.classList.toggle('on', x === btn));
+          renderMut(true)
+        });
+        const sortBtn = host.querySelector('#mut-sort-btn');
+        if (sortBtn) sortBtn.onclick = () => {
+          mutFilter.sort = mutFilter.sort === 'asc' ? 'desc' : 'asc';
+          sortBtn.textContent = mutFilter.sort === 'asc' ? '↑ Terlama' : '↓ Terbaru';
+          mutFilter.page = 1;
+          renderMut(true)
+        };
+      }
+
+      const body = host.querySelector('#mut-body');
+      if (!body) return;
+      const pageSize = 50;
+      const visibleItems = filtered.slice(0, (mutFilter.page || 1) * pageSize);
+      const hasMore = filtered.length > visibleItems.length;
+      const remainingCount = filtered.length - visibleItems.length;
+      const accScopeRules = cbRules().filter(r => r && r.closed && (!r.acc || new Set(desc('acc', r.acc)).has(id) || ids.has(r.acc)));
+      const closedCount = periodItems.filter(it => txClosedInfo(it.x).locked).length;
+
+      const openSumRow = `<tr class="mut-tr sum-row"><td class=chk></td><td class=dt>${pFrom ? fmtDate(pFrom) : 'Awal'}</td><td class=desc-cell><b>Saldo Awal Periode</b><br><small class=mut>${e(pLabel)}</small></td><td class="num deb"></td><td class="num crd"></td><td class="num sal">${fmn(saldoAwal)}</td></tr>`;
+      const closeSumRow = `<tr class="mut-tr sum-row"><td class=chk></td><td class=dt>${pTo ? fmtDate(pTo) : 'Akhir'}</td><td class=desc-cell><b>Total & Saldo Akhir Periode</b><br><small class=mut>${periodItems.length} mutasi</small></td><td class="num deb">${totalDeb ? fm(totalDeb) : '—'}</td><td class="num crd">${totalCrd ? fm(totalCrd) : '—'}</td><td class="num sal">${fmn(saldoAkhir)}</td></tr>`;
+
+      body.innerHTML = `
+        ${accScopeRules.length ? `<div class=cb-banner><span>🔒 <b>Closing Book Aktif:</b> ${accScopeRules.map(r => `<b>${e(cbRuleLabel(r))}</b>${r.note ? ' (' + e(r.note) + ')' : ''}`).join(' · ')}</span>${can() ? '<button class=sm id=btn-mut-cb2>Kelola / Open Book</button>' : ''}</div>` : ''}
 
         <div class="mut-stats-grid">
           <div class="mut-stat-card mut-stat-main">
             <div class="mut-stat-lbl">Saldo Saat Ini</div>
             <div class="mut-stat-val">${fmn(bal(id) * s)}</div>
-            <div class="mut-stat-sub">Real-time per hari ini</div>
+            <div class="mut-stat-sub">Real-time · ${closedCount} transaksi closed</div>
           </div>
           <div class="mut-stat-card">
             <div class="mut-stat-lbl">Saldo Awal</div>
@@ -3644,262 +4064,100 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
             <div class="mut-stat-sub">${pFrom ? fmtDate(pFrom) : 'Awal data'}</div>
           </div>
           <div class="mut-stat-card">
-            <div class="mut-stat-lbl" style="color:var(--in)">Total Masuk</div>
-            <div class="mut-stat-val" style="color:var(--in)">+${fm(totalIn)}</div>
-            <div class="mut-stat-sub">${periodItems.filter(i => i.d > 0).length} transaksi</div>
+            <div class="mut-stat-lbl" style="color:var(--in)">${debTitle}</div>
+            <div class="mut-stat-val" style="color:var(--in)">${fm(totalDeb)}</div>
+            <div class="mut-stat-sub">${periodItems.filter(i => i.deb > 0).length} transaksi</div>
           </div>
           <div class="mut-stat-card">
-            <div class="mut-stat-lbl" style="color:var(--out)">Total Keluar</div>
-            <div class="mut-stat-val" style="color:var(--out)">-${fm(totalOut)}</div>
-            <div class="mut-stat-sub">${periodItems.filter(i => i.d < 0).length} transaksi</div>
+            <div class="mut-stat-lbl" style="color:var(--out)">${crdTitle}</div>
+            <div class="mut-stat-val" style="color:var(--out)">${fm(totalCrd)}</div>
+            <div class="mut-stat-sub">${periodItems.filter(i => i.crd > 0).length} transaksi</div>
           </div>
           <div class="mut-stat-card">
             <div class="mut-stat-lbl">Saldo Akhir</div>
             <div class="mut-stat-val">${fmn(saldoAkhir)}</div>
-            <div class="mut-stat-sub">Selisih: <b style="color:${netChange >= 0 ? 'var(--in)' : 'var(--out)'}">${netChange >= 0 ? '+' : ''}${fm(netChange)}</b></div>
+            <div class="mut-stat-sub">${filtered.length} baris ditampilkan</div>
           </div>
         </div>
 
-        <div class="mut-ctrls">
-          <div class="mut-pills-row">
-            ${[
-              ['month', 'Bulan Ini'],
-              ['last_month', 'Bulan Lalu'],
-              ['30d', '30 Hari'],
-              ['year', 'Tahun Ini'],
-              ['all', 'Semua'],
-              ['custom', 'Pilih Tanggal 📅']
-            ].map(([pk, pl]) => `<button type="button" class="mut-pill ${mutFilter.period === pk ? 'on' : ''}" data-p="${pk}">${pl}</button>`).join('')}
-          </div>
-          ${mutFilter.period === 'custom' ? `
-          <div class="mut-custom-date-row">
-            <label>Dari: <input type="date" id="mut-d-from" value="${mutFilter.from || (pFrom || today())}"></label>
-            <label>Sampai: <input type="date" id="mut-d-to" value="${mutFilter.to || (pTo || today())}"></label>
-            <button class="pri sm" id="btn-mut-apply-date">Terapkan</button>
-          </div>` : ''}
-          <div class="mut-filter-row">
-            <div class="mut-search-wrap">
-              <span class="mut-search-ico">${ic('search')}</span>
-              <input type="text" id="mut-search" placeholder="Cari catatan, kategori, keterangan, jumlah..." value="${e(mutFilter.q)}" autocomplete="off">
-              ${mutFilter.q ? `<button type="button" class="ico sm" id="mut-clear-q">${ic('x')}</button>` : ''}
-            </div>
-            <div class="mut-type-tabs">
-              <button class="mut-type-btn ${!mutFilter.type ? 'on' : ''}" data-t="">Semua (${filtered.length})</button>
-              <button class="mut-type-btn ${mutFilter.type === 'in' ? 'on' : ''}" data-t="in" style="color:var(--in)">Masuk</button>
-              <button class="mut-type-btn ${mutFilter.type === 'out' ? 'on' : ''}" data-t="out" style="color:var(--out)">Keluar</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="mut-list-wrap">
-          ${groups.length ? groups.map(g => {
-            const dt = new Date(g.date + 'T00:00');
-            const dayNum = String(dt.getDate()).padStart(2, '0');
-            const dayName = DW[dt.getDay()] || '';
-            const myStr = (MN[dt.getMonth()] || '') + ' ' + dt.getFullYear();
-
-            return `
-              <div class="mut-date-group">
-                <div class="mut-date-header">
-                  <div class="mut-date-badge">
-                    <span class="mut-date-day">${dayNum}</span>
-                    <div class="mut-date-meta">
-                      <b class="mut-date-dayname">${dayName}</b>
-                      <small class="mut-date-my">${myStr}</small>
-                    </div>
-                  </div>
-                  <div class="mut-date-totals">
-                    ${g.dayIn ? `<span class="mut-day-in">+${fm(g.dayIn)}</span>` : ''}
-                    ${g.dayOut ? `<span class="mut-day-out">-${fm(g.dayOut)}</span>` : ''}
-                  </div>
-                </div>
-                <div>
-                  ${g.items.map(({ x, d, run }) => {
-                    const isTf = x.type === 'tf';
-                    let tpLabel = '', tpCls = '', detail = '', dCol = 'var(--out)', sign = '-';
-                    let tpIcon = ic('up');
-
-                    if (x.type === 'in') {
-                      tpLabel = 'Revenue';
-                      tpCls = 'in';
-                      detail = (x.items || []).map(i => path(i.cat)).filter(Boolean).join(', ');
-                      dCol = 'var(--in)';
-                      sign = '+';
-                      tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
-                    } else if (x.type === 'out' && (x.mv || []).some(m => ids.has(m.to)) && !srcOf(x).some(r => ids.has(r.acc))) {
-                      tpLabel = a.kind === 'L' ? 'Bayar Utang' : 'Transfer Masuk';
-                      tpCls = 'tf-in';
-                      detail = 'Dari ' + srcOf(x).map(r => path(r.acc)).join(' + ');
-                      dCol = '#0e9f8e';
-                      sign = d > 0 ? '+' : '-';
-                      tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
-                    } else if (x.type === 'out') {
-                      const lg = legsOf(x); let ea = 0, ma = 0; lg.forEach(g => g.from.forEach(f => { if (ids.has(f.acc)) { if (g.k == 'exp') ea += f.amt; else ma += f.amt } })); tpLabel = ea && ma ? 'Expense + Pindah' : ea || !(x.mv || []).length ? 'Expense' : 'Pindah / Bayar';
-                      tpCls = 'out';
-                      detail = (x.items || []).map(i => path(i.cat)).filter(Boolean).join(', ');
-                      if ((x.mv || []).length) detail += (detail ? ' · ' : '') + 'Ke ' + x.mv.map(m => path(m.to)).join(', ');
-                      if (srcOf(x).length > 1) detail += (detail ? ' · ' : '') + 'dari ' + srcOf(x).length + ' sumber'; if (ea && ma) detail = 'Expense ' + fm(ea) + ' · Pindah/bayar ' + fm(ma) + ' · ' + detail;
-                      dCol = 'var(--out)';
-                      sign = '-';
-                      tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>`;
-                    } else {
-                      if (d < 0) {
-                        tpLabel = 'Transfer Keluar';
-                        tpCls = 'tf-out';
-                        detail = 'Ke ' + path(x.to);
-                        dCol = '#e07b39';
-                        sign = '-';
-                        tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
-                      } else {
-                        tpLabel = 'Transfer Masuk';
-                        tpCls = 'tf-in';
-                        detail = 'Dari ' + path(x.acc);
-                        dCol = '#0e9f8e';
-                        sign = '+';
-                        tpIcon = `<svg class=ic viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2.5 stroke-linecap=round stroke-linejoin=round><path d="M19 12H5M12 19l-7-7 7-7"/></svg>`;
-                      }
-                    }
-
-                    const noteText = x.note || (isTf ? tpLabel : detail) || '-';
-                    const tagsHtml = (x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []).filter(lv).map(tgChip).join('');
-
-                    return `
-                      <div class="mut-row ${tpCls}" ${can() ? `onclick="ed('${x.id}')"` : ''} title="${can() ? 'Klik untuk melihat / mengedit transaksi' : ''}">
-                        <div class="mut-type-icon ${tpCls}">
-                          ${tpIcon}
-                        </div>
-                        <div class="mut-row-main">
-                          <div class="mut-row-top">
-                            <span class="mut-tp-tag ${tpCls}">${tpLabel}</span>
-                            <b class="mut-row-note">${e(noteText)}</b>
-                          </div>
-                          <div class="mut-row-sub">
-                            ${detail ? `<span class="mut-detail">${e(detail)}</span>` : ''}
-                            ${tagsHtml}
-                            ${x.desc ? `<span class="mut-desc">${e(x.desc)}</span>` : ''}
-                            ${x.fee ? `<span class="mut-fee-badge">adm ${fm(x.fee)}</span>` : ''}
-                          </div>
-                        </div>
-                        <div class="mut-row-right">
-                          <div class="mut-row-amt" style="color:${dCol}">${sign}${fm(Math.abs(d))}</div>
-                          <div class="mut-bal-pill" title="Saldo setelah mutasi ini"><small>Saldo</small><b>${fmn(run)}</b></div>
-                        </div>
+        ${visibleItems.length ? `
+        <div class="mut-tbl-card">
+          <table class="mut-tbl">
+            <thead>
+              <tr>
+                <th class="chk" title="Checklist Close Book per transaksi">🔒</th>
+                <th>Tanggal</th>
+                <th>Deskripsi + Akun + dll.</th>
+                <th class="num">${debTitle}</th>
+                <th class="num">${crdTitle}</th>
+                <th class="num">Saldo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${mutFilter.sort === 'asc' ? openSumRow : ''}
+              ${visibleItems.map(item => {
+                const { x, deb, crd, run } = item;
+                const meta = mutItemMeta(x, item, a, ids);
+                const ci = txClosedInfo(x);
+                const tagsHtml = (x.items || []).concat(x.feeItems || []).flatMap(i => i.tags || []).filter(lv).map(tgChip).join('');
+                const ckDisabled = !can() || !!ci.byPeriod;
+                const ckTitle = ci.byPeriod ? 'Terkunci oleh Close Book periode (' + cbRuleLabel(ci.byPeriod) + ')' : (ci.byTx ? 'Centang aktif: Close Book transaksi ini (klik untuk Open)' : 'Centang untuk Close Book transaksi ini');
+                return `
+                  <tr class="mut-tr ${ci.locked ? 'closed' : ''}" ${can() ? `onclick="ed('${x.id}')"` : ''}>
+                    <td class="chk" onclick="event.stopPropagation()">
+                      <input type="checkbox" class="mut-cb-ck" ${ci.locked ? 'checked' : ''} ${ckDisabled ? 'disabled' : ''} title="${e(ckTitle)}" onchange="toggleTxClose('${x.id}', this.checked)">
+                    </td>
+                    <td class="dt">${fmtDate(x.date)}${x.tm ? `<small class=mut>${e(x.tm)}</small>` : ''}</td>
+                    <td class="desc-cell">
+                      <div class="mut-row-top">
+                        <span class="mut-tp-tag ${meta.tpCls}">${meta.tpLabel}</span>
+                        ${ci.locked ? `<span class="cb-pill${ci.byTx ? ' tx' : ''}">🔒 ${ci.byPeriod ? 'Closed Periode' : 'Closed'}</span>` : ''}
+                        <b style="overflow-wrap:anywhere">${e(meta.noteText)}</b>
                       </div>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }).join('') : `
-            <div class="mut-empty-state">
-              <div style="font-size:36px;margin-bottom:8px">📜</div>
-              <h4 style="margin:0 0 6px">Tidak ada mutasi</h4>
-              <p class="mut" style="margin:0 0 12px;font-size:13px">Tidak ada transaksi pada periode <b>${e(pLabel)}</b>${mutFilter.q ? ' yang cocok dengan pencarian' : ''}.</p>
-              ${can() ? `<button class="pri sm" id="btn-mut-empty-add" style="display:inline-flex;align-items:center;gap:6px">${ic('plus')} Catat Transaksi Baru</button>` : ''}
-            </div>
-          `}
-          ${hasMore ? `
-            <div style="text-align:center;padding:10px 0 16px">
-              <button class="mut-load-more" id="btn-mut-more">Tampilkan 30 Mutasi Berikutnya (${remainingCount} tersisa)</button>
-            </div>
-          ` : ''}
+                      <div class="mut-row-sub">
+                        ${meta.detail ? `<span class="mut-detail">${e(meta.detail)}</span>` : ''}
+                        ${tagsHtml}
+                        ${x.desc ? `<span class="mut-desc">${e(x.desc)}</span>` : ''}
+                        ${x.fee ? `<span class="mut-fee-badge">adm ${fm(x.fee)}</span>` : ''}
+                      </div>
+                    </td>
+                    <td class="num deb">${deb ? `<span class="mut-mob-lbl">${debTitle}</span>+${fm(deb)}` : `<span class="mut-mob-lbl">${debTitle}</span><span class=mut>—</span>`}</td>
+                    <td class="num crd">${crd ? `<span class="mut-mob-lbl">${crdTitle}</span>-${fm(crd)}` : `<span class="mut-mob-lbl">${crdTitle}</span><span class=mut>—</span>`}</td>
+                    <td class="num sal"><span class="mut-mob-lbl">Saldo</span>${fmn(run)}</td>
+                  </tr>
+                `;
+              }).join('')}
+              ${mutFilter.sort === 'asc' ? closeSumRow : ''}
+            </tbody>
+          </table>
         </div>
+        ` : `
+        <div class="mut-empty-state">
+          <div style="font-size:36px;margin-bottom:8px">📜</div>
+          <h4 style="margin:0 0 6px">Tidak ada mutasi</h4>
+          <p class="mut" style="margin:0 0 12px;font-size:13px">Tidak ada transaksi pada periode <b>${e(pLabel)}</b>${mutFilter.q ? ' yang cocok dengan pencarian' : ''}.</p>
+          ${can() ? `<button class="pri sm" id="btn-mut-empty-add" style="display:inline-flex;align-items:center;gap:6px">${ic('plus')} Catat Transaksi Baru</button>` : ''}
+        </div>
+        `}
+        ${hasMore ? `<div style="text-align:center;padding:8px 0 16px"><button class="mut-load-more" id="btn-mut-more">Tampilkan ${Math.min(50, remainingCount)} Mutasi Berikutnya (${remainingCount} tersisa)</button></div>` : ''}
       `;
 
-      // Event bindings
-      const cx = activeMutModal.querySelector('#mut-cx');
-      if (cx) cx.onclick = activeMutModal.close;
-
-      const bAdd = activeMutModal.querySelector('#btn-mut-add');
-      if (bAdd) bAdd.onclick = () => txForm({ acc: id, type: a.kind == 'L' ? 'tf' : 'out' });
-
-      const bEmptyAdd = activeMutModal.querySelector('#btn-mut-empty-add');
-      if (bEmptyAdd) bEmptyAdd.onclick = () => txForm({ acc: id, type: a.kind == 'L' ? 'tf' : 'out' });
-
-      activeMutModal.querySelectorAll('.mut-pill').forEach(btn => {
-        btn.onclick = () => {
-          mutFilter.period = btn.dataset.p;
-          mutFilter.page = 1;
-          renderMut();
-        };
-      });
-
-      const applyDateBtn = activeMutModal.querySelector('#btn-mut-apply-date');
-      if (applyDateBtn) {
-        applyDateBtn.onclick = () => {
-          const dFrom = activeMutModal.querySelector('#mut-d-from');
-          const dTo = activeMutModal.querySelector('#mut-d-to');
-          if (dFrom && dTo) {
-            mutFilter.from = dFrom.value;
-            mutFilter.to = dTo.value;
-            mutFilter.page = 1;
-            renderMut();
-          }
-        };
-      }
-
-      const sInp = activeMutModal.querySelector('#mut-search');
-      if (sInp) {
-        sInp.oninput = () => {
-          mutFilter.q = sInp.value;
-          mutFilter.page = 1;
-          renderMut();
-          const freshInp = activeMutModal.querySelector('#mut-search');
-          if (freshInp) {
-            freshInp.focus();
-            freshInp.setSelectionRange(freshInp.value.length, freshInp.value.length);
-          }
-        };
-      }
-
-      const clearQ = activeMutModal.querySelector('#mut-clear-q');
-      if (clearQ) {
-        clearQ.onclick = () => {
-          mutFilter.q = '';
-          mutFilter.page = 1;
-          renderMut();
-        };
-      }
-
-      activeMutModal.querySelectorAll('.mut-type-btn').forEach(btn => {
-        btn.onclick = () => {
-          mutFilter.type = btn.dataset.t;
-          mutFilter.page = 1;
-          renderMut();
-        };
-      });
-
-      const bMore = activeMutModal.querySelector('#btn-mut-more');
-      if (bMore) {
-        bMore.onclick = () => {
-          mutFilter.page++;
-          renderMut();
-        };
-      }
+      const bCb2 = body.querySelector('#btn-mut-cb2'); if (bCb2) bCb2.onclick = () => closeBookModal(id);
+      const bEmptyAdd = body.querySelector('#btn-mut-empty-add'); if (bEmptyAdd) bEmptyAdd.onclick = () => txForm({ acc: id, type: a.kind == 'L' ? 'tf' : 'out' });
+      const bMore = body.querySelector('#btn-mut-more'); if (bMore) bMore.onclick = () => { mutFilter.page++; renderMut(true) };
     }
 
     function mut(id) {
       if (activeMutId !== id) {
-        mutFilter = { period: 'month', from: '', to: '', q: '', type: '', page: 1 };
+        mutFilter = { period: 'month', from: '', to: '', q: '', type: '', sort: 'asc', page: 1 };
       }
       activeMutId = id;
-      if (!activeMutModal) {
-        activeMutModal = modal(1);
-        const m = activeMutModal, d = m.parentElement, origClose = m.close;
-        m.close = () => {
-          activeMutId = null;
-          activeMutModal = null;
-          origClose();
-        };
-        d.onclick = ev => {
-          if (ev.target == d && d._s) {
-            activeMutId = null;
-            activeMutModal = null;
-            d.remove();
-          }
-        };
-      }
-      renderMut();
+      render();
+      scrollTo(0, 0);
+    }
+    function closeMut() {
+      activeMutId = null;
+      render();
     }
     // ---------- Pengaturan ----------
     const sp = async (k, v) => { await save({ ...(R.get('pref') || { id: 'pref', t: 'pref' }), [k]: v }); toast('Tersimpan') }, opt = (l, s) => l.map(([v, n]) => `<option value="${v}" ${v == s ? 'selected' : ''}>${n}</option>`).join(''), rol = s => opt(['admin', 'editor', 'viewer'].map(r => [r, r]), s);
@@ -3969,12 +4227,12 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         impMode('Import JSON', a.length + ' data ditemukan di file.', async m => {
           const ids = new Set(a.map(x => x.id)), list = []; let skip = 0; if (m == 'rep') for (const x of wipeData()) if (!ids.has(x.id)) list.push(x);
           for (const x of a) { if (!x.id || !x.t) continue; const old = R.get(x.id); if (old && m == 'add') { skip++; continue } const { base, rev, ...c } = x, n = { ...(old || {}), ...c }; delete n.del; if (x.del) n.del = 1; if (!old) n.nw = 1; list.push(n) }
-          const now = Date.now(); list.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) }); await tx('r', 'readwrite', o => { list.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor JSON (' + (m == 'rep' ? 'ganti semua' : 'tambah / gabung') + '): ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : '') }); toast('Impor JSON selesai: ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : ''))
+          const now = Date.now(); list.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) }); invIdx(); await tx('r', 'readwrite', o => { list.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor JSON (' + (m == 'rep' ? 'ganti semua' : 'tambah / gabung') + '): ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : '') }); toast('Impor JSON selesai: ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : ''))
         })
       }; r.readAsText(f)
     }
 
-    function wipeData() { const o = []; for (const x of R.values()) if (!x.del && ['acc', 'cat', 'tx', 'bud', 'pos', 'mov', 'tag', 'rt'].includes(x.t)) { x.del = 1; o.push(x) } return o }
+    function wipeData() { const o = []; for (const x of R.values()) if (!x.del && ['acc', 'cat', 'tx', 'bud', 'pos', 'mov', 'tag', 'rt', 'cb'].includes(x.t)) { x.del = 1; o.push(x) } return o }
     const modeH = () => `<label class=opt><input type=radio name=im value=add checked style="width:auto"><span><b>Tambah / gabungkan</b><small>Data yang sudah ada tidak diubah atau dihapus. Data yang sama dilewati.</small></span></label><label class=opt><input type=radio name=im value=rep style="width:auto" ${adm() ? '' : 'disabled'}><span><b>Ganti semua</b><small>Hapus akun, kategori, transaksi, dan anggaran sekarang, lalu isi dari file. ${adm() ? '' : '(khusus admin)'}</small></span></label>`;
     function impMode(title, info, go) { const Mo = modal(); Mo.innerHTML = `<h3>${title}</h3><p class=mut>${info}</p>${modeH()}<div class=row><button class=pri id=go>Lanjut</button><button id=cc>Batal</button></div>`; Mo.querySelector('#cc').onclick = Mo.close; Mo.querySelector('#go').onclick = () => { const m = Mo.querySelector('input[name=im]:checked').value; if (m == 'rep' && !confirm('Hapus SEMUA akun, kategori, transaksi, dan anggaran yang ada sekarang, lalu ganti dengan isi file? Perubahan ini tersinkron ke semua anggota.')) return; Mo.close(); go(m) } }
     const userTheme = () => +(localStorage['th_' + user.uid] || (R.get('pref') || {}).theme || 4);
@@ -4050,15 +4308,18 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const ensure = (t, kind, chain, flat) => { const f = fnd(t, kind, chain, flat); if (f) return f; let p = '', n = null; for (const nm of chain) { n = L(t).find(x => (x.p || '') == p && x.kind == kind && KEY(x.n) == KEY(nm)); if (!n) { n = { id: nid(), t, kind, n: CLN(nm), p, nw: 1 }; if (t == 'acc') n.open = 0; made.push(n); R.set(n.id, n) } p = n.id } return n }, AM = new Map(), CM = new Map();
       for (const [k, a] of P.acc) { const n = ensure('acc', a.kind, accChain(a), P.mm && !a.par); if (made.includes(n) && a.open) n.open = a.open * sg(a.kind); AM.set(k, n.id) }
       for (const [k, c] of P.cat) CM.set(k, ensure('cat', c.kind, c.chain, 0).id);
-      const txs = [], buds = [], tgsN = [], tmap = new Map(L('tag').map(t => [KEY(t.n), t.id])), TM = n => { const k = KEY(n); if (!tmap.has(k)) { const o = { id: nid(), t: 'tag', n: CLN(n), nw: 1 }; tgsN.push(o); R.set(o.id, o); tmap.set(k, o.id) } return tmap.get(k) }; let skip = 0; for (const x of P.tx) {
-        const old = R.get(x.id); if (old && mode != 'rep') { skip++; continue } let o = { id: x.id, t: 'tx', type: x.type, date: x.date, tm: x.tm || '', acc: AM.get(x.a), note: x.note || '', desc: x.desc || '' };
-        if (x.type == 'tf') { o.to = AM.get(x.to); o.amt = x.amt; o.items = []; o.feeItems = (x.feeItems || []).filter(i => i.v).map(i => ({ cat: CM.get(i.c) || '', amt: i.v })); o.fee = o.feeItems.reduce((s, i) => s + i.amt, 0) } else { o.items = x.items.map(i => ({ cat: CM.get(i.c) || '', amt: i.v, ...(i.tags && i.tags.length ? { tags: i.tags.map(n => TM(n)) } : {}) })); o.amt = x.amt } if (old) { o = { ...old, ...o }; delete o.del } else o.nw = 1; txs.push(o); R.set(o.id, o)
+      const txs = [], buds = [], tgsN = [], tmap = new Map(L('tag').map(t => [KEY(t.n), t.id])), TM = n => { const k = KEY(n); if (!tmap.has(k)) { const o = { id: nid(), t: 'tag', n: CLN(n), nw: 1 }; tgsN.push(o); R.set(o.id, o); tmap.set(k, o.id) } return tmap.get(k) }; let skip = 0, skipCb = 0; for (const x of P.tx) {
+        const old = R.get(x.id); if (old && mode != 'rep') { skip++; continue }
+        let o = { id: x.id, t: 'tx', type: x.type, date: x.date, tm: x.tm || '', acc: AM.get(x.a), note: x.note || '', desc: x.desc || '' };
+        if (x.type == 'tf') { o.to = AM.get(x.to); o.amt = x.amt; o.items = []; o.feeItems = (x.feeItems || []).filter(i => i.v).map(i => ({ cat: CM.get(i.c) || '', amt: i.v })); o.fee = o.feeItems.reduce((s, i) => s + i.amt, 0) } else { o.items = x.items.map(i => ({ cat: CM.get(i.c) || '', amt: i.v, ...(i.tags && i.tags.length ? { tags: i.tags.map(n => TM(n)) } : {}) })); o.amt = x.amt }
+        if (mode != 'rep' && dateClosedRule(o.date, accsOf(o))) { skipCb++; continue }
+        if (old) { o = { ...old, ...o }; delete o.del } else o.nw = 1; txs.push(o); R.set(o.id, o)
       }
       for (const b of P.bud) { const cat = CM.get(b.c); if (cat && !L('bud').some(z => z.cat == cat) && !buds.some(z => z.cat == cat)) { const o = { id: nid(), t: 'bud', cat, amt: b.v, nw: 1 }; buds.push(o); R.set(o.id, o) } }
       if (auto) for (const n of made) if (n.t == 'acc' && n.kind == 'A' && !n.open && !L('acc').some(x => x.p == n.id)) { const b = bal(n.id); if (b < 0) n.open = -b }
       const poss = []; for (const q of P.pos || []) { if (L('pos').some(z => KEY(z.n) == KEY(q.n) && z.kind == q.kind)) continue; const refs = q.refs.map(ch => q.kind == 'tabung' ? fnd('acc', 'A', ch, 0) : fnd('cat', 'E', ch, 0)).filter(Boolean).map(x => x.id), o = { id: nid(), t: 'pos', n: q.n, grp: q.grp, kind: q.kind, cats: q.kind == 'beban' ? refs : [], accs: q.kind == 'tabung' ? refs : [], amt: q.amt, rec: q.rec, from: q.from || '', to: q.to || '', carry: q.carry, ord: Date.now() + poss.length, nw: 1 }; poss.push(o); R.set(o.id, o) }
       const all = [...wiped, ...made, ...tgsN, ...txs, ...buds, ...poss], now = Date.now(); all.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) });
-      await tx('r', 'readwrite', o => { all.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor Excel: ' + txs.length + ' transaksi, ' + made.filter(x => x.t == 'acc').length + ' akun & ' + made.filter(x => x.t == 'cat').length + ' kategori baru' + (wiped.length ? ' (mode ganti semua: ' + wiped.length + ' data lama dihapus)' : '') + (skip ? ', ' + skip + ' dilewati' : '') }); toast(`Impor selesai: ${txs.length} transaksi${wiped.length ? ' (menggantikan ' + wiped.length + ' data lama)' : ''}, ${made.filter(x => x.t == 'acc').length} akun & ${made.filter(x => x.t == 'cat').length} kategori baru${skip ? ', ' + skip + ' sudah ada (dilewati)' : ''}`)
+      invIdx(); await tx('r', 'readwrite', o => { all.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor Excel: ' + txs.length + ' transaksi, ' + made.filter(x => x.t == 'acc').length + ' akun & ' + made.filter(x => x.t == 'cat').length + ' kategori baru' + (wiped.length ? ' (mode ganti semua: ' + wiped.length + ' data lama dihapus)' : '') + (skip ? ', ' + skip + ' dilewati' : '') + (skipCb ? ', ' + skipCb + ' dilewati (Close Book)' : '') }); toast(`Impor selesai: ${txs.length} transaksi${wiped.length ? ' (menggantikan ' + wiped.length + ' data lama)' : ''}, ${made.filter(x => x.t == 'acc').length} akun & ${made.filter(x => x.t == 'cat').length} kategori baru${skip ? ', ' + skip + ' sudah ada (dilewati)' : ''}${skipCb ? ', ' + skipCb + ' dilewati krn Close Book' : ''}`)
     }
     // ---------- Belanja ----------
     const BELANJA_URL = 'https://ryantrisyardi-glitch.github.io/BelanjaApp/'; let BEL = new Map(), BELCAT = [], unsubB;
@@ -4067,11 +4328,13 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     function belPost(d, quiet, srcs) {
       const it = belItems(d), old = R.get('bl_' + d.id), live = old && !old.del, acc = srcs && srcs.length ? srcs[0].acc : live ? old.acc : '';
       if (!acc || !lv(acc)) return quiet || toast('Pilih sumber dana dulu'); if (!it) return quiet || toast('Atur kategori pengeluaran dulu');
+      if (live && txClosedInfo(old).locked) return quiet ? 0 : toast('Transaksi belanja ini sudah di-Close Book');
       const T = it.reduce((s, i) => s + i.amt, 0), o = { ...(old || {}) }; delete o.del; delete o.srcs;
       let ss = srcs && srcs.length ? srcs : (live && old.srcs && old.srcs.length > 1 ? old.srcs.map(r => ({ ...r })) : null);
       if (ss && ss.length > 1) { const diff = T - ss.reduce((t, r) => t + r.amt, 0); if (diff) { ss[0].amt += diff; if (ss[0].amt < 0) ss = null } }
       const base = { ...o, id: 'bl_' + d.id, t: 'tx', type: 'out', date: d.date, tm: d.tm, acc: ss && ss.length > 1 ? ss[0].acc : (ss && ss.length == 1 ? ss[0].acc : acc), items: it, amt: T, note: live ? old.note : 'Belanja', desc: d.items.map(i => i.n + (i.q > 1 ? ' ×' + i.q : '')).join(', ').slice(0, 300), src: 'belanja', srcId: d.id, srcRev: d.rev };
       if (ss && ss.length > 1) base.srcs = ss;
+      if (dateClosedRule(d.date, accsOf(base))) return quiet ? 0 : toast('Tanggal belanja sudah masuk periode Close Book');
       return save(base)
     }
     function belPick(kind, key, back) {
@@ -4085,7 +4348,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       const t = R.get('bl_' + d.id), Mo = modal(1);
       Mo.innerHTML = `<button class=ico style="float:right" id=cx>${ic('x')}</button><h3>🗑 Dihapus di BelanjaApp</h3><p>Belanja ${fmtDate(d.date)} ${d.tm} sudah dihapus di BelanjaApp, tetapi masih tercatat di sini sebagai pengeluaran <b>${fm(t ? t.amt : d.total)}</b>.</p><div class=row><button class=dng id=bdel>Hapus transaksi ini juga</button><button id=bkeep>Biarkan tercatat</button></div>`;
       Mo.querySelector('#cx').onclick = Mo.close;
-      Mo.querySelector('#bdel').onclick = () => { if (t) del(t); Mo.close() };
+      Mo.querySelector('#bdel').onclick = () => { if (t) { if (txClosedInfo(t).locked) return toast('Transaksi sudah di-Close Book, tidak bisa dihapus'); del(t) } Mo.close() };
       Mo.querySelector('#bkeep').onclick = async () => { if (t) await save({ ...t, srcRel: 1 }); Mo.close() }
     }
     function belDet(id) {
@@ -4262,11 +4525,11 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
 
     // ---------- Log aktivitas ----------
     // Dicatat otomatis dari save(): tiap tambah / ubah / hapus oleh anggota database ini. Disimpan sebagai catatan t:'lg' (ikut sinkron, per database).
-    const LGT = { tx: 1, acc: 1, cat: 1, tag: 1, pos: 1, mov: 1, bud: 1, rt: 1, pref: 1 };
-    const LGK = { tx: 'Transaksi', acc: 'Akun', cat: 'Kategori', tag: 'Tag', pos: 'Anggaran', mov: 'Anggaran', bud: 'Anggaran', rt: 'Rutinitas', pref: 'Pengaturan', sys: 'Sistem' };
-    const LGN = { tx: 'transaksi', acc: 'akun', cat: 'kategori', tag: 'tag', pos: 'pos anggaran', mov: 'geseran anggaran', bud: 'anggaran', rt: 'rutinitas', pref: 'pengaturan', sys: '' };
+    const LGT = { tx: 1, acc: 1, cat: 1, tag: 1, pos: 1, mov: 1, bud: 1, rt: 1, pref: 1, cb: 1 };
+    const LGK = { tx: 'Transaksi', acc: 'Akun', cat: 'Kategori', tag: 'Tag', pos: 'Anggaran', mov: 'Anggaran', bud: 'Anggaran', rt: 'Rutinitas', pref: 'Pengaturan', cb: 'Close Book', sys: 'Sistem' };
+    const LGN = { tx: 'transaksi', acc: 'akun', cat: 'kategori', tag: 'tag', pos: 'pos anggaran', mov: 'geseran anggaran', bud: 'anggaran', rt: 'rutinitas', pref: 'pengaturan', cb: 'closing book', sys: '' };
     const LGA = { add: ['＋', '#1E9E6A', 'menambah'], edit: ['✎', '#2f6db5', 'mengubah'], del: ['✕', '#E04F68', 'menghapus'], chk: ['✓', '#7541C8', 'mencentang rutinitas'], unchk: ['↺', '#e07b39', 'membatalkan centang rutinitas'], imp: ['⇪', '#2a9d9d', 'melakukan'] };
-    const LGF = { date: 'Tanggal', note: 'Catatan', desc: 'Deskripsi', amt: 'Jumlah', acc: 'Akun', to: 'Ke akun', n: 'Nama', open: 'Saldo awal', p: 'Induk', kind: 'Jenis', type: 'Jenis transaksi', items: 'Kategori', srcs: 'Sumber dana', mv: 'Pindah buku / utang', fee: 'Biaya transfer', feeItems: 'Biaya transfer', day: 'Jatuh tempo (tanggal)', from: 'Mulai', grp: 'Kelompok', rec: 'Rutin', carry: 'Bawa sisa', cats: 'Kategori', accs: 'Akun', sym: 'Simbol', dec: 'Desimal', fmt: 'Format', start: 'Tanggal mulai periode', name: 'Nama database', tags: 'Tag' };
+    const LGF = { date: 'Tanggal', note: 'Catatan', desc: 'Deskripsi', amt: 'Jumlah', acc: 'Akun', to: 'Ke akun', n: 'Nama', open: 'Saldo awal', p: 'Induk', kind: 'Jenis', type: 'Jenis transaksi', items: 'Kategori', srcs: 'Sumber dana', mv: 'Pindah buku / utang', fee: 'Biaya transfer', feeItems: 'Biaya transfer', day: 'Jatuh tempo (tanggal)', from: 'Mulai', grp: 'Kelompok', rec: 'Rutin', carry: 'Bawa sisa', cats: 'Kategori', accs: 'Akun', sym: 'Simbol', dec: 'Desimal', fmt: 'Format', start: 'Tanggal mulai periode', name: 'Nama database', tags: 'Tag', cb: 'Close Book', rules: 'Aturan Closing Book' };
     const LGI = new Set(['ts', 'rev', 'srcRev', 'ord', 'nw', 'tm', 'del', 'src', 'srcId', 'rl', 'rb', 'id', 't', 'dirty', 'k', 'base', 'bk', 'f', 'st']);
     const LGKIND = { A: 'Aset', L: 'Liabilitas', Q: 'Ekuitas', I: 'Revenue', E: 'Expense', beban: 'Pengeluaran', tabung: 'Tabungan' }, LGTY = { in: 'Revenue', out: 'Expense', tf: 'Transfer' };
     const lgFl = (t, f) => f == 'to' && t != 'tx' ? 'Sampai' : (LGF[f] || f);
@@ -4355,7 +4618,8 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
 
     // ---------- Rutinitas bulanan ----------
-    const rtActive = (r, k) => (!r.from || k >= r.from) && (!r.to || k <= r.to), rtEst = r => (r.items || []).reduce((s, i) => s + (i.amt || 0), 0);
+    const rtType = r => r.type || 'out';
+    const rtActive = (r, k) => (!r.from || k >= r.from) && (!r.to || k <= r.to), rtEst = r => rtType(r) == 'tf' ? (r.amt || 0) : (r.items || []).reduce((s, i) => s + (i.amt || 0), 0);
     function rtDue(r, k) {
         const [a, b] = pR(k), d1 = new Date(b + 'T00:00'), want = Math.max(1, Math.min(31, +r.day || 1));
         for (const d = new Date(a + 'T00:00'); d <= d1; d.setDate(d.getDate() + 1)) { const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); if (d.getDate() == Math.min(want, dim)) return fd(d) }
@@ -4367,67 +4631,146 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         if (!rk) rk = pKey(today()); const k = rk, td = today(), M = rtTxMap(), cur = k == pKey(td);
         const P = L('rt').filter(r => rtActive(r, k)).map(r => ({ r, due: rtDue(r, k), t: M.get(r.id + '|' + k) || [] })).sort((x, y) => x.due.localeCompare(y.due) || x.r.n.localeCompare(y.r.n));
         const done = P.filter(z => z.t.length).length, est = P.reduce((s, z) => s + (z.t.length ? 0 : rtEst(z.r)), 0), real = P.reduce((s, z) => s + z.t.reduce((q, x) => q + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0), 0), pct = P.length ? Math.round(done / P.length * 100) : 0;
+        const tpLbl = { out: 'Beban', in: 'Revenue', tf: 'Pindah Buku' };
         const row = ({ r, due, t }) => {
-            const ok = t.length > 0, dd = Math.round((new Date(due + 'T00:00') - new Date(td + 'T00:00')) / 864e5), late = !ok && dd < 0, x0 = t[0];
+            const ok = t.length > 0, dd = Math.round((new Date(due + 'T00:00') - new Date(td + 'T00:00')) / 864e5), late = !ok && dd < 0, x0 = t[0], tp = rtType(r);
             const chip = ok ? '<span class="rt-chip ok">✓ Selesai</span>' : late ? `<span class="rt-chip late">Terlambat ${-dd} hari</span>` : dd == 0 ? '<span class="rt-chip now">Hari ini</span>' : dd > 0 && dd <= 7 ? `<span class="rt-chip now">${dd} hari lagi</span>` : '';
-            const cats = (r.items || []).map(i => lv(i.cat) ? sp2(i.cat) : '?').join(', '), srcs = (r.srcs || []).map(s => lv(s.acc) ? sp2(s.acc) : '?').join(', '), amt = ok ? t.reduce((q, x) => q + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0) : rtEst(r);
+            const cats = (r.items || []).map(i => lv(i.cat) ? sp2(i.cat) : '?').join(', '), srcs = (r.srcs || []).map(s => lv(s.acc) ? sp2(s.acc) : '?').join(', ');
+            const accIn = r.acc && lv(r.acc) ? sp2(r.acc) : '?', accTo = r.to && lv(r.to) ? sp2(r.to) : '?';
+            const info = tp == 'in' ? `${cats ? ' · revenue: ' + e(cats) : ''}${r.acc ? ' · ke ' + e(accIn) : ''}` : tp == 'tf' ? `${r.acc ? ' · ' + e(accIn) + ' → ' + e(accTo) : ''}${r.fee ? ' · adm ' + fm(r.fee) : ''}` : `${cats ? ' · beban: ' + e(cats) : ''}${srcs ? ' · dari ' + e(srcs) : ''}`;
+            const amt = ok ? t.reduce((q, x) => q + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0) : rtEst(r);
             return `<div class="rt-r${ok ? ' ok' : ''}${late ? ' late' : ''}"><button class=rt-ck onclick="rtToggle('${r.id}')" title="${ok ? 'Klik untuk membatalkan centang' : 'Klik untuk mencatat & mencentang'}" aria-label="${e(r.n)}">${ok ? '✓' : ''}</button>
-<div class=rt-m><b>${e(r.n)}</b><small>Jatuh tempo ${fmtDate(due)}${cats ? ' · beban: ' + e(cats) : ''}${srcs ? ' · dari ' + e(srcs) : ''}</small>
+<div class=rt-m><b><span class="rt-tp ${tp}">${tpLbl[tp]}</span>${e(r.n)}</b><small>Jatuh tempo ${fmtDate(due)}${info}</small>
 ${ok ? `<small style="color:var(--in)">Dicatat ${fmtDate(x0.date)}${x0.rb ? ' oleh ' + e(lgShort(x0.rb)) : ''} · <a onclick="ed('${x0.id}')">lihat / edit transaksi</a></small>` : ''}${t.length > 1 ? `<small class=rt-warn>⚠ ${t.length} transaksi tercatat untuk periode ini (kemungkinan dicentang bersamaan). Hapus yang dobel di tab Transaksi.</small>` : ''}</div>
 <div class=rt-a><b>${amt ? nf(amt) : '<span class=mut>—</span>'}</b>${chip}<a onclick="rtForm('${r.id}')">✎ atur</a></div></div>`
         };
         return `<section class=cd><div class=rt-top><div class=rt-per><button class=ico onclick="rtNav(-1)" aria-label="Periode sebelumnya">‹</button><span>${e(pLabel(k))}</span><button class=ico onclick="rtNav(1)" aria-label="Periode berikutnya">›</button>${cur ? '' : `<button class=sm onclick="rk=pKey(today());render()">Periode ini</button>`}</div><button class=pri onclick="rtForm()">+ Rutinitas</button></div>
 ${P.length ? `<div class=rt-sum><div><b>${done} / ${P.length}</b>selesai</div><div><b>${fm(real)}</b>sudah dicatat</div><div><b>${fm(est)}</b>perkiraan sisa</div></div><div class=bar><i style="width:${pct}%"></i></div>` : ''}</section>
-<section class=cd><h3>Daftar rutinitas</h3>${P.length ? P.map(row).join('') : `<p class=mt>Belum ada rutinitas di periode ini. Tambahkan tagihan bulanan seperti internet, listrik, atau cicilan — lengkap dengan akun bebannya.</p>`}
-<p class=mut style="font-size:12px;margin:10px 0 0">Klik kotak untuk mencentang: formulir transaksi terbuka dengan data rutinitas terisi (tanggal, sumber dana, akun beban bisa diubah). Klik lagi untuk membatalkan; transaksi terkait ikut dihapus.</p></section>`
+<section class=cd><h3>Daftar rutinitas</h3>${P.length ? P.map(row).join('') : `<p class=mt>Belum ada rutinitas di periode ini. Tambahkan rutinitas bulanan untuk beban, revenue (pemasukan), atau pindah buku.</p>`}
+<p class=mut style="font-size:12px;margin:10px 0 0">Klik kotak untuk mencentang: formulir transaksi terbuka dengan data rutinitas terisi (tanggal, akun, jumlah bisa diubah). Klik lagi untuk membatalkan; transaksi terkait ikut dihapus.</p></section>`
     }
     function rtToggle(id) {
         if (!can()) return toast('Tidak punya izin'); const r = R.get(id); if (!r || r.del) return;
         const k = rk || pKey(today()), key = id + '|' + k, ts = L('tx').filter(x => x.rl == key);
         if (ts.length) return rtUncheck(r, ts, k);
-        const [a, b] = pR(k), td = today(), due = rtDue(r, k), items = (r.items || []).filter(i => lv(i.cat)).map(i => ({ ...i })), srcs = (r.srcs || []).filter(s => lv(s.acc)).map(s => ({ ...s })), tot = items.reduce((s, i) => s + (i.amt || 0), 0);
-        if (srcs.length == 1) srcs[0].amt = tot;
+        const [a, b] = pR(k), td = today(), due = rtDue(r, k), tp = rtType(r), defDate = td >= a && td <= b ? td : due;
         TXCTX = { title: 'Centang: ' + r.n, sub: 'Rutinitas bulanan · ' + pLabel(k) + ' · jatuh tempo ' + fmtDate(due), rl: key };
-        txForm({ type: 'out', date: td >= a && td <= b ? td : due, note: r.note || r.n, desc: r.desc || '', items: items.length ? items : [{}], srcs: srcs.length ? srcs : undefined, acc: srcs[0] ? srcs[0].acc : '', mv: [] })
+        if (tp == 'in') {
+            const items = (r.items || []).filter(i => lv(i.cat)).map(i => ({ ...i }));
+            txForm({ type: 'in', date: defDate, note: r.note || r.n, desc: r.desc || '', items: items.length ? items : [{}], acc: r.acc && lv(r.acc) ? r.acc : '' })
+        } else if (tp == 'tf') {
+            txForm({ type: 'tf', date: defDate, note: r.note || r.n, desc: r.desc || '', acc: r.acc && lv(r.acc) ? r.acc : '', to: r.to && lv(r.to) ? r.to : '', amt: r.amt || 0, fee: r.fee || 0, feeItems: [] })
+        } else {
+            const items = (r.items || []).filter(i => lv(i.cat)).map(i => ({ ...i })), srcs = (r.srcs || []).filter(s => lv(s.acc)).map(s => ({ ...s })), tot = items.reduce((s, i) => s + (i.amt || 0), 0);
+            if (srcs.length == 1) srcs[0].amt = tot;
+            txForm({ type: 'out', date: defDate, note: r.note || r.n, desc: r.desc || '', items: items.length ? items : [{}], srcs: srcs.length ? srcs : undefined, acc: srcs[0] ? srcs[0].acc : '', mv: [] })
+        }
     }
     async function rtUncheck(r, ts, k) {
+        if (ts.some(x => txClosedInfo(x).locked)) return toast('Tidak bisa membatalkan: transaksi sudah di-Close Book');
         const tot = ts.reduce((s, x) => s + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0);
         if (!confirm('Batalkan centang “' + r.n + '” (' + kl(k) + ')?\n' + ts.length + ' transaksi terkait (' + fm(tot) + ') akan dihapus.')) return;
         for (const x of ts) await del(x); toast('Centang dibatalkan, transaksi dihapus')
     }
     function rtForm(id) {
         if (!can()) return toast('Tidak punya izin');
-        const old = id ? R.get(id) : null, Mo = modal(), q = s => Mo.querySelector(s), k0 = rk || pKey(today()); let cr, sr;
-        Mo.innerHTML = `<h3>${old ? 'Atur' : 'Tambah'} rutinitas bulanan</h3>
-<label>Nama rutinitas <span style="color:var(--out)">*</span></label><input id=rn value="${e(old && old.n)}" placeholder="mis. Bayar internet" autocomplete=off>
-<div class=row style="margin:0"><div><label>Jatuh tempo tiap tanggal <span style="color:var(--out)">*</span></label><input id=rd type=number min=1 max=31 inputmode=numeric value="${old ? e(old.day) : ''}" placeholder="1–31"></div><div><label>Mulai periode</label><input id=rf type=month value="${e(old ? old.from || k0 : k0)}"></div></div>
-<div class="sec3 exp"><div class=sh><span class=sn>1</span><b>💸 Masuk ke beban</b><small>akun beban / kategori</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button><div id=tt class=mut style="margin-top:6px;font-size:12.5px"></div></div>
-<div class="sec3 src"><div class=sh><span class=sn>2</span><b>🏦 Sumber dana</b><small>bisa diganti saat dicentang</small></div><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button></div>
-<label>Catatan</label><input id=rno value="${e(old && old.note)}" placeholder="Kosongkan = pakai nama rutinitas" autocomplete=off>
-<label>Deskripsi (opsional)</label><textarea id=rde rows=2>${e(old && old.desc)}</textarea>
+        const old = id ? R.get(id) : null, Mo = modal(), q = s => Mo.querySelector(s), k0 = rk || pKey(today());
+        const st = {
+            type: old ? rtType(old) : 'out',
+            n: old ? old.n : '',
+            day: old ? old.day : '',
+            from: old ? old.from || k0 : k0,
+            items: old && old.items ? old.items.map(i => ({ ...i })) : [{}],
+            srcs: old && old.srcs ? old.srcs.map(s => ({ ...s })) : [{}],
+            acc: old ? old.acc || '' : '',
+            to: old ? old.to || '' : '',
+            amt: old ? old.amt || 0 : 0,
+            fee: old ? old.fee || 0 : 0,
+            note: old ? old.note || '' : '',
+            desc: old ? old.desc || '' : ''
+        };
+        let cr, sr, pa, pb;
+        const grab = () => {
+            st.n = q('#rn').value; st.day = q('#rd').value; st.from = q('#rf').value;
+            st.note = q('#rno').value; st.desc = q('#rde').value;
+            if (st.type == 'out') { if (cr) st.items = cr.get(); if (sr) st.srcs = sr.get() }
+            else if (st.type == 'in') { if (cr) st.items = cr.get(); if (pa) st.acc = pa.value() }
+            else { if (pa) st.acc = pa.value(); if (pb) st.to = pb.value(); st.amt = pn(q('#rta')?.value); st.fee = pn(q('#rtfee')?.value) }
+        };
+        const draw = () => {
+            const tp = st.type;
+            const secOut = `<div class="sec3 exp"><div class=sh><span class=sn>1</span><b>💸 Masuk ke beban</b><small>akun beban / kategori</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button><div id=tt class=mut style="margin-top:6px;font-size:12.5px"></div></div>
+<div class="sec3 src"><div class=sh><span class=sn>2</span><b>🏦 Sumber dana</b><small>bisa diganti saat dicentang</small></div><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button></div>`;
+            const secIn = `<div class="sec3 rev"><div class=sh><span class=sn>1</span><b>💰 Jenis Revenue (Pemasukan)</b><small>kategori pendapatan</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button><div id=tt class=mut style="margin-top:6px;font-size:12.5px"></div></div>
+<div class="sec3 src"><div class=sh><span class=sn>2</span><b>🏦 Masuk ke akun</b><small>bisa diganti saat dicentang</small></div><div id=pa></div></div>`;
+            const secTf = `<div class="sec3 src"><div class=sh><span class=sn>1</span><b>🏦 Sumber dana (Dari akun)</b><small>akun asal yang berkurang</small></div><div id=pa></div></div>
+<div class="sec3-div"><button type=button id=rt-sw>${ic('swap')} Tukar (Dari ⇄ Ke)</button></div>
+<div class="sec3 mvb"><div class=sh><span class=sn>2</span><b>🔁 Akun pindah buku / tujuan (Ke akun)</b><small>bisa diganti saat dicentang</small></div><div id=pb></div><label>Perkiraan jumlah pindah buku (boleh 0 jika berubah tiap bulan)</label>${mi('rta', st.amt)}</div>
+<div class="sec3 fee"><div class=sh><span class=sn>3</span><b>🧾 Biaya transfer / admin</b><small>opsional</small></div>${mi('rtfee', st.fee)}</div>`;
+            Mo.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h3 style="margin:0">${old ? 'Atur' : 'Tambah'} rutinitas bulanan</h3><button class=ico id=rt-cx title="Tutup">${ic('x')}</button></div>
+<div class=tabs>${[['out', 'Beban'], ['in', 'Revenue'], ['tf', 'Pindah Buku']].map(([k, l]) => `<button type=button data-rtp=${k} class="${k == tp ? 'on' : ''}">${l}</button>`).join('')}</div>
+<label>Nama rutinitas <span style="color:var(--out)">*</span></label><input id=rn value="${e(st.n)}" placeholder="${tp == 'in' ? 'mis. Gaji bulanan' : tp == 'tf' ? 'mis. Nabung rutin / cicilan' : 'mis. Bayar internet'}" autocomplete=off>
+<div class=row style="margin:0"><div><label>Jatuh tempo tiap tanggal <span style="color:var(--out)">*</span></label><input id=rd type=number min=1 max=31 inputmode=numeric value="${e(st.day)}" placeholder="1–31"></div><div><label>Mulai periode</label><input id=rf type=month value="${e(st.from)}"></div></div>
+${tp == 'out' ? secOut : tp == 'in' ? secIn : secTf}
+<label>Catatan</label><input id=rno value="${e(st.note)}" placeholder="Kosongkan = pakai nama rutinitas" autocomplete=off>
+<label>Deskripsi (opsional)</label><textarea id=rde rows=2>${e(st.desc)}</textarea>
 ${old && old.to ? `<p class=mut style="font-size:12.5px">Rutinitas ini dihentikan sejak periode setelah ${e(kl(old.to))}.</p>` : ''}
 <div class=row><button id=sv class=pri>Simpan</button>${old ? `${old.to ? '<button id=re>Aktifkan lagi</button>' : '<button id=en>Hentikan</button>'}<button id=dl class=dng>Hapus</button>` : ''}<button id=cx>Batal</button></div>`;
-        const upd = () => { const T = cr.sum(); q('#tt').textContent = T ? 'Perkiraan per bulan: ' + fm(T) : 'Nominal boleh dikosongkan (mis. listrik berubah tiap bulan) — isi saat dicentang.'; const one = sr && sr.one(); if (one) one.a.value = T ? nf(T) : '' };
-        cr = catRows(q('#it'), 'E', old && old.items, upd); sr = accRows(q('#sr'), 'acc', 'A', old && old.srcs, upd, () => cr.sum(), 1); upd();
-        q('#ad').onclick = () => cr.add(); q('#sad').onclick = () => { sr.add(); upd() }; q('#cx').onclick = Mo.close;
-        q('#sv').onclick = () => {
-            const n = CLN(q('#rn').value), day = parseInt(q('#rd').value, 10); let from = q('#rf').value; if (!/^\d{4}-\d{2}$/.test(from)) from = k0;
-            if (!n) return toast('Isi nama rutinitas'); if (!(day >= 1 && day <= 31)) return toast('Tanggal jatuh tempo harus 1–31');
-            const items = cr.get().filter(i => i.cat); if (!items.length) return toast('Pilih akun beban / kategori pengeluaran');
-            const T = items.reduce((s, i) => s + (i.amt || 0), 0), m = new Map(); sr.get().filter(s => s.acc).forEach(s => m.set(s.acc, (m.get(s.acc) || 0) + (s.amt || 0)));
-            const srcs = [...m].map(([acc, amt]) => ({ acc, amt })); if (!srcs.length) return toast('Pilih sumber dana'); if (srcs.length == 1) srcs[0].amt = T;
-            save({ ...(old || {}), id: old ? old.id : uid(), t: 'rt', n, day, items, srcs, note: CLN(q('#rno').value), desc: q('#rde').value.trim(), from, ord: old ? old.ord : Date.now() }); Mo.close()
+            pa = null; pb = null; cr = null; sr = null;
+            if (tp == 'out') {
+                const upd = () => { const T = cr.sum(); q('#tt').textContent = T ? 'Perkiraan per bulan: ' + fm(T) : 'Nominal boleh dikosongkan (mis. listrik berubah tiap bulan) — isi saat dicentang.'; const one = sr && sr.one(); if (one) one.a.value = T ? nf(T) : '' };
+                cr = catRows(q('#it'), 'E', st.items, upd); sr = accRows(q('#sr'), 'acc', 'A', st.srcs, upd, () => cr.sum(), 1); upd();
+                q('#ad').onclick = () => cr.add(); q('#sad').onclick = () => { sr.add(); upd() };
+            } else if (tp == 'in') {
+                const upd = () => { const T = cr.sum(); q('#tt').textContent = T ? 'Perkiraan per bulan: ' + fm(T) : 'Nominal boleh dikosongkan — isi saat dicentang.' };
+                cr = catRows(q('#it'), 'I', st.items, upd); upd();
+                pa = picker('acc', 'A', st.acc); q('#pa').append(pa);
+                q('#ad').onclick = () => cr.add();
+            } else {
+                pa = picker('acc', null, st.acc); q('#pa').append(pa);
+                pb = picker('acc', null, st.to); q('#pb').append(pb);
+                q('#rt-sw').onclick = () => { grab(); const tmp = st.acc; st.acc = st.to; st.to = tmp; draw() };
+            }
+            Mo.querySelectorAll('[data-rtp]').forEach(b => b.onclick = () => {
+                const nt = b.dataset.rtp; if (nt == st.type) return;
+                grab(); if ((nt == 'in') != (st.type == 'in')) st.items = [{}];
+                st.type = nt; draw()
+            });
+            q('#cx').onclick = Mo.close; q('#rt-cx').onclick = Mo.close;
+            q('#sv').onclick = () => {
+                grab();
+                const n = CLN(st.n), day = parseInt(st.day, 10); let from = st.from; if (!/^\d{4}-\d{2}$/.test(from)) from = k0;
+                if (!n) return toast('Isi nama rutinitas'); if (!(day >= 1 && day <= 31)) return toast('Tanggal jatuh tempo harus 1–31');
+                const base = { ...(old || {}), id: old ? old.id : uid(), t: 'rt', type: tp, n, day, note: CLN(st.note), desc: st.desc.trim(), from, ord: old ? old.ord : Date.now() };
+                if (tp == 'out') {
+                    const items = cr.get().filter(i => i.cat); if (!items.length) return toast('Pilih akun beban / kategori pengeluaran');
+                    const T = items.reduce((s, i) => s + (i.amt || 0), 0), m = new Map(); sr.get().filter(s => s.acc).forEach(s => m.set(s.acc, (m.get(s.acc) || 0) + (s.amt || 0)));
+                    const srcs = [...m].map(([acc, amt]) => ({ acc, amt })); if (!srcs.length) return toast('Pilih sumber dana'); if (srcs.length == 1) srcs[0].amt = T;
+                    base.items = items; base.srcs = srcs; delete base.acc; delete base.to; delete base.amt; delete base.fee
+                } else if (tp == 'in') {
+                    const items = cr.get().filter(i => i.cat); if (!items.length) return toast('Pilih jenis revenue / kategori pemasukan');
+                    const acc = pa.value(); if (!acc) return toast('Pilih akun tujuan penerimaan');
+                    base.items = items; base.acc = acc; delete base.srcs; delete base.to; delete base.amt; delete base.fee
+                } else {
+                    const acc = pa.value(), to = pb.value();
+                    if (!acc || !to) return toast('Pilih akun sumber dan akun tujuan');
+                    if (acc == to) return toast('Akun sumber dan tujuan tidak boleh sama');
+                    base.acc = acc; base.to = to; base.amt = pn(q('#rta').value); base.fee = pn(q('#rtfee').value); base.items = []; delete base.srcs
+                }
+                save(base); Mo.close()
+            };
+            if (old) {
+                q('#dl').onclick = () => { if (confirm('Hapus rutinitas “' + old.n + '” dari semua periode?\nTransaksi yang sudah tercatat tetap ada.')) { del(old); Mo.close() } };
+                const en = q('#en'), re2 = q('#re');
+                if (en) en.onclick = () => { if (confirm('Hentikan “' + old.n + '” mulai periode ' + pLabel(k0) + '?\nPeriode sebelumnya tetap tersimpan.')) { save({ ...old, to: addM(k0, -1) }); Mo.close() } };
+                if (re2) re2.onclick = () => { const o = { ...old }; delete o.to; save(o); Mo.close() }
+            }
         };
-        if (old) {
-            q('#dl').onclick = () => { if (confirm('Hapus rutinitas “' + old.n + '” dari semua periode?\nTransaksi yang sudah tercatat tetap ada.')) { del(old); Mo.close() } };
-            const en = q('#en'), re2 = q('#re');
-            if (en) en.onclick = () => { if (confirm('Hentikan “' + old.n + '” mulai periode ' + pLabel(k0) + '?\nPeriode sebelumnya tetap tersimpan.')) { save({ ...old, to: addM(k0, -1) }); Mo.close() } };
-            if (re2) re2.onclick = () => { const o = { ...old }; delete o.to; save(o); Mo.close() }
-        }
+        draw()
     }
 
     const navs = () => [['home', 'Overview', 'home', 'Overview'], ['list', 'Transaksi', 'list', 'Transaksi'], ['bs', 'Neraca', 'bank', 'Neraca'], ...(can() ? [['bg', 'Anggaran', 'coin', 'Anggaran'], ['bel', 'Belanja', 'cart', 'Belanja'], ['rt', 'Rutinitas', 'chk', 'Rutin'], ['lg', 'Log Aktivitas', 'hist', 'Log']] : []), ['set', 'Pengaturan', 'gear', 'Setelan']];
-    const go = k => { rtAt(k); if (k == 'bel') pullBel(true); view = k; render(); scrollTo(0, 0) };
+    const go = k => { activeMutId = null; rtAt(k); if (k == 'bel') pullBel(true); view = k; render(); scrollTo(0, 0) };
     function shell() {
       if (!navs().some(n => n[0] == view)) view = 'home'; const ti = navs().find(n => n[0] == view)[1], nm = e(pf().name || famName);
       return `<div class=shell><aside class=sb><div class=brand>${LOGO}<span>Keuangan<br>Keluarga</span></div><nav class="${navs().length > 6 ? 'many' : ''}">${navs().map(([k, l, i, sh]) => `<button class="${view == k ? 'on' : ''}" onclick="go('${k}')">${ic(i)}<span class=lf>${l}</span><span class=ls>${sh || l}</span></button>`).join('')}</nav><div class=sbf><div class=dbn>${nm}<small>${role}</small></div>${can() ? `<a href="${BELANJA_URL}">${ic('cart')} BelanjaApp</a>` : ''}${!stand() ? `<button onclick="pwaInstallPrompt()" style="color:var(--in);font-weight:600">${ic('plus')} Pasang Aplikasi</button>` : ''}<button onclick="toPick()">${ic('swap')} Ganti database</button><button onclick="au.signOut()">${ic('out')} Keluar</button></div></aside>
@@ -4436,6 +4779,12 @@ ${old && old.to ? `<p class=mut style="font-size:12.5px">Rutinitas ini dihentika
     function render(soft) {
       const a = document.activeElement; if (soft && a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.closest('#app,.ov')) { pendR = 1; return }
       const y = scrollY; setVis(); const th = user ? userTheme() : localStorage.th || 4; localStorage.th = th; document.body.dataset.t = th; { const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = { 1: '#efe6c8', 2: '#ffd1e3', 3: '#12274a', 4: '#7541C8' }[th] || '#7541C8' }
+      if (scr == 'app' && activeMutId) {
+        if (!$('#mut-fs')) { $('#app').innerHTML = '<div id="mut-fs" class="mut-fs"></div>'; renderMut(false) }
+        else renderMut(true);
+        scrollTo(0, y);
+        return
+      }
       $('#app').innerHTML = scr == 'login' ? loginH() : scr == 'pick' ? pickH() : scr == 'app' ? shell() : '<p class=mt style="padding:40vh 0">Memuat…</p>';
       if (scr == 'app') { setSt(); navFix(); if (view == 'list') { fbar(); fl() } if (view == 'set') { sets == 'usr' && loadUsr(); sets == 'db' && role == 'super' && loadSup() } } scrollTo(0, y)
     }
@@ -4530,7 +4879,7 @@ ${old && old.to ? `<p class=mut style="font-size:12.5px">Rutinitas ini dihentika
     if (PWA_ENV.ios && !stand()) setTimeout(() => showInst(1), 6000);
     else if (!stand()) setTimeout(() => { if (!window.deferredPrompt) showInst(2) }, 9000);
     window.addEventListener('appinstalled', () => { window.deferredPrompt = null; const i = $('.inst'); if (i) i.remove(); toast('Aplikasi berhasil dipasang') });
-    let pendR = 0; document.addEventListener('visibilitychange', () => { if (!fid) return; if (document.hidden) { clearTimeout(qT); sync() } else if (smode() != 'manual' && Date.now() - lastPull > 120000) { pullAll(); if (Date.now() - lastFam > 6e5) famCheck(fid) } }); addEventListener('focusout', () => { if (pendR) { pendR = 0; setTimeout(() => render(), 80) } });
+    let pendR = 0; document.addEventListener('visibilitychange', () => { if (!fid) return; if (document.hidden) { clearTimeout(qT); sync() } else if (smode() != 'manual' && Date.now() - lastPull > (FB.databaseURL && rdb ? 6e5 : 120000)) { pullAll(); if (Date.now() - lastFam > 9e5) famCheck(fid) } }); addEventListener('focusout', () => { if (pendR) { pendR = 0; setTimeout(() => render(), 80) } });
     addEventListener('online', () => { sync(); pullAll(); setSt() }); addEventListener('offline', setSt); setInterval(() => { if (smode() != 'manual') sync() }, 60000);
     if ('serviceWorker' in navigator) { const had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js'); navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !window.__rl) { window.__rl = 1; location.reload() } }) }
     document.addEventListener('visibilitychange', () => { if (!document.hidden && typeof view != 'undefined' && view == 'bel') pullBel(true) });
@@ -4542,6 +4891,7 @@ ${old && old.to ? `<p class=mut style="font-size:12.5px">Rutinitas ini dihentika
         const ovs = document.querySelectorAll('.ov'), top = ovs[ovs.length - 1];
         if (top) { if (top._m && top._m.close) top._m.close(); else top.remove(); hold(); return }
         const inst = document.querySelector('.inst'); if (inst) { inst.remove(); hold(); return }
+        if (scr == 'app' && activeMutId) { closeMut(); hold(); return }
         if (scr == 'app' && view != 'home') { go('home'); hold(); return }
         if (armed) { armed = 0; history.back(); return }
         armed = 1; toast('Tekan back sekali lagi untuk keluar'); hold(); setTimeout(() => { armed = 0 }, 2500)
