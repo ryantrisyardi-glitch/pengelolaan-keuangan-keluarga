@@ -2865,6 +2865,47 @@
       body[data-t="4"] main { padding-bottom:128px }
       body[data-t="4"] .fab { bottom:98px }
     }
+
+    /* ===== Rutinitas bulanan & Log aktivitas ===== */
+    .sb nav.many { overflow-y: auto; scrollbar-width: none }
+    .sb nav.many::-webkit-scrollbar { display: none }
+    @media(max-width:860px) {
+      .sb nav.many { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch }
+      .sb nav.many button { flex: 0 0 auto; min-width: 66px; padding-left: 8px; padding-right: 8px }
+    }
+    .rt-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap }
+    .rt-per { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px }
+    .rt-per .ico { width: 34px; height: 34px; padding: 0; font-size: 20px; line-height: 1 }
+    .rt-sum { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 6px; font-size: 13px; color: var(--mut) }
+    .rt-sum b { color: var(--tx); font-size: 15px; display: block }
+    .rt-r { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px dotted var(--bd) }
+    .rt-r:last-child { border-bottom: 0 }
+    .rt-ck { flex: none; width: 34px; height: 34px; border-radius: 11px; border: 2px solid var(--mut); background: var(--cd); color: #fff; font-size: 19px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer }
+    .rt-r.ok .rt-ck { background: var(--in); border-color: var(--in) }
+    .rt-r.late .rt-ck { border-color: var(--out) }
+    .rt-m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px }
+    .rt-m b { font-size: 15px; overflow-wrap: anywhere }
+    .rt-r.ok .rt-m b { opacity: .72 }
+    .rt-m small { color: var(--mut); font-size: 12px; line-height: 1.45 }
+    .rt-m a, .rt-a a { color: var(--ac); cursor: pointer; font-weight: 600 }
+    .rt-a { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; text-align: right }
+    .rt-a b { font-size: 14px; white-space: nowrap }
+    .rt-chip { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 11px; font-weight: 700; background: var(--bd); color: var(--tx); white-space: nowrap }
+    .rt-chip.ok { background: rgba(30, 158, 106, .15); color: var(--in) }
+    .rt-chip.late { background: rgba(224, 79, 104, .15); color: var(--out) }
+    .rt-chip.now { background: rgba(224, 165, 38, .22); color: #9a6b00 }
+    .rt-m small.rt-warn { color: var(--out); font-weight: 600 }
+    .lg-bar { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 }
+    .lg-bar>* { flex: 1; min-width: 140px }
+    .lg-day { font-weight: 800; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); margin: 14px 0 2px; display: flex; justify-content: space-between }
+    .lg-r { display: flex; gap: 10px; padding: 9px 2px; border-bottom: 1px dotted var(--bd); align-items: flex-start }
+    .lg-r.cl { cursor: pointer }
+    .lg-i { flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--bd); background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px }
+    .lg-m { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.45; overflow-wrap: anywhere }
+    .lg-m small { display: block; color: var(--mut); font-size: 12px }
+    .lg-l { font-weight: 600 }
+    .lg-t { flex: none; color: var(--mut); font-size: 12px; font-variant-numeric: tabular-nums }
+    .lg-s { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; background: var(--bd); color: var(--tx) }
   </style>
 </head>
 
@@ -2903,7 +2944,7 @@
     const idbo = () => new Promise((ok, no) => { const r = indexedDB.open('kk', 1); r.onupgradeneeded = () => { r.result.createObjectStore('r', { keyPath: 'k' }); r.result.createObjectStore('m') }; r.onsuccess = () => ok(r.result); r.onerror = no });
     const tx = (s, m, f) => new Promise((ok, no) => { const t = idb.transaction(s, m), q = f(t.objectStore(s)); t.oncomplete = () => ok(q && q.result); t.onerror = no });
     async function load() { R = new Map(); for (const x of await tx('r', 'readonly', o => o.getAll())) if (x.f === fid) R.set(x.id, x) }
-    async function save(x) { const p = R.get(x.id); if (p && !x.nw && !p.nw && same(strip(p), strip(x))) return; if (!R.has(x.id) && !x.base) x.nw = 1; x.ts = Date.now(); x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x); await tx('r', 'readwrite', o => o.put(x)); render(); if (activeMutId && typeof renderMut == 'function') renderMut(); qSync() }
+    async function save(x) { const p = R.get(x.id); if (p && !x.nw && !p.nw && same(strip(p), strip(x))) return; if (!R.has(x.id) && !x.base) x.nw = 1; try { lgChange(p, x) } catch (er) { console.warn(er) } x.ts = Date.now(); x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x); await tx('r', 'readwrite', o => o.put(x)); render(); if (activeMutId && typeof renderMut == 'function') renderMut(); qSync() }
     const del = x => save({ ...x, del: 1 });
     // ---------- Sync ----------
     const fdoc = () => fs.collection('families').doc(fid);
@@ -2911,7 +2952,7 @@
     const J = JSON.stringify, LOCALF = ['dirty', 'k', 'base', 'nw', 'bk', 'f', 'st', 'rev'];
     const strip = x => { const o = {}; for (const f in x) if (!LOCALF.includes(f)) o[f] = x[f]; return o };
     const same = (a, b) => { for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) { if (f == 'ts') continue; if (J(a[f]) !== J(b[f])) return false } return true };
-    const bkey = x => x.t == 'tx' ? 'tx_' + String(x.date || today()).slice(0, 7) + '_' + (parseInt(hsh(x.id), 36) % 2) : 'c_' + x.t;
+    const bkey = x => x.t == 'tx' ? 'tx_' + String(x.date || today()).slice(0, 7) + '_' + (parseInt(hsh(x.id), 36) % 2) : x.t == 'lg' ? 'lg_' + fd(new Date(x.at || Date.now())).slice(0, 7) + '_' + (parseInt(hsh(x.id), 36) % 3) : 'c_' + x.t;
     let SCH = 0, syncing = 0, redo = 0, syncErr = '', lastET = 0, migrating = 0, PR = new Map();
     function sErr(er) { console.warn(er); if (quotaCheck(er)) { syncErr = 'kuota habis'; return } syncErr = er.code || er.message || 'error'; if (Date.now() - lastET > 30000) { lastET = Date.now(); toast('Gagal kirim ke server: ' + syncErr) } }
     async function pushB(key, list) {
@@ -3003,7 +3044,7 @@
     const setMode = v => { localStorage.smode = v; schedule(); toast('Mode sinkron: ' + ({ hemat: 'Hemat', cepat: 'Cepat', manual: 'Manual' }[v])); render() };
     // ----- Realtime Database (opsional, gratis): sinyal perubahan + status online, tanpa memakai kuota Firestore -----
     const loadScript = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.append(s) });
-    const PGN = { home: 'Overview', list: 'Transaksi', bs: 'Neraca', bg: 'Anggaran', bel: 'Belanja', set: 'Pengaturan' }, presOn = () => localStorage.pres_off != '1', pname = p => p.name || String(p.email || '').split('@')[0];
+    const PGN = { home: 'Overview', list: 'Transaksi', bs: 'Neraca', bg: 'Anggaran', bel: 'Belanja', rt: 'Rutinitas', lg: 'Log Aktivitas', set: 'Pengaturan' }, presOn = () => localStorage.pres_off != '1', pname = p => p.name || String(p.email || '').split('@')[0];
     const onl = () => [...PR.values()].filter(p => p.uid != user.uid);
     const presH = () => { const o = onl(); return o.length ? `<button class=pill id=pres onclick="presModal()" title="${e(o.map(pname).join(', '))}">🟢 ${o.length} online</button>` : '' };
     function presModal() { const Mo = modal(); Mo.innerHTML = `<h3>Sedang online di database ini</h3>${onl().map(p => `<div class=tr><span>🟢 <b>${e(pname(p))}</b><br><small>${e(p.email || '')}</small></span><small>${PGN[p.at] || ''}</small></div>`).join('') || '<p class=mt>Hanya Anda yang online saat ini.</p>'}<p class=mut style="font-size:12px">Anda ${presOn() ? 'terlihat' : 'tidak terlihat'} oleh anggota lain (atur di Pengaturan → Preferensi).</p><div class=row><button id=x>Tutup</button></div>`; Mo.querySelector('#x').onclick = Mo.close }
@@ -3040,7 +3081,7 @@
     }
     async function loadInv() { const s = await fs.collection('invites').where('email', '==', user.email.toLowerCase()).get(); invs = s.docs.map(d => ({ id: d.id, ...d.data() })) }
     async function openDb(d) { fid = d.fid; famName = d.name; role = user.email == SUPER ? 'super' : d.role; vacc = d.accs || []; localStorage['last_' + user.uid] = fid; await load(); scr = 'app'; view = 'home'; render(); listen() }
-    const APPV = '2026.10.29-a';
+    const APPV = '2026.12.13-a';
     function fullSync() { tx('m', 'readwrite', o => { o.delete('full3_' + fid); o.delete('st3_' + fid) }).then(() => pullAll('full')).then(() => toast('Sinkron ulang penuh selesai')) }
     const modeBox = () => { const m = smode(), lp = +localStorage.lpull || 0; return `<div class=sr><div><b>Mode sinkron</b><small>Seberapa sering data orang lain ditarik dari server. Makin jarang = makin hemat kuota. Perubahan Anda tetap terkirim otomatis (ditunda 10 detik agar digabung).</small></div><div class=ctl><select onchange="setMode(this.value)">${opt([['hemat', 'Hemat: tarik tiap 5 menit, 20 menit bila sinyal RTDB aktif (disarankan)'], ['cepat', 'Cepat: tarik tiap 1 menit'], ['manual', 'Manual: hanya tombol Sync']], m)}</select></div></div><p class=mut style="font-size:12.5px;margin:6px 0">Terakhir menarik data: ${lp ? new Date(lp).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-'}. ${FB.databaseURL ? '🟢 Sinyal perubahan dan status online aktif (Realtime Database): perangkat lain langsung menarik data saat ada perubahan.' : '⚪ Status online dan sinyal instan belum aktif (butuh Realtime Database gratis, lihat petunjuk).'}</p><p class=mut style="font-size:12px;margin:0">Versi aplikasi ${APPV}. Pastikan semua perangkat menampilkan versi yang sama.</p>` };
     function toPick() { unsub && unsub(); unsubF && unsubF(); unsubB && unsubB(); stopPres(); hb(1); fid = null; scr = 'load'; render(); afterAuth(user, 1) }
@@ -3215,6 +3256,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
     }
     const dateOk = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
     function txForm(old) {
+      const CTX = TXCTX; TXCTX = null;
       const isNew = !old || !old.id, pre = old || {}, defAcc = pre.acc || activeMutId || '';
       const x = isNew ? { ...pre, type: pre.type || 'out', acc: defAcc, items: pre.items || [{}], date: pre.date || today() } : { ...old };
       if (!x.date) x.date = today();
@@ -3235,7 +3277,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
  <div class="sec3 exp"><div class=sh><span class=sn>2</span><b>💸 Expense (beban)</b><small>dicatat sebagai pengeluaran</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button></div>
  <div class="sec3 mvb"><div class=sh><span class=sn>3</span><b>🔁 Pindah buku / bayar utang</b><small>bukan beban, hanya memindahkan dana</small></div><div id=mv></div><button type=button id=mad class=sm>+ Tambah tujuan</button></div>
  <div id=tt class=mut style="margin:10px 0 2px;font-size:13px;line-height:1.6"></div>`;
-        Mo.innerHTML = `<h3>${isNew ? 'Catat' : 'Edit'} transaksi</h3><div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}">${l}</button>`).join('')}</div>
+        Mo.innerHTML = `<h3>${CTX && CTX.title ? e(CTX.title) : (isNew ? 'Catat' : 'Edit') + ' transaksi'}</h3>${CTX && CTX.sub ? `<p class=mut style="margin:-6px 0 10px;font-size:12.5px">🔁 ${e(CTX.sub)}</p>` : ''}<div class=tabs>${[['in', 'Revenue'], ['out', 'Expense'], ['tf', 'Transfer']].map(([k, l]) => `<button data-ty=${k} class="${k == ty ? 'on' : ''}">${l}</button>`).join('')}</div>
  <label>Tanggal <span style="color:var(--out)">*</span></label><input type=date id=fd required value="${e(x.date)}">
  ${ty == 'out' ? OUT : PA + (ty == 'tf' ? SW : '') + (ty == 'tf' ? TF : CT)}
  <label>Catatan</label><input id=fn list=nl value="${e(x.note)}" autocomplete=off placeholder="Ketik; saran dari catatan sebelumnya muncul">${dlist()}<label>Deskripsi (opsional)</label><textarea id=fx rows=2 placeholder="Rincian tambahan: nama barang, tujuan, keterangan…">${e(x.desc)}</textarea>
@@ -3264,7 +3306,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         q('#cx').onclick = Mo.close;
         svEl.onclick = () => {
           grab(); if (!dateOk(x.date)) { chkD(); return toast('Tanggal wajib diisi') }
-          const d = { ...x, t: 'tx', id: x.id || uid() };
+          const d = { ...x, t: 'tx', id: x.id || uid() }; if (CTX && CTX.rl) { d.rl = CTX.rl; d.rb = lgName() }
           if (d.type == 'tf') { if (!d.acc) return toast('Pilih aset/akun'); if (!d.to || d.to == d.acc || !d.amt) return toast('Lengkapi akun tujuan dan jumlah'); d.items = []; d.feeItems = d.feeItems || []; d.fee = d.feeItems.length ? d.feeItems.reduce((t, i) => t + i.amt, 0) : d.fee || 0; delete d.srcs; delete d.mv }
           else if (d.type == 'out') {
             const items = d.items.filter(i => i.cat && i.amt), mv = new Map(), sr2 = new Map();
@@ -3927,12 +3969,12 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
         impMode('Import JSON', a.length + ' data ditemukan di file.', async m => {
           const ids = new Set(a.map(x => x.id)), list = []; let skip = 0; if (m == 'rep') for (const x of wipeData()) if (!ids.has(x.id)) list.push(x);
           for (const x of a) { if (!x.id || !x.t) continue; const old = R.get(x.id); if (old && m == 'add') { skip++; continue } const { base, rev, ...c } = x, n = { ...(old || {}), ...c }; delete n.del; if (x.del) n.del = 1; if (!old) n.nw = 1; list.push(n) }
-          const now = Date.now(); list.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) }); await tx('r', 'readwrite', o => { list.forEach(x => o.put(x)) }); render(); sync(); toast('Impor JSON selesai: ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : ''))
+          const now = Date.now(); list.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) }); await tx('r', 'readwrite', o => { list.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor JSON (' + (m == 'rep' ? 'ganti semua' : 'tambah / gabung') + '): ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : '') }); toast('Impor JSON selesai: ' + list.length + ' data' + (skip ? ', ' + skip + ' dilewati' : ''))
         })
       }; r.readAsText(f)
     }
 
-    function wipeData() { const o = []; for (const x of R.values()) if (!x.del && ['acc', 'cat', 'tx', 'bud', 'pos', 'mov', 'tag'].includes(x.t)) { x.del = 1; o.push(x) } return o }
+    function wipeData() { const o = []; for (const x of R.values()) if (!x.del && ['acc', 'cat', 'tx', 'bud', 'pos', 'mov', 'tag', 'rt'].includes(x.t)) { x.del = 1; o.push(x) } return o }
     const modeH = () => `<label class=opt><input type=radio name=im value=add checked style="width:auto"><span><b>Tambah / gabungkan</b><small>Data yang sudah ada tidak diubah atau dihapus. Data yang sama dilewati.</small></span></label><label class=opt><input type=radio name=im value=rep style="width:auto" ${adm() ? '' : 'disabled'}><span><b>Ganti semua</b><small>Hapus akun, kategori, transaksi, dan anggaran sekarang, lalu isi dari file. ${adm() ? '' : '(khusus admin)'}</small></span></label>`;
     function impMode(title, info, go) { const Mo = modal(); Mo.innerHTML = `<h3>${title}</h3><p class=mut>${info}</p>${modeH()}<div class=row><button class=pri id=go>Lanjut</button><button id=cc>Batal</button></div>`; Mo.querySelector('#cc').onclick = Mo.close; Mo.querySelector('#go').onclick = () => { const m = Mo.querySelector('input[name=im]:checked').value; if (m == 'rep' && !confirm('Hapus SEMUA akun, kategori, transaksi, dan anggaran yang ada sekarang, lalu ganti dengan isi file? Perubahan ini tersinkron ke semua anggota.')) return; Mo.close(); go(m) } }
     const userTheme = () => +(localStorage['th_' + user.uid] || (R.get('pref') || {}).theme || 4);
@@ -4016,7 +4058,7 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
       if (auto) for (const n of made) if (n.t == 'acc' && n.kind == 'A' && !n.open && !L('acc').some(x => x.p == n.id)) { const b = bal(n.id); if (b < 0) n.open = -b }
       const poss = []; for (const q of P.pos || []) { if (L('pos').some(z => KEY(z.n) == KEY(q.n) && z.kind == q.kind)) continue; const refs = q.refs.map(ch => q.kind == 'tabung' ? fnd('acc', 'A', ch, 0) : fnd('cat', 'E', ch, 0)).filter(Boolean).map(x => x.id), o = { id: nid(), t: 'pos', n: q.n, grp: q.grp, kind: q.kind, cats: q.kind == 'beban' ? refs : [], accs: q.kind == 'tabung' ? refs : [], amt: q.amt, rec: q.rec, from: q.from || '', to: q.to || '', carry: q.carry, ord: Date.now() + poss.length, nw: 1 }; poss.push(o); R.set(o.id, o) }
       const all = [...wiped, ...made, ...tgsN, ...txs, ...buds, ...poss], now = Date.now(); all.forEach((x, i) => { x.ts = now + i; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x) });
-      await tx('r', 'readwrite', o => { all.forEach(x => o.put(x)) }); render(); sync(); toast(`Impor selesai: ${txs.length} transaksi${wiped.length ? ' (menggantikan ' + wiped.length + ' data lama)' : ''}, ${made.filter(x => x.t == 'acc').length} akun & ${made.filter(x => x.t == 'cat').length} kategori baru${skip ? ', ' + skip + ' sudah ada (dilewati)' : ''}`)
+      await tx('r', 'readwrite', o => { all.forEach(x => o.put(x)) }); render(); sync(); lgAdd({ a: 'imp', e: 'sys', i: '', l: 'Impor Excel: ' + txs.length + ' transaksi, ' + made.filter(x => x.t == 'acc').length + ' akun & ' + made.filter(x => x.t == 'cat').length + ' kategori baru' + (wiped.length ? ' (mode ganti semua: ' + wiped.length + ' data lama dihapus)' : '') + (skip ? ', ' + skip + ' dilewati' : '') }); toast(`Impor selesai: ${txs.length} transaksi${wiped.length ? ' (menggantikan ' + wiped.length + ' data lama)' : ''}, ${made.filter(x => x.t == 'acc').length} akun & ${made.filter(x => x.t == 'cat').length} kategori baru${skip ? ', ' + skip + ' sudah ada (dilewati)' : ''}`)
     }
     // ---------- Belanja ----------
     const BELANJA_URL = 'https://ryantrisyardi-glitch.github.io/BelanjaApp/'; let BEL = new Map(), BELCAT = [], unsubB;
@@ -4209,18 +4251,193 @@ ${dbs.length < 2 && !invs.length ? '<p class=mt>Ingin bergabung ke database kelu
  <section class=cd><h3>Per akun pembayar</h3>${acs.length ? hd + acs.map(t => cRow(lab(t), aa.get(t) || 0, ab.get(t) || 0, 0, 'E', '', false, false, '')).join('') : '<p class=mt>Belum ada data.</p>'}</section>`
     }
     // ---------- Render ----------
-    const navs = () => [['home', 'Overview', 'home', 'Overview'], ['list', 'Transaksi', 'list', 'Transaksi'], ['bs', 'Neraca', 'bank', 'Neraca'], ...(can() ? [['bg', 'Anggaran', 'coin', 'Anggaran'], ['bel', 'Belanja', 'cart', 'Belanja']] : []), ['set', 'Pengaturan', 'gear', 'Setelan']];
+    // ================= Rutinitas bulanan & Log aktivitas =================
+    I.chk = 'M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11';
+    I.hist = 'M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2';
+    let TXCTX = null, rk = null, lgF = { w: '7', u: '', e: '', q: '', n: 100 };
+    const pad2 = n => String(n).padStart(2, '0');
+    const lgName = () => (user && (user.displayName || user.email)) || 'Pengguna';
+    const lgShort = s => String(s || '').split('@')[0];
+    function navFix() { const nv = document.querySelector('.sb nav.many'), b = nv && nv.querySelector('button.on'); if (nv && b && nv.scrollWidth > nv.clientWidth) nv.scrollLeft = b.getBoundingClientRect().left - nv.getBoundingClientRect().left + nv.scrollLeft - (nv.clientWidth - b.offsetWidth) / 2 }
+
+    // ---------- Log aktivitas ----------
+    // Dicatat otomatis dari save(): tiap tambah / ubah / hapus oleh anggota database ini. Disimpan sebagai catatan t:'lg' (ikut sinkron, per database).
+    const LGT = { tx: 1, acc: 1, cat: 1, tag: 1, pos: 1, mov: 1, bud: 1, rt: 1, pref: 1 };
+    const LGK = { tx: 'Transaksi', acc: 'Akun', cat: 'Kategori', tag: 'Tag', pos: 'Anggaran', mov: 'Anggaran', bud: 'Anggaran', rt: 'Rutinitas', pref: 'Pengaturan', sys: 'Sistem' };
+    const LGN = { tx: 'transaksi', acc: 'akun', cat: 'kategori', tag: 'tag', pos: 'pos anggaran', mov: 'geseran anggaran', bud: 'anggaran', rt: 'rutinitas', pref: 'pengaturan', sys: '' };
+    const LGA = { add: ['＋', '#1E9E6A', 'menambah'], edit: ['✎', '#2f6db5', 'mengubah'], del: ['✕', '#E04F68', 'menghapus'], chk: ['✓', '#7541C8', 'mencentang rutinitas'], unchk: ['↺', '#e07b39', 'membatalkan centang rutinitas'], imp: ['⇪', '#2a9d9d', 'melakukan'] };
+    const LGF = { date: 'Tanggal', note: 'Catatan', desc: 'Deskripsi', amt: 'Jumlah', acc: 'Akun', to: 'Ke akun', n: 'Nama', open: 'Saldo awal', p: 'Induk', kind: 'Jenis', type: 'Jenis transaksi', items: 'Kategori', srcs: 'Sumber dana', mv: 'Pindah buku / utang', fee: 'Biaya transfer', feeItems: 'Biaya transfer', day: 'Jatuh tempo (tanggal)', from: 'Mulai', grp: 'Kelompok', rec: 'Rutin', carry: 'Bawa sisa', cats: 'Kategori', accs: 'Akun', sym: 'Simbol', dec: 'Desimal', fmt: 'Format', start: 'Tanggal mulai periode', name: 'Nama database', tags: 'Tag' };
+    const LGI = new Set(['ts', 'rev', 'srcRev', 'ord', 'nw', 'tm', 'del', 'src', 'srcId', 'rl', 'rb', 'id', 't', 'dirty', 'k', 'base', 'bk', 'f', 'st']);
+    const LGKIND = { A: 'Aset', L: 'Liabilitas', Q: 'Ekuitas', I: 'Revenue', E: 'Expense', beban: 'Pengeluaran', tabung: 'Tabungan' }, LGTY = { in: 'Revenue', out: 'Expense', tf: 'Transfer' };
+    const lgFl = (t, f) => f == 'to' && t != 'tx' ? 'Sampai' : (LGF[f] || f);
+    function lgV(t, f, v) {
+        if (v === undefined || v === null || v === '') return '—';
+        if (f == 'to' && t != 'tx') return String(v);
+        if (f == 'acc' || f == 'to' || f == 'p') return R.get(v) ? path(v) : '—';
+        if (f == 'items' || f == 'feeItems') return Array.isArray(v) ? (v.map(i => (i.cat && R.get(i.cat) ? sp2(i.cat) : 'Tanpa kategori') + ' ' + nf(i.amt || 0)).join(', ') || '—') : '—';
+        if (f == 'srcs') return Array.isArray(v) ? v.map(r => (R.get(r.acc) ? sp2(r.acc) : '?') + ' ' + nf(r.amt || 0)).join(', ') : '—';
+        if (f == 'mv') return Array.isArray(v) ? (v.map(m => (R.get(m.to) ? sp2(m.to) : '?') + ' ' + nf(m.amt || 0)).join(', ') || '—') : '—';
+        if (f == 'date') return fmtDate(v);
+        if (f == 'amt' || f == 'fee' || f == 'open') return fm(+v || 0);
+        if (f == 'kind') return LGKIND[v] || String(v);
+        if (f == 'type') return LGTY[v] || String(v);
+        if (typeof v == 'object') return 'diubah';
+        if (typeof v == 'boolean') return v ? 'Ya' : 'Tidak';
+        const s = String(v); return s.length > 60 ? s.slice(0, 57) + '…' : s;
+    }
+    function lgDiff(p, x) {
+        const o = [], a = strip(p), b = strip(x);
+        for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) {
+            if (LGI.has(f) || J(a[f]) === J(b[f])) continue;
+            const ob = (a[f] && typeof a[f] == 'object' && !Array.isArray(a[f])) || (b[f] && typeof b[f] == 'object' && !Array.isArray(b[f]));
+            o.push(ob ? lgFl(x.t, f) + ' diubah' : lgFl(x.t, f) + ': ' + lgV(x.t, f, a[f]) + ' → ' + lgV(x.t, f, b[f]))
+        } return o.slice(0, 8)
+    }
+    function lgLabel(x) {
+        const nm = id => R.get(id) ? R.get(id).n : '?';
+        switch (x.t) {
+            case 'tx': { const c0 = (x.items || [])[0], cn = x.note || (c0 && R.get(c0.cat) ? nm(c0.cat) : ''); return (LGTY[x.type] || 'Transaksi') + ' ' + fm((x.type == 'out' ? outTot(x) : x.amt) || 0) + (cn ? ' · ' + cn : '') + ' · ' + fmtDate(x.date) }
+            case 'acc': case 'cat': return R.get(x.id) ? path(x.id) : (x.n || '');
+            case 'mov': return nm(x.from) + ' → ' + nm(x.to) + ' ' + fm(x.amt || 0);
+            case 'pref': return 'database';
+            default: return x.n || x.id
+        }
+    }
+    function lgChange(p, x) {
+        if (!x || x.t == 'lg' || !LGT[x.t] || !user) return;
+        const dead = !!x.del, was = !!(p && p.del); let a, d = [];
+        if (!p) { if (dead) return; a = 'add' } else if (dead) { if (was) return; a = 'del' } else if (was) a = 'add'; else { a = 'edit'; d = lgDiff(p, x); if (!d.length) return }
+        const o = { a, e: x.t, i: x.id, l: lgLabel(x) }; if (d.length) o.d = d;
+        if (x.t == 'tx') {
+            if (x.rl) { const [rid, k] = String(x.rl).split('|'), r = R.get(rid); if (a == 'add') o.a = 'chk'; else if (a == 'del') o.a = 'unchk'; o.rn = r ? r.n : ''; o.rk = k }
+            if (String(x.id).startsWith('bl_') || x.src == 'belanja') o.s = 'belanja'
+        }
+        lgAdd(o)
+    }
+    async function lgAdd(o) {
+        if (!fid || !user) return;
+        const x = { id: 'lg_' + uid(), t: 'lg', at: Date.now(), u: user.uid, n: lgName(), nw: 1, ...o }; x.ts = x.at; x.dirty = 1; x.f = fid; x.k = fid + '|' + x.id; R.set(x.id, x);
+        try { await tx('r', 'readwrite', s => s.put(x)) } catch (er) { console.warn(er) }
+        if (view == 'lg') lgDraw(); qSync()
+    }
+    const lgG = x => x.a == 'chk' || x.a == 'unchk' || x.e == 'rt' ? 'Rutinitas' : (LGK[x.e] || 'Lainnya');
+    function lgRows() {
+        const f = lgF, now = Date.now(), t0 = new Date(); t0.setHours(0, 0, 0, 0);
+        const since = f.w == '1' ? t0.getTime() : f.w == '7' ? now - 7 * 864e5 : f.w == '30' ? now - 30 * 864e5 : 0, q = f.q.trim().toLowerCase();
+        return L('lg').filter(x => x.at >= since && (!f.u || x.u == f.u) && (!f.e || lgG(x) == f.e) && (!q || (x.l + ' ' + (x.n || '') + ' ' + (x.rn || '') + ' ' + (x.d || []).join(' ')).toLowerCase().includes(q))).sort((a, b) => b.at - a.at)
+    }
+    function lgRow(x) {
+        const A = LGA[x.a] || LGA.edit, d = new Date(x.at), who = x.u == user.uid ? 'Anda' : e(lgShort(x.n)), noun = LGN[x.e] || '';
+        const live = x.e == 'tx' && R.get(x.i) && !R.get(x.i).del && x.a != 'del' && can();
+        let txt;
+        if (x.a == 'chk' || x.a == 'unchk') txt = `<b>${who}</b> ${A[2]} <b>“${e(x.rn || 'rutinitas')}”</b>${x.rk ? ' <small style="display:inline">(' + e(kl(x.rk)) + ')</small>' : ''} <span class=lg-l>→ ${e(x.l)}</span>`;
+        else if (x.a == 'imp') txt = `<b>${who}</b> <span class=lg-l>${e(x.l)}</span>`;
+        else txt = `<b>${who}</b> ${A[2]} ${noun} <span class=lg-l>${e(x.l)}</span>`;
+        return `<div class="lg-r${live ? ' cl' : ''}"${live ? ` onclick="ed('${x.i}')"` : ''}><span class=lg-i style="--c:${A[1]}">${A[0]}</span><div class=lg-m><div>${txt}${x.s == 'belanja' ? '<span class=lg-s>BelanjaApp</span>' : ''}</div>${(x.d || []).map(z => `<small>${e(z)}</small>`).join('')}</div><span class=lg-t>${pad2(d.getHours())}:${pad2(d.getMinutes())}</span></div>`
+    }
+    function lgList() {
+        const rows = lgRows(); if (!rows.length) return '<p class=mt>Belum ada aktivitas pada filter ini.</p>';
+        const cnt = {}; rows.forEach(x => { const k = fd(new Date(x.at)); cnt[k] = (cnt[k] || 0) + 1 });
+        let h = '', cur = ''; for (const x of rows.slice(0, lgF.n)) { const d = new Date(x.at), dk = fd(d); if (dk != cur) { cur = dk; h += `<div class=lg-day><span>${DW[d.getDay()]}, ${fmtDate(dk)}</span><span>${cnt[dk]} aktivitas</span></div>` } h += lgRow(x) }
+        if (rows.length > lgF.n) h += `<div class=row style="margin-top:10px"><button onclick="lgF.n+=100;lgDraw()">Tampilkan lebih banyak (${rows.length - lgF.n} lagi)</button></div>`;
+        return h
+    }
+    function lgDraw() { const el = $('#lgl'); if (el) el.innerHTML = lgList() }
+    function vLg() {
+        const us = new Map(); for (const x of L('lg')) if (x.u && (!us.has(x.u) || us.get(x.u).at < x.at)) us.set(x.u, x);
+        const W = [['1', 'Hari ini'], ['7', '7 hari'], ['30', '30 hari'], ['0', 'Semua']], KS = ['Transaksi', 'Rutinitas', 'Akun', 'Kategori', 'Anggaran', 'Tag', 'Pengaturan', 'Sistem'];
+        return `<section class=cd><h3>Log aktivitas</h3><p class=mut style="margin:0 0 6px;font-size:13px">Riwayat siapa menambah, mengubah, atau menghapus data di database <b>${e(pf().name || famName)}</b>. Hanya untuk database ini.</p>
+<div class=chips>${W.map(([k, l]) => `<button class="${lgF.w == k ? 'on' : ''}" onclick="lgF.w='${k}';lgF.n=100;render()">${l}</button>`).join('')}</div>
+<div class=lg-bar><select onchange="lgF.u=this.value;lgF.n=100;lgDraw()"><option value="">Semua pengguna</option>${[...us.values()].map(x => `<option value="${e(x.u)}"${lgF.u == x.u ? ' selected' : ''}>${e(lgShort(x.n))}${x.u == user.uid ? ' (Anda)' : ''}</option>`).join('')}</select>
+<select onchange="lgF.e=this.value;lgF.n=100;lgDraw()"><option value="">Semua jenis</option>${KS.map(k => `<option${lgF.e == k ? ' selected' : ''}>${k}</option>`).join('')}</select></div>
+<input placeholder="🔍 Cari nama, catatan, jumlah…" value="${e(lgF.q)}" oninput="lgF.q=this.value;lgF.n=100;lgDraw()" autocomplete=off></section>
+<section class=cd><div id=lgl>${lgList()}</div></section>`
+    }
+
+    // ---------- Rutinitas bulanan ----------
+    const rtActive = (r, k) => (!r.from || k >= r.from) && (!r.to || k <= r.to), rtEst = r => (r.items || []).reduce((s, i) => s + (i.amt || 0), 0);
+    function rtDue(r, k) {
+        const [a, b] = pR(k), d1 = new Date(b + 'T00:00'), want = Math.max(1, Math.min(31, +r.day || 1));
+        for (const d = new Date(a + 'T00:00'); d <= d1; d.setDate(d.getDate() + 1)) { const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); if (d.getDate() == Math.min(want, dim)) return fd(d) }
+        return b
+    }
+    function rtTxMap() { const m = new Map(); for (const x of L('tx')) if (x.rl) (m.get(x.rl) || m.set(x.rl, []).get(x.rl)).push(x); return m }
+    const rtNav = d => { rk = addM(rk || pKey(today()), d); render() };
+    function vRt() {
+        if (!rk) rk = pKey(today()); const k = rk, td = today(), M = rtTxMap(), cur = k == pKey(td);
+        const P = L('rt').filter(r => rtActive(r, k)).map(r => ({ r, due: rtDue(r, k), t: M.get(r.id + '|' + k) || [] })).sort((x, y) => x.due.localeCompare(y.due) || x.r.n.localeCompare(y.r.n));
+        const done = P.filter(z => z.t.length).length, est = P.reduce((s, z) => s + (z.t.length ? 0 : rtEst(z.r)), 0), real = P.reduce((s, z) => s + z.t.reduce((q, x) => q + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0), 0), pct = P.length ? Math.round(done / P.length * 100) : 0;
+        const row = ({ r, due, t }) => {
+            const ok = t.length > 0, dd = Math.round((new Date(due + 'T00:00') - new Date(td + 'T00:00')) / 864e5), late = !ok && dd < 0, x0 = t[0];
+            const chip = ok ? '<span class="rt-chip ok">✓ Selesai</span>' : late ? `<span class="rt-chip late">Terlambat ${-dd} hari</span>` : dd == 0 ? '<span class="rt-chip now">Hari ini</span>' : dd > 0 && dd <= 7 ? `<span class="rt-chip now">${dd} hari lagi</span>` : '';
+            const cats = (r.items || []).map(i => lv(i.cat) ? sp2(i.cat) : '?').join(', '), srcs = (r.srcs || []).map(s => lv(s.acc) ? sp2(s.acc) : '?').join(', '), amt = ok ? t.reduce((q, x) => q + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0) : rtEst(r);
+            return `<div class="rt-r${ok ? ' ok' : ''}${late ? ' late' : ''}"><button class=rt-ck onclick="rtToggle('${r.id}')" title="${ok ? 'Klik untuk membatalkan centang' : 'Klik untuk mencatat & mencentang'}" aria-label="${e(r.n)}">${ok ? '✓' : ''}</button>
+<div class=rt-m><b>${e(r.n)}</b><small>Jatuh tempo ${fmtDate(due)}${cats ? ' · beban: ' + e(cats) : ''}${srcs ? ' · dari ' + e(srcs) : ''}</small>
+${ok ? `<small style="color:var(--in)">Dicatat ${fmtDate(x0.date)}${x0.rb ? ' oleh ' + e(lgShort(x0.rb)) : ''} · <a onclick="ed('${x0.id}')">lihat / edit transaksi</a></small>` : ''}${t.length > 1 ? `<small class=rt-warn>⚠ ${t.length} transaksi tercatat untuk periode ini (kemungkinan dicentang bersamaan). Hapus yang dobel di tab Transaksi.</small>` : ''}</div>
+<div class=rt-a><b>${amt ? nf(amt) : '<span class=mut>—</span>'}</b>${chip}<a onclick="rtForm('${r.id}')">✎ atur</a></div></div>`
+        };
+        return `<section class=cd><div class=rt-top><div class=rt-per><button class=ico onclick="rtNav(-1)" aria-label="Periode sebelumnya">‹</button><span>${e(pLabel(k))}</span><button class=ico onclick="rtNav(1)" aria-label="Periode berikutnya">›</button>${cur ? '' : `<button class=sm onclick="rk=pKey(today());render()">Periode ini</button>`}</div><button class=pri onclick="rtForm()">+ Rutinitas</button></div>
+${P.length ? `<div class=rt-sum><div><b>${done} / ${P.length}</b>selesai</div><div><b>${fm(real)}</b>sudah dicatat</div><div><b>${fm(est)}</b>perkiraan sisa</div></div><div class=bar><i style="width:${pct}%"></i></div>` : ''}</section>
+<section class=cd><h3>Daftar rutinitas</h3>${P.length ? P.map(row).join('') : `<p class=mt>Belum ada rutinitas di periode ini. Tambahkan tagihan bulanan seperti internet, listrik, atau cicilan — lengkap dengan akun bebannya.</p>`}
+<p class=mut style="font-size:12px;margin:10px 0 0">Klik kotak untuk mencentang: formulir transaksi terbuka dengan data rutinitas terisi (tanggal, sumber dana, akun beban bisa diubah). Klik lagi untuk membatalkan; transaksi terkait ikut dihapus.</p></section>`
+    }
+    function rtToggle(id) {
+        if (!can()) return toast('Tidak punya izin'); const r = R.get(id); if (!r || r.del) return;
+        const k = rk || pKey(today()), key = id + '|' + k, ts = L('tx').filter(x => x.rl == key);
+        if (ts.length) return rtUncheck(r, ts, k);
+        const [a, b] = pR(k), td = today(), due = rtDue(r, k), items = (r.items || []).filter(i => lv(i.cat)).map(i => ({ ...i })), srcs = (r.srcs || []).filter(s => lv(s.acc)).map(s => ({ ...s })), tot = items.reduce((s, i) => s + (i.amt || 0), 0);
+        if (srcs.length == 1) srcs[0].amt = tot;
+        TXCTX = { title: 'Centang: ' + r.n, sub: 'Rutinitas bulanan · ' + pLabel(k) + ' · jatuh tempo ' + fmtDate(due), rl: key };
+        txForm({ type: 'out', date: td >= a && td <= b ? td : due, note: r.note || r.n, desc: r.desc || '', items: items.length ? items : [{}], srcs: srcs.length ? srcs : undefined, acc: srcs[0] ? srcs[0].acc : '', mv: [] })
+    }
+    async function rtUncheck(r, ts, k) {
+        const tot = ts.reduce((s, x) => s + ((x.type == 'out' ? outTot(x) : x.amt) || 0), 0);
+        if (!confirm('Batalkan centang “' + r.n + '” (' + kl(k) + ')?\n' + ts.length + ' transaksi terkait (' + fm(tot) + ') akan dihapus.')) return;
+        for (const x of ts) await del(x); toast('Centang dibatalkan, transaksi dihapus')
+    }
+    function rtForm(id) {
+        if (!can()) return toast('Tidak punya izin');
+        const old = id ? R.get(id) : null, Mo = modal(), q = s => Mo.querySelector(s), k0 = rk || pKey(today()); let cr, sr;
+        Mo.innerHTML = `<h3>${old ? 'Atur' : 'Tambah'} rutinitas bulanan</h3>
+<label>Nama rutinitas <span style="color:var(--out)">*</span></label><input id=rn value="${e(old && old.n)}" placeholder="mis. Bayar internet" autocomplete=off>
+<div class=row style="margin:0"><div><label>Jatuh tempo tiap tanggal <span style="color:var(--out)">*</span></label><input id=rd type=number min=1 max=31 inputmode=numeric value="${old ? e(old.day) : ''}" placeholder="1–31"></div><div><label>Mulai periode</label><input id=rf type=month value="${e(old ? old.from || k0 : k0)}"></div></div>
+<div class="sec3 exp"><div class=sh><span class=sn>1</span><b>💸 Masuk ke beban</b><small>akun beban / kategori</small></div><div id=it></div><button type=button id=ad class=sm>+ Tambah kategori</button><div id=tt class=mut style="margin-top:6px;font-size:12.5px"></div></div>
+<div class="sec3 src"><div class=sh><span class=sn>2</span><b>🏦 Sumber dana</b><small>bisa diganti saat dicentang</small></div><div id=sr></div><button type=button id=sad class=sm>+ Tambah sumber dana</button></div>
+<label>Catatan</label><input id=rno value="${e(old && old.note)}" placeholder="Kosongkan = pakai nama rutinitas" autocomplete=off>
+<label>Deskripsi (opsional)</label><textarea id=rde rows=2>${e(old && old.desc)}</textarea>
+${old && old.to ? `<p class=mut style="font-size:12.5px">Rutinitas ini dihentikan sejak periode setelah ${e(kl(old.to))}.</p>` : ''}
+<div class=row><button id=sv class=pri>Simpan</button>${old ? `${old.to ? '<button id=re>Aktifkan lagi</button>' : '<button id=en>Hentikan</button>'}<button id=dl class=dng>Hapus</button>` : ''}<button id=cx>Batal</button></div>`;
+        const upd = () => { const T = cr.sum(); q('#tt').textContent = T ? 'Perkiraan per bulan: ' + fm(T) : 'Nominal boleh dikosongkan (mis. listrik berubah tiap bulan) — isi saat dicentang.'; const one = sr && sr.one(); if (one) one.a.value = T ? nf(T) : '' };
+        cr = catRows(q('#it'), 'E', old && old.items, upd); sr = accRows(q('#sr'), 'acc', 'A', old && old.srcs, upd, () => cr.sum(), 1); upd();
+        q('#ad').onclick = () => cr.add(); q('#sad').onclick = () => { sr.add(); upd() }; q('#cx').onclick = Mo.close;
+        q('#sv').onclick = () => {
+            const n = CLN(q('#rn').value), day = parseInt(q('#rd').value, 10); let from = q('#rf').value; if (!/^\d{4}-\d{2}$/.test(from)) from = k0;
+            if (!n) return toast('Isi nama rutinitas'); if (!(day >= 1 && day <= 31)) return toast('Tanggal jatuh tempo harus 1–31');
+            const items = cr.get().filter(i => i.cat); if (!items.length) return toast('Pilih akun beban / kategori pengeluaran');
+            const T = items.reduce((s, i) => s + (i.amt || 0), 0), m = new Map(); sr.get().filter(s => s.acc).forEach(s => m.set(s.acc, (m.get(s.acc) || 0) + (s.amt || 0)));
+            const srcs = [...m].map(([acc, amt]) => ({ acc, amt })); if (!srcs.length) return toast('Pilih sumber dana'); if (srcs.length == 1) srcs[0].amt = T;
+            save({ ...(old || {}), id: old ? old.id : uid(), t: 'rt', n, day, items, srcs, note: CLN(q('#rno').value), desc: q('#rde').value.trim(), from, ord: old ? old.ord : Date.now() }); Mo.close()
+        };
+        if (old) {
+            q('#dl').onclick = () => { if (confirm('Hapus rutinitas “' + old.n + '” dari semua periode?\nTransaksi yang sudah tercatat tetap ada.')) { del(old); Mo.close() } };
+            const en = q('#en'), re2 = q('#re');
+            if (en) en.onclick = () => { if (confirm('Hentikan “' + old.n + '” mulai periode ' + pLabel(k0) + '?\nPeriode sebelumnya tetap tersimpan.')) { save({ ...old, to: addM(k0, -1) }); Mo.close() } };
+            if (re2) re2.onclick = () => { const o = { ...old }; delete o.to; save(o); Mo.close() }
+        }
+    }
+
+    const navs = () => [['home', 'Overview', 'home', 'Overview'], ['list', 'Transaksi', 'list', 'Transaksi'], ['bs', 'Neraca', 'bank', 'Neraca'], ...(can() ? [['bg', 'Anggaran', 'coin', 'Anggaran'], ['bel', 'Belanja', 'cart', 'Belanja'], ['rt', 'Rutinitas', 'chk', 'Rutin'], ['lg', 'Log Aktivitas', 'hist', 'Log']] : []), ['set', 'Pengaturan', 'gear', 'Setelan']];
     const go = k => { rtAt(k); if (k == 'bel') pullBel(true); view = k; render(); scrollTo(0, 0) };
     function shell() {
       if (!navs().some(n => n[0] == view)) view = 'home'; const ti = navs().find(n => n[0] == view)[1], nm = e(pf().name || famName);
-      return `<div class=shell><aside class=sb><div class=brand>${LOGO}<span>Keuangan<br>Keluarga</span></div><nav>${navs().map(([k, l, i, sh]) => `<button class="${view == k ? 'on' : ''}" onclick="go('${k}')">${ic(i)}<span class=lf>${l}</span><span class=ls>${sh || l}</span></button>`).join('')}</nav><div class=sbf><div class=dbn>${nm}<small>${role}</small></div>${can() ? `<a href="${BELANJA_URL}">${ic('cart')} BelanjaApp</a>` : ''}${!stand() ? `<button onclick="pwaInstallPrompt()" style="color:var(--in);font-weight:600">${ic('plus')} Pasang Aplikasi</button>` : ''}<button onclick="toPick()">${ic('swap')} Ganti database</button><button onclick="au.signOut()">${ic('out')} Keluar</button></div></aside>
- <div class=mn><header class=tb><div><h1>${ti}</h1><small>${nm}</small></div><span id=presw>${presH()}</span><span><button id=sy onclick="syncNow()"></button><button class="ico mob" title="Ganti database" onclick="toPick()">${ic('swap')}</button></span></header>${qOff() ? `<div class=ex style="margin:8px 20px">⛔ Kuota harian Firestore habis. Data aman di perangkat dan terkirim otomatis setelah kuota diperbarui (sekitar ${new Date(QX()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}).</div>` : ''}${SCH && SCH < 2 ? '<div class=ex style="margin:8px 20px">Database sedang ditingkatkan ke format hemat kuota. Admin perlu membuka aplikasi versi terbaru dulu; data Anda aman dan tetap bisa dilihat.</div>' : ''}<main>${{ home: vHome, list: vList, bs: vBS, bg: vBud, bel: vBel, set: vSet }[view]()}</main></div>${can() && view != 'bg' ? `<button class=fab title="Catat transaksi" onclick="txForm()">${ic('plus')}</button>` : ''}</div>`
+      return `<div class=shell><aside class=sb><div class=brand>${LOGO}<span>Keuangan<br>Keluarga</span></div><nav class="${navs().length > 6 ? 'many' : ''}">${navs().map(([k, l, i, sh]) => `<button class="${view == k ? 'on' : ''}" onclick="go('${k}')">${ic(i)}<span class=lf>${l}</span><span class=ls>${sh || l}</span></button>`).join('')}</nav><div class=sbf><div class=dbn>${nm}<small>${role}</small></div>${can() ? `<a href="${BELANJA_URL}">${ic('cart')} BelanjaApp</a>` : ''}${!stand() ? `<button onclick="pwaInstallPrompt()" style="color:var(--in);font-weight:600">${ic('plus')} Pasang Aplikasi</button>` : ''}<button onclick="toPick()">${ic('swap')} Ganti database</button><button onclick="au.signOut()">${ic('out')} Keluar</button></div></aside>
+ <div class=mn><header class=tb><div><h1>${ti}</h1><small>${nm}</small></div><span id=presw>${presH()}</span><span><button id=sy onclick="syncNow()"></button><button class="ico mob" title="Ganti database" onclick="toPick()">${ic('swap')}</button></span></header>${qOff() ? `<div class=ex style="margin:8px 20px">⛔ Kuota harian Firestore habis. Data aman di perangkat dan terkirim otomatis setelah kuota diperbarui (sekitar ${new Date(QX()).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}).</div>` : ''}${SCH && SCH < 2 ? '<div class=ex style="margin:8px 20px">Database sedang ditingkatkan ke format hemat kuota. Admin perlu membuka aplikasi versi terbaru dulu; data Anda aman dan tetap bisa dilihat.</div>' : ''}<main>${{ home: vHome, list: vList, bs: vBS, bg: vBud, bel: vBel, rt: vRt, lg: vLg, set: vSet }[view]()}</main></div>${can() && !['bg', 'rt', 'lg'].includes(view) ? `<button class=fab title="Catat transaksi" onclick="txForm()">${ic('plus')}</button>` : ''}</div>`
     }
     function render(soft) {
       const a = document.activeElement; if (soft && a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.closest('#app,.ov')) { pendR = 1; return }
       const y = scrollY; setVis(); const th = user ? userTheme() : localStorage.th || 4; localStorage.th = th; document.body.dataset.t = th; { const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = { 1: '#efe6c8', 2: '#ffd1e3', 3: '#12274a', 4: '#7541C8' }[th] || '#7541C8' }
       $('#app').innerHTML = scr == 'login' ? loginH() : scr == 'pick' ? pickH() : scr == 'app' ? shell() : '<p class=mt style="padding:40vh 0">Memuat…</p>';
-      if (scr == 'app') { setSt(); if (view == 'list') { fbar(); fl() } if (view == 'set') { sets == 'usr' && loadUsr(); sets == 'db' && role == 'super' && loadSup() } } scrollTo(0, y)
+      if (scr == 'app') { setSt(); navFix(); if (view == 'list') { fbar(); fl() } if (view == 'set') { sets == 'usr' && loadUsr(); sets == 'db' && role == 'super' && loadSup() } } scrollTo(0, y)
     }
     // ---------- Install & start ----------
     const stand = () => matchMedia('(display-mode:standalone)').matches || navigator.standalone;
